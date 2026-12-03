@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL 2027 Auction Simulator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #ffffff;
+    }
+    .box {
+      max-width: 480px;
+      margin: 24px auto;
+      padding: 20px;
+      border-radius: 12px;
+      background: #141c33;
+      border: 1px solid #28355e;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #ffb703;
+      color: #0b1020;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #90e0ef;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>IPL 2027 Auction Simulator</h2>
+    <p>Phone OTP Login</p>
+
+    <input type="tel" id="phoneInput" placeholder="+91 9876543210" />
+    <div id="recaptcha-container"></div>
+    <button id="sendOtpBtn" type="button">Send OTP</button>
+
+    <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" />
+    <button id="verifyOtpBtn" type="button">Verify OTP</button>
+
+    <div id="status">Ready</div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      RecaptchaVerifier,
+      signInWithPhoneNumber
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
+      authDomain: "ipl-2027-auction-2ac72.firebaseapp.com",
+      projectId: "ipl-2027-auction-2ac72",
+      storageBucket: "ipl-2027-auction-2ac72.firebasestorage.app",
+      messagingSenderId: "393414293822",
+      appId: "1:393414293822:web:040bcc6effce0b8261546f",
+      measurementId: "G-REVSD4YK4L"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const statusEl = document.getElementById("status");
+    const phoneInput = document.getElementById("phoneInput");
+    const otpInput = document.getElementById("otpInput");
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+    const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+
+    let confirmationResult = null;
+
+    window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+      size: "invisible"
+    });
+
+    sendOtpBtn.addEventListener("click", async () => {
+      try {
+        statusEl.textContent = "OTP bheja ja raha hai...";
+        const phoneNumber = phoneInput.value.trim();
+        confirmationResult = await signInWithPhoneNumber(
+          auth,
+          phoneNumber,
+          window.recaptchaVerifier
+        );
+        statusEl.textContent = "OTP bhej diya gaya hai. Code enter kijiye.";
+      } catch (err) {
+        statusEl.textContent = "Error: " + err.message;
+      }
+    });
+
+    verifyOtpBtn.addEventListener("click", async () => {
+      try {
+        if (!confirmationResult) {
+          statusEl.textContent = "Pehle OTP bhejiye.";
+          return;
+        }
+        statusEl.textContent = "OTP verify ho raha hai...";
+        const cred = await confirmationResult.confirm(otpInput.value.trim());
+        statusEl.textContent = "Login successful! User ID: " + cred.user.uid;
+      } catch (err) {
+        statusEl.textContent = "OTP verify nahi hua: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
