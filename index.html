@@ -3,617 +3,318 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IPL Auction Simulator 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{
- min-height:100vh;background:#090a0c;color:#eeeae0;
- font-family:'DM Sans',sans-serif;padding:22px;
- position:relative;overflow-x:hidden;isolation:isolate
-}
-button,input{font-family:inherit}
-.container,.dashboard{width:100%;max-width:650px;margin:25px auto;animation:appear .5s ease}
-.brand{text-align:center;margin-bottom:30px}
-.logo{width:75px;height:75px;object-fit:contain;display:block;margin:0 auto 16px}
-.brand-name{font-size:11px;letter-spacing:4px;font-weight:700}
-.brand-sub{font-size:9px;color:#c4a66a;letter-spacing:3px;margin-top:8px}
-.card{background:#111316;border:1px solid #292720;padding:34px 28px;box-shadow:0 20px 65px #0006}
-.topline{width:38px;height:2px;background:#c4a66a;margin-bottom:24px}
-h1{font-family:'Cormorant Garamond',serif;font-size:43px;font-weight:600;line-height:1.05;margin-bottom:12px}
-.subtitle{font-size:12px;color:#89877f;margin-bottom:28px;line-height:1.7}
-.field{margin-bottom:19px}
-label{display:block;font-size:9px;letter-spacing:2px;font-weight:700;color:#aaa494;margin-bottom:9px}
-input{width:100%;height:49px;padding:0 14px;border:1px solid #33332e;background:#0b0d0f;outline:none;font-size:13px;color:#eeeae0}
-input:focus{border-color:#c4a66a;box-shadow:0 0 0 3px #c4a66a18}
-.main-btn,.action-btn{
- width:100%;min-height:49px;border:1px solid #c4a66a;
- background:#c4a66a;color:#111;font-size:10px;
- letter-spacing:2px;font-weight:700;cursor:pointer;transition:.3s
-}
-.main-btn:hover,.action-btn:hover{background:#dfc28a;box-shadow:0 0 18px #ff9d263d;transform:translateY(-2px)}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}
-.switch{text-align:center;font-size:11px;color:#89877f;margin-top:23px}
-.switch button{border:0;background:none;color:#d0b477;font-weight:700;cursor:pointer;margin-left:5px}
-.message,.dash-message{font-size:11px;margin-top:14px;text-align:center;min-height:17px;color:#d18a78}
-.footer{text-align:center;margin-top:25px;color:#69675f;font-size:9px;letter-spacing:2px}
-
-/* DASHBOARD */
-.dashboard{max-width:650px;margin:15px auto}
-.dash-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid #292720}
-.dash-brand{display:flex;align-items:center;gap:12px}
-.dash-logo{width:47px;height:47px;object-fit:contain}
-.dash-brand strong{display:block;font-size:10px;letter-spacing:2px}
-.dash-brand span{display:block;color:#c4a66a;font-size:9px;letter-spacing:2px;margin-top:5px}
-.signout,.back-btn{border:1px solid #39362e;background:transparent;padding:11px 14px;font-size:9px;letter-spacing:1px;font-weight:700;color:#c4b58f;cursor:pointer}
-.welcome{margin:40px 0 25px}
-.eyebrow,.section-label{font-size:9px;color:#c4a66a;letter-spacing:3px;font-weight:700;margin-bottom:13px}
-.welcome h1{font-size:49px}
-.welcome p{font-size:12px;color:#89877f;line-height:1.7}
-.edition{background:#171817;border:1px solid #302c22;padding:17px 19px;display:flex;justify-content:space-between;margin-bottom:24px;font-size:9px;letter-spacing:2px;font-weight:700}
-.edition span:last-child{color:#c4a66a}
-.action-card{background:#111316;border:1px solid #292720;padding:23px;margin-bottom:13px}
-.action-card h2{font:600 29px 'Cormorant Garamond',serif;margin-bottom:7px}
-.action-card p{font-size:11px;color:#89877f;margin-bottom:18px}
-.action-btn.secondary{background:transparent;border:1px solid #78633e;color:#d0b477}
-.action-btn.secondary:hover{background:#1c1a15}
-.telegram-link{display:block;text-align:center;text-decoration:none;margin-top:16px;padding:14px;border:1px solid #315e79;color:#8fc9ed;font-size:10px;letter-spacing:2px;font-weight:700}
-.status-card{margin-top:24px;padding:20px;border:1px solid #292720;background:#111316}
-.status-title{font-size:9px;letter-spacing:2px;font-weight:700;margin-bottom:12px}
-.status-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#89877f;padding:10px 0;border-top:1px solid #292720}
-.status-line strong{color:#c4a66a;font-size:10px;text-align:right;overflow-wrap:anywhere}
-
-/* ROOM */
-.room-code{font:700 32px 'DM Sans',sans-serif;letter-spacing:7px;color:#d0b477;text-align:center;padding:20px 0}
-.room-box{background:#0c0e10;border:1px solid #292720;padding:20px;margin:18px 0}
-.member{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #292720;font-size:12px}
-.member:last-child{border:0}
-.member small{color:#c4a66a;font-size:9px;letter-spacing:1px}
-.room-status{font-size:10px;color:#c4a66a;letter-spacing:2px;font-weight:700}
-.copy-btn{width:100%;margin-top:12px;height:42px;background:transparent;border:1px solid #78633e;color:#d0b477;font-size:9px;letter-spacing:2px;font-weight:700;cursor:pointer}
-.ai-info{padding:15px;background:#171817;border:1px solid #302c22;margin:14px 0;font-size:11px;color:#aaa494;line-height:1.8}
-.ai-info strong{color:#d0b477}
-.start-btn{margin-top:12px}
-.start-btn:not(:disabled){animation:startGlow 1.8s ease-in-out infinite alternate}
-
-/* FLAME EFFECTS */
-.fire-particles{
- position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5
-}
-.fire-particles span{
- position:absolute;bottom:-25px;width:5px;height:5px;
- border-radius:50%;background:#ffae32;
- box-shadow:0 0 12px 3px #ff7200;opacity:0;
- animation:emberRise linear infinite
-}
-.fire-particles span:nth-child(1){left:8%;animation-duration:7s}
-.fire-particles span:nth-child(2){left:19%;animation-duration:9s;animation-delay:2s}
-.fire-particles span:nth-child(3){left:32%;animation-duration:8s;animation-delay:1s}
-.fire-particles span:nth-child(4){left:47%;animation-duration:10s;animation-delay:3s}
-.fire-particles span:nth-child(5){left:62%;animation-duration:7s;animation-delay:2s}
-.fire-particles span:nth-child(6){left:75%;animation-duration:9s;animation-delay:4s}
-.fire-particles span:nth-child(7){left:88%;animation-duration:8s;animation-delay:1s}
-.fire-particles span:nth-child(8){left:96%;animation-duration:11s;animation-delay:3s}
-
-body::before{
- content:"";position:fixed;inset:auto 0 0;height:230px;
- pointer-events:none;z-index:-1;opacity:.23;
- background:
- radial-gradient(ellipse at 10% 100%,#ff7900 0%,transparent 40%),
- radial-gradient(ellipse at 35% 100%,#d99a27 0%,transparent 35%),
- radial-gradient(ellipse at 70% 100%,#ff6500 0%,transparent 38%),
- radial-gradient(ellipse at 95% 100%,#e4a52b 0%,transparent 35%);
- filter:blur(28px);animation:flameGlow 3s ease-in-out infinite alternate
-}
-@keyframes emberRise{
- 0%{transform:translate(0,0) scale(.4);opacity:0}
- 15%{opacity:.8}
- 50%{transform:translate(18px,-45vh) scale(1)}
- 100%{transform:translate(-15px,-100vh) scale(.2);opacity:0}
-}
-@keyframes flameGlow{
- from{opacity:.12;transform:scaleX(.95)}
- to{opacity:.32;transform:scaleX(1.08)}
-}
-@keyframes startGlow{
- from{box-shadow:0 0 5px #d99a2733}
- to{box-shadow:0 0 20px #ff8c3980}
-}
-@keyframes appear{
- from{opacity:0;transform:translateY(13px)}
- to{opacity:1;transform:translateY(0)}
-}
-@media(max-width:480px){
- body{padding:16px}.card{padding:30px 21px}
- h1{font-size:38px}.welcome h1{font-size:43px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important}
-}
+body{background:#090a0c;color:#eeeae0;font-family:'DM Sans',sans-serif;padding:16px;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:680px;margin:22px auto;animation:appear .4s}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #302c22;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:45px;height:45px;object-fit:contain}
+.brand strong{font-size:10px;letter-spacing:2px}
+.brand small{display:block;color:#c4a66a;font-size:9px;margin-top:5px;letter-spacing:2px}
+.card{background:#111316;border:1px solid #302c22;padding:24px;margin:18px 0}
+h1{font:600 43px 'Cormorant Garamond',serif;margin:28px 0 8px}
+h2{font:600 28px 'Cormorant Garamond',serif;margin-bottom:8px}
+p{font-size:12px;color:#918e84;line-height:1.7}
+.label{font-size:9px;letter-spacing:2px;color:#c4a66a;font-weight:700;margin:15px 0 8px}
+input{width:100%;height:48px;background:#0b0d0f;border:1px solid #39362e;color:#eeeae0;padding:0 13px;margin:7px 0 13px;outline:none}
+input:focus{border-color:#c4a66a}
+.btn{width:100%;min-height:48px;background:#c4a66a;border:1px solid #c4a66a;color:#111;font-size:10px;font-weight:700;letter-spacing:2px;margin:7px 0}
+.btn.alt{background:transparent;color:#d0b477;border-color:#78633e}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{background:transparent;border:1px solid #78633e;color:#d0b477;padding:10px;font-size:9px;letter-spacing:1px}
+.message{font-size:11px;color:#d18a78;text-align:center;min-height:20px;margin:10px 0}
+.member{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #292720;font-size:12px}
+.member small{color:#c4a66a}
+.code{font-size:32px;letter-spacing:7px;text-align:center;color:#d0b477;padding:20px}
+.stat{background:#171817;border:1px solid #302c22;padding:14px;margin:10px 0;font-size:11px;color:#aaa494;line-height:2}
+.stat strong{color:#d0b477}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.team{background:#0b0d0f;border:1px solid #39362e;color:#eeeae0;padding:16px 8px;min-height:95px}
+.team.selected{border-color:#d0b477;background:#211d14}
+.team span{font-size:24px;display:block}
+.team b{display:block;font-size:12px;margin:7px}
+.team small{font-size:9px;color:#aaa494}
+.chatlog{height:180px;overflow:auto;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin:10px 0}
+.chatline{font-size:11px;padding:7px 0;border-bottom:1px solid #252525;overflow-wrap:anywhere}
+.chatline b{color:#d0b477}
+.player{text-align:center;background:#0b0d0f;border:1px solid #39362e;padding:20px;margin:15px 0}
+.price{font:600 35px 'Cormorant Garamond',serif;color:#d0b477;margin:12px}
+footer{text-align:center;color:#666158;font-size:9px;letter-spacing:2px;margin:25px}
+a{color:#8fc9ed}
+.fire{position:fixed;bottom:0;left:0;right:0;height:150px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 100%,#ff790033,transparent 60%),radial-gradient(ellipse at 80% 100%,#d99a2733,transparent 60%)}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:430px){h1{font-size:37px}.card{padding:18px}}
 </style>
 </head>
-
 <body>
+<div class="fire"></div>
 
-<div class="fire-particles" aria-hidden="true">
- <span></span><span></span><span></span><span></span>
- <span></span><span></span><span></span><span></span>
-</div>
-
-<!-- LOGIN -->
-<div class="container" id="authScreen">
- <header class="brand">
-  <img src="image.png" class="logo" alt="Logo">
-  <div class="brand-name">IPL AUCTION SIMULATOR</div>
-  <div class="brand-sub">THE 2027 EDITION</div>
- </header>
- <main class="card">
-  <div class="topline"></div>
-  <h1 id="heading">Create your account</h1>
-  <p class="subtitle" id="subtitle">Your auction experience starts here.</p>
+<section class="wrap" id="auth">
+ <div style="text-align:center;margin-bottom:25px">
+  <img src="image.png" style="width:75px;height:75px;object-fit:contain" alt="Logo">
+  <div style="font-size:11px;letter-spacing:4px">IPL AUCTION SIMULATOR</div>
+  <div class="label">THE 2027 EDITION</div>
+ </div>
+ <div class="card">
+  <h1 id="authTitle">Create your account.</h1>
+  <p>Enter the auction arena.</p>
   <form id="authForm">
-   <div class="field">
-    <label>EMAIL ADDRESS</label>
-    <input id="email" type="email" placeholder="Enter your email" required>
-   </div>
-   <div class="field">
-    <label>PASSWORD</label>
-    <input id="password" type="password" placeholder="Minimum 6 characters" minlength="6" required>
-   </div>
-   <button class="main-btn" id="submitBtn">CREATE ACCOUNT</button>
-   <p class="message" id="message"></p>
+   <div class="label">EMAIL ADDRESS</div>
+   <input id="email" type="email" placeholder="Email address" required>
+   <div class="label">PASSWORD</div>
+   <input id="password" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+   <button class="btn" id="authSubmit">CREATE ACCOUNT</button>
   </form>
-  <div class="switch">
-   <span id="switchText">Already have an account?</span>
-   <button type="button" id="switchBtn">LOGIN</button>
-  </div>
- </main>
- <footer class="footer">BY @YOURKLASS · 2027</footer>
-</div>
+  <button class="small" id="switchAuth">Already registered? Login</button>
+  <div class="message" id="authMsg"></div>
+ </div>
+ <footer>BY @YOURKLASS · 2027</footer>
+</section>
 
-<!-- DASHBOARD -->
-<div class="dashboard" id="dashboard" hidden>
- <header class="dash-header">
-  <div class="dash-brand">
-   <img src="image.png" class="dash-logo" alt="Logo">
-   <div><strong>IPL AUCTION SIMULATOR</strong><span>2027 EDITION</span></div>
-  </div>
-  <button class="signout" id="logoutBtn">SIGN OUT</button>
+<section class="wrap" id="dashboard" hidden>
+ <header>
+  <div class="brand"><img src="image.png" alt=""><div><strong>IPL AUCTION SIMULATOR</strong><small>2027 EDITION</small></div></div>
+  <button class="small" id="logout">SIGN OUT</button>
  </header>
-
- <section class="welcome">
-  <div class="eyebrow">YOUR AUCTION EXPERIENCE</div>
-  <h1>Welcome to the<br>Auction.</h1>
-  <p>Your account is ready. Build your ultimate IPL squad.</p>
- </section>
-
- <div class="edition"><span>IPL AUCTION</span><span>2027 SEASON</span></div>
- <div class="section-label">GAME LOBBY</div>
-
- <section class="action-card">
-  <h2>Your Username</h2>
-  <p>Choose the name everyone will see inside the room.</p>
-  <div class="field">
-   <label>PLAYER NAME</label>
-   <input id="usernameInput" type="text" maxlength="16" placeholder="Enter your username" autocomplete="nickname">
-  </div>
- </section>
-
- <section class="action-card">
+ <h1>Welcome to the<br>Auction.</h1>
+ <p>Create a private room or join your friends.</p>
+ <div class="card">
+  <div class="label">YOUR PLAYER NAME</div>
+  <input id="username" maxlength="16" placeholder="Enter username">
   <h2>Create a Room</h2>
   <p>Become the host and invite your friends.</p>
-  <button class="action-btn" id="createRoomBtn">CREATE ROOM</button>
- </section>
-
- <section class="action-card">
+  <button class="btn" id="create">CREATE ROOM</button>
+  <hr style="border-color:#302c22;margin:20px 0">
   <h2>Join a Room</h2>
-  <p>Enter a room code to join an existing auction.</p>
-  <div class="field">
-   <input id="roomCodeInput" maxlength="6" placeholder="ENTER 6-CHARACTER CODE" autocomplete="off">
-  </div>
-  <button class="action-btn secondary" id="joinRoomBtn">JOIN ROOM</button>
- </section>
-
- <a class="telegram-link" href="https://t.me/ipl2027auctionsimulator" target="_blank" rel="noopener">JOIN OUR TELEGRAM CHANNEL ↗</a>
-
- <div class="status-card">
-  <div class="status-title">ACCOUNT INFORMATION</div>
-  <div class="status-line"><span>Signed in as</span><strong id="userEmail">Loading</strong></div>
-  <div class="status-line"><span>Authentication</span><strong>VERIFIED</strong></div>
+  <input id="joinCode" maxlength="6" placeholder="6 CHARACTER ROOM CODE">
+  <button class="btn alt" id="join">JOIN ROOM</button>
+  <div class="message" id="dashMsg"></div>
  </div>
- <p class="dash-message" id="dashMessage"></p>
- <footer class="footer">IPL AUCTION SIMULATOR · BY @YOURKLASS</footer>
-</div>
+ <p style="text-align:center"><a href="https://t.me/ipl2027auctionsimulator" target="_blank">JOIN TELEGRAM CHANNEL ↗</a></p>
+ <footer>BY @YOURKLASS</footer>
+</section>
 
-<!-- ROOM LOBBY -->
-<div class="dashboard" id="roomScreen" hidden>
- <header class="dash-header">
-  <div class="dash-brand">
-   <img src="image.png" class="dash-logo" alt="Logo">
-   <div><strong>AUCTION ROOM</strong><span>IPL 2027 EDITION</span></div>
-  </div>
-  <button class="back-btn" id="backBtn">DASHBOARD</button>
+<section class="wrap" id="lobby" hidden>
+ <header>
+  <div class="brand"><img src="image.png" alt=""><div><strong>AUCTION ROOM</strong><small>PRIVATE LOBBY</small></div></div>
+  <button class="small" id="back">DASHBOARD</button>
  </header>
-
- <section class="welcome">
-  <div class="eyebrow">PRIVATE AUCTION LOBBY</div>
-  <h1>Room Lobby.</h1>
-  <p>Invite your friends and get ready for the auction.</p>
- </section>
-
+ <h1>Room Lobby.</h1>
  <div class="card">
-  <div class="section-label">YOUR ROOM CODE</div>
-  <div class="room-code" id="displayRoomCode">------</div>
-  <button class="copy-btn" id="copyCodeBtn">COPY ROOM CODE</button>
-
-  <div class="room-box">
-   <div class="room-status" id="roomStatus">WAITING FOR PLAYERS</div>
-   <div style="font:600 22px 'Cormorant Garamond',serif;margin-top:8px">Participants</div>
-   <div id="membersList"></div>
-  </div>
-
-  <div class="ai-info">
-   <strong>AI TEAMS</strong><br>
-   Real players: <strong id="realCount">1</strong>/10<br>
-   AI-controlled team slots: <strong id="aiCount">9</strong><br>
-   Minimum 2 real players required to start.
-  </div>
-
-  <button class="action-btn start-btn" id="startMatchBtn" disabled>WAITING FOR 2 PLAYERS</button>
-  <p class="dash-message" id="roomMessage"></p>
-  <a class="telegram-link" href="https://t.me/ipl2027auctionsimulator" target="_blank" rel="noopener">JOIN OUR TELEGRAM CHANNEL ↗</a>
+  <div class="label">YOUR ROOM CODE</div>
+  <div class="code" id="roomCode">------</div>
+  <button class="btn alt" id="copy">COPY ROOM CODE</button>
+  <div class="label">PARTICIPANTS</div>
+  <div id="members">Loading...</div>
+  <div class="stat">Real players: <strong id="realCount">0</strong>/10<br>AI slots: <strong id="aiCount">10</strong><br>Minimum 2 real players to start.</div>
+  <button class="btn" id="start" disabled>WAITING FOR PLAYERS</button>
+  <div class="message" id="lobbyMsg"></div>
  </div>
- <footer class="footer">IPL AUCTION SIMULATOR · BY @YOURKLASS</footer>
-</div>
+ <div class="card">
+  <h2>Room Chat</h2>
+  <div class="chatlog" id="chatLog"></div>
+  <input id="chatInput" maxlength="250" placeholder="Write a message...">
+  <button class="btn alt" id="sendChat">SEND MESSAGE</button>
+ </div>
+ <footer>IPL AUCTION SIMULATOR · BY @YOURKLASS</footer>
+</section>
+
+<section class="wrap" id="teams" hidden>
+ <header><div class="brand"><img src="image.png" alt=""><div><strong>TEAM SELECTION</strong><small>CHOOSE YOUR FRANCHISE</small></div></div><button class="small" id="teamBack">LOBBY</button></header>
+ <h1>Select your team.</h1>
+ <p>Choose one IPL franchise for your auction squad.</p>
+ <div class="card">
+  <div class="grid" id="teamGrid"></div>
+  <button class="btn" id="confirmTeam" disabled>CONFIRM TEAM</button>
+  <div class="message" id="teamMsg"></div>
+ </div>
+</section>
+
+<section class="wrap" id="auction" hidden>
+ <header><div class="brand"><img src="image.png" alt=""><div><strong>LIVE AUCTION</strong><small>IPL 2027</small></div></div><button class="small" id="auctionBack">TEAMS</button></header>
+ <h1>The Auction.</h1>
+ <div class="card">
+  <div class="stat">Selected team: <strong id="myTeam">Not selected</strong><br>Remaining demo purse: <strong id="purse">₹120 Cr</strong></div>
+  <div class="player">
+   <div class="label">DEMO PLAYER CARD</div>
+   <h2>Player database pending</h2>
+   <p>Official 132-player list will be added after verification.</p>
+   <div class="price" id="bidPrice">₹0.20 Cr</div>
+   <p>Local demo controls only — not a live multiplayer auction.</p>
+  </div>
+  <button class="btn" id="bid">PLACE DEMO BID + ₹0.20 Cr</button>
+  <button class="btn alt" id="sold">MARK SOLD (DEMO)</button>
+  <button class="btn alt" id="unsold">MARK UNSOLD (DEMO)</button>
+  <div class="message" id="auctionMsg"></div>
+ </div>
+</section>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,runTransaction,serverTimestamp,onSnapshot,collection,addDoc,query,orderBy,limit}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,doc,runTransaction,serverTimestamp,
- onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig={
+const app=initializeApp({
  apiKey:"AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
  authDomain:"ipl-2027-auction-2ac72.firebaseapp.com",
  projectId:"ipl-2027-auction-2ac72",
  storageBucket:"ipl-2027-auction-2ac72.firebasestorage.app",
  messagingSenderId:"393414293822",
- appId:"1:393414293822:web:040bcc6effce0b8261546f",
- measurementId:"G-REVSD4YK4L"
+ appId:"1:393414293822:web:040bcc6effce0b8261546f"
+});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+let login=false,room=null,roomStop=null,chatStop=null,selectedTeam="",purse=120,bid=.2;
+
+const teams=[
+["CSK","Chennai Super Kings","🦁"],["MI","Mumbai Indians","🔵"],
+["RCB","Royal Challengers Bengaluru","🔴"],["KKR","Kolkata Knight Riders","🟣"],
+["SRH","Sunrisers Hyderabad","🟠"],["RR","Rajasthan Royals","🩷"],
+["DC","Delhi Capitals","🔷"],["PBKS","Punjab Kings","🔴"],
+["GT","Gujarat Titans","⚫"],["LSG","Lucknow Super Giants","🟦"]
+];
+
+function screen(id){["auth","dashboard","lobby","teams","auction"].forEach(x=>$(x).hidden=x!==id)}
+function msg(id,t){$(id).textContent=t}
+function getName(){let n=$("username").value.trim();if(!/^[a-zA-Z0-9_ ]{2,16}$/.test(n)){msg("dashMsg","Username must be 2–16 characters.");return null}return n}
+function stop(){if(roomStop)roomStop();if(chatStop)chatStop();roomStop=chatStop=null}
+function errorText(e){
+ const map={"permission-denied":"Firestore Rules rejected this action. Check Rules.","unavailable":"Firebase unavailable. Check internet.","not-found":"Room not found.","unauthenticated":"Please login again."};
+ return map[e.code]||e.message||"Something went wrong.";
+}
+
+$("switchAuth").onclick=()=>{login=!login;$("authTitle").textContent=login?"Welcome back.":"Create your account.";$("authSubmit").textContent=login?"LOGIN":"CREATE ACCOUNT";$("switchAuth").textContent=login?"Need an account? Create one":"Already registered? Login"};
+$("authForm").onsubmit=async e=>{
+ e.preventDefault();$("authSubmit").disabled=true;
+ try{if(login)await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);else await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
+ catch(e){msg("authMsg",errorText(e))}
+ finally{$("authSubmit").disabled=false}
+};
+onAuthStateChanged(auth,u=>{if(u)screen("dashboard");else{stop();room=null;screen("auth")}});
+$("logout").onclick=()=>signOut(auth);
+
+function makeCode(){let c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+$("create").onclick=async()=>{
+ const u=auth.currentUser,n=getName();if(!u||!n)return;
+ $("create").disabled=true;msg("dashMsg","Creating room...");
+ try{
+  let code=null;
+  for(let i=0;i<8;i++){
+   let candidate=makeCode(),ref=doc(db,"rooms",candidate);
+   try{
+    await runTransaction(db,async tx=>{
+     const s=await tx.get(ref);if(s.exists())throw Error("CODE_TAKEN");
+     tx.set(ref,{hostUid:u.uid,members:[u.uid],usernames:{[u.uid]:n},status:"waiting",createdAt:serverTimestamp()});
+    });
+    code=candidate;break;
+   }catch(e){if(e.message!=="CODE_TAKEN")throw e}
+  }
+  if(!code)throw Error("Could not generate room code.");
+  enterRoom(code);
+ }catch(e){msg("dashMsg","Create failed: "+errorText(e))}
+ finally{$("create").disabled=false}
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
-
-let isLogin=false;
-let currentRoom=null;
-let unsubscribeRoom=null;
-
-function showScreen(screen){
- $("authScreen").hidden=screen!=="auth";
- $("dashboard").hidden=screen!=="dashboard";
- $("roomScreen").hidden=screen!=="room";
-}
-
-function setMessage(id,text,color="#d18a78"){
- $(id).textContent=text;
- $(id).style.color=color;
-}
-
-function getUsername(){
- const name=$("usernameInput").value.trim();
- if(!/^[a-zA-Z0-9_ ]{2,16}$/.test(name)){
-  setMessage("dashMessage","Username: 2–16 letters, numbers or underscores.");
-  $("usernameInput").focus();
-  return null;
- }
- return name;
-}
-
-/* AUTH */
-
-$("switchBtn").addEventListener("click",()=>{
- isLogin=!isLogin;
- $("heading").textContent=isLogin?"Welcome back":"Create your account";
- $("subtitle").textContent=isLogin?"Sign in to continue your auction.":"Your auction experience starts here.";
- $("submitBtn").textContent=isLogin?"LOGIN & ENTER":"CREATE ACCOUNT";
- $("switchText").textContent=isLogin?"New to the simulator?":"Already have an account?";
- $("switchBtn").textContent=isLogin?"CREATE ACCOUNT":"LOGIN";
- setMessage("message","");
-});
-
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=$("email").value.trim();
- const password=$("password").value;
- $("submitBtn").disabled=true;
- $("submitBtn").textContent="PLEASE WAIT...";
- setMessage("message","");
-
- try{
-  if(isLogin)await signInWithEmailAndPassword(auth,email,password);
-  else await createUserWithEmailAndPassword(auth,email,password);
- }catch(error){
-  const errors={
-   "auth/email-already-in-use":"Account already exists. Please login.",
-   "auth/invalid-email":"Enter a valid email address.",
-   "auth/weak-password":"Password must be at least 6 characters.",
-   "auth/invalid-credential":"Incorrect email or password.",
-   "auth/network-request-failed":"Network error. Try again."
-  };
-  setMessage("message",errors[error.code]||error.message);
- }finally{
-  $("submitBtn").disabled=false;
-  $("submitBtn").textContent=isLogin?"LOGIN & ENTER":"CREATE ACCOUNT";
- }
-});
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  $("userEmail").textContent=user.email||"Verified account";
-  showScreen("dashboard");
- }else{
-  stopRoomListener();
-  currentRoom=null;
-  showScreen("auth");
- }
-});
-
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
-
-/* ROOM CODE */
-
-function makeRoomCode(){
- const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
- let code="";
- for(let i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
- return code;
-}
-
-/* CREATE ROOM */
-
-$("createRoomBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- if(!user)return;
-
- const username=getUsername();
- if(!username)return;
-
- const button=$("createRoomBtn");
- button.disabled=true;
- button.textContent="CREATING ROOM...";
- setMessage("dashMessage","");
-
- try{
-  let createdCode=null;
-
-  for(let attempt=0;attempt<5;attempt++){
-   const code=makeRoomCode();
-   const ref=doc(db,"rooms",code);
-
-   try{
-    await runTransaction(db,async transaction=>{
-     const snap=await transaction.get(ref);
-     if(snap.exists())throw new Error("CODE_TAKEN");
-
-     transaction.set(ref,{
-      hostUid:user.uid,
-      members:[user.uid],
-      usernames:{[user.uid]:username},
-      status:"waiting",
-      createdAt:serverTimestamp()
-     });
-    });
-    createdCode=code;
-    break;
-   }catch(error){
-    if(error.message!=="CODE_TAKEN")throw error;
-   }
-  }
-
-  if(!createdCode)throw new Error("Could not generate a room code. Try again.");
-  openRoom(createdCode);
-
- }catch(error){
-  setMessage("dashMessage","Room creation failed: "+error.message);
- }finally{
-  button.disabled=false;
-  button.textContent="CREATE ROOM";
- }
-});
-
-/* JOIN ROOM */
-
-$("joinRoomBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- if(!user)return;
-
- const code=$("roomCodeInput").value.trim().toUpperCase();
- if(!/^[A-Z2-9]{6}$/.test(code)){
-  setMessage("dashMessage","Enter a valid 6-character room code.");
-  return;
- }
-
- const username=getUsername();
- if(!username)return;
-
- const button=$("joinRoomBtn");
- button.disabled=true;
- button.textContent="JOINING...";
- setMessage("dashMessage","");
-
+$("join").onclick=async()=>{
+ const u=auth.currentUser,n=getName(),code=$("joinCode").value.trim().toUpperCase();
+ if(!u||!n)return;if(!/^[A-Z2-9]{6}$/.test(code)){msg("dashMsg","Enter a valid 6-character code.");return}
+ $("join").disabled=true;msg("dashMsg","Joining room...");
  try{
   const ref=doc(db,"rooms",code);
-
-  await runTransaction(db,async transaction=>{
-   const snap=await transaction.get(ref);
-   if(!snap.exists())throw new Error("Room not found. Check the code.");
-
-   const data=snap.data();
-   if(data.status!=="waiting")throw new Error("This room has already started.");
-
-   if(data.members.includes(user.uid)){
-    const existingName=data.usernames?.[user.uid];
-    if(existingName&&existingName!==username){
-     transaction.update(ref,{[`usernames.${user.uid}`]:username});
-    }
-    return;
-   }
-
-   if(data.members.length>=10)throw new Error("Room is full. Maximum 10 players.");
-
-   const names=Object.values(data.usernames||{}).map(n=>String(n).toLowerCase());
-   if(names.includes(username.toLowerCase())){
-    throw new Error("Username already taken in this room. Choose another.");
-   }
-
-   transaction.update(ref,{
-    members:[...data.members,user.uid],
-    [`usernames.${user.uid}`]:username
-   });
+  await runTransaction(db,async tx=>{
+   const s=await tx.get(ref);if(!s.exists())throw Error("Room not found.");
+   const d=s.data();if(d.status!=="waiting")throw Error("Match already started.");
+   if(d.members.includes(u.uid)){if(d.usernames?.[u.uid]!==n)tx.update(ref,{[`usernames.${u.uid}`]:n});return}
+   if(d.members.length>=10)throw Error("Room is full.");
+   if(Object.values(d.usernames||{}).some(x=>String(x).toLowerCase()===n.toLowerCase()))throw Error("Username already taken.");
+   tx.update(ref,{members:[...d.members,u.uid],[`usernames.${u.uid}`]:n});
   });
+  enterRoom(code);
+ }catch(e){msg("dashMsg","Join failed: "+errorText(e))}
+ finally{$("join").disabled=false}
+};
 
-  openRoom(code);
+function enterRoom(code){
+ stop();room=code;$("roomCode").textContent=code;screen("lobby");
+ roomStop=onSnapshot(doc(db,"rooms",code),s=>{
+  if(!s.exists()){msg("lobbyMsg","Room no longer exists.");return}
+  const d=s.data(),u=auth.currentUser;
+  if(!u||!d.members.includes(u.uid)){msg("lobbyMsg","You are not a room member.");return}
+  $("members").innerHTML="";
+  d.members.forEach(id=>{
+   const r=document.createElement("div");r.className="member";
+   const name=document.createElement("span");name.textContent=d.usernames?.[id]||"Player";
+   const role=document.createElement("small");role.textContent=id===d.hostUid?"HOST":id===u.uid?"YOU":"PLAYER";
+   r.append(name,role);$("members").append(r);
+  });
+  let count=d.members.length,host=u.uid===d.hostUid,started=d.status==="started";
+  $("realCount").textContent=count;$("aiCount").textContent=10-count;
+  $("start").disabled=!host||count<2||started;
+  $("start").textContent=started?"MATCH STARTED":!host?"WAITING FOR HOST":count<2?"WAITING FOR 2 PLAYERS":"START MATCH";
+  if(started)screen("teams");
+ },e=>msg("lobbyMsg",errorText(e)));
 
- }catch(error){
-  setMessage("dashMessage",error.message||"Could not join room.");
- }finally{
-  button.disabled=false;
-  button.textContent="JOIN ROOM";
- }
-});
-
-/* LIVE ROOM */
-
-function stopRoomListener(){
- if(unsubscribeRoom){
-  unsubscribeRoom();
-  unsubscribeRoom=null;
- }
+ const q=query(collection(db,"rooms",code,"chat"),orderBy("createdAt","asc"),limit(60));
+ chatStop=onSnapshot(q,s=>{
+  $("chatLog").innerHTML="";
+  s.forEach(x=>{
+   const d=x.data(),line=document.createElement("div");line.className="chatline";
+   const b=document.createElement("b");b.textContent=(d.name||"Player")+": ";
+   const t=document.createElement("span");t.textContent=d.text||"";
+   line.append(b,t);$("chatLog").append(line);
+  });
+  $("chatLog").scrollTop=$("chatLog").scrollHeight;
+ },e=>msg("lobbyMsg","Chat: "+errorText(e)));
 }
 
-function openRoom(code){
- stopRoomListener();
- currentRoom=code;
- $("displayRoomCode").textContent=code;
- $("membersList").textContent="Loading participants...";
- setMessage("roomMessage","");
- showScreen("room");
+$("back").onclick=()=>{stop();room=null;screen("dashboard")};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(room);msg("lobbyMsg","Room code copied.")}catch{msg("lobbyMsg","Copy unavailable; note the code.")}};
 
- const ref=doc(db,"rooms",code);
-
- unsubscribeRoom=onSnapshot(ref,snap=>{
-  if(!snap.exists()){
-   setMessage("roomMessage","This room no longer exists.");
-   return;
-  }
-
-  const data=snap.data();
-  const user=auth.currentUser;
-
-  if(!user||!data.members.includes(user.uid)){
-   setMessage("roomMessage","You are no longer a member of this room.");
-   return;
-  }
-
-  const count=data.members.length;
-  const isHost=user.uid===data.hostUid;
-  const started=data.status==="started";
-
-  $("roomStatus").textContent=started?"MATCH STARTED":"WAITING FOR PLAYERS";
-  $("realCount").textContent=count;
-  $("aiCount").textContent=Math.max(0,10-count);
-  $("membersList").innerHTML="";
-
-  data.members.forEach(uid=>{
-   const row=document.createElement("div");
-   row.className="member";
-
-   const name=document.createElement("span");
-   name.textContent=data.usernames?.[uid]||"Player";
-
-   const role=document.createElement("small");
-   role.textContent=uid===data.hostUid?"HOST":uid===user.uid?"YOU":"PLAYER";
-
-   row.append(name,role);
-   $("membersList").appendChild(row);
-  });
-
-  const startButton=$("startMatchBtn");
-  startButton.disabled=!isHost||count<2||started;
-
-  if(started)startButton.textContent="MATCH STARTED";
-  else if(!isHost)startButton.textContent="WAITING FOR HOST";
-  else if(count<2)startButton.textContent="WAITING FOR 2 PLAYERS";
-  else startButton.textContent="START MATCH";
-
-  setMessage("roomMessage",count+"/10 REAL PLAYERS IN ROOM","#c4a66a");
-
- },error=>{
-  setMessage("roomMessage","Live room update failed: "+error.message);
- });
-}
-
-/* START MATCH */
-
-$("startMatchBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- if(!user||!currentRoom)return;
-
- const button=$("startMatchBtn");
- button.disabled=true;
- button.textContent="STARTING MATCH...";
-
+$("start").onclick=async()=>{
+ const u=auth.currentUser;if(!u||!room)return;
+ $("start").disabled=true;
  try{
-  const ref=doc(db,"rooms",currentRoom);
-
-  await runTransaction(db,async transaction=>{
-   const snap=await transaction.get(ref);
-   if(!snap.exists())throw new Error("Room not found.");
-
-   const data=snap.data();
-   if(data.hostUid!==user.uid)throw new Error("Only the host can start the match.");
-   if(data.status!=="waiting")throw new Error("Match has already started.");
-   if(data.members.length<2)throw new Error("At least 2 real players are required.");
-
-   transaction.update(ref,{status:"started"});
+  await runTransaction(db,async tx=>{
+   const ref=doc(db,"rooms",room),s=await tx.get(ref);
+   if(!s.exists())throw Error("Room not found.");
+   const d=s.data();if(d.hostUid!==u.uid)throw Error("Only host can start.");
+   if(d.status!=="waiting"||d.members.length<2)throw Error("At least 2 players required.");
+   tx.update(ref,{status:"started"});
   });
+ }catch(e){msg("lobbyMsg",errorText(e));$("start").disabled=false}
+};
 
- }catch(error){
-  setMessage("roomMessage",error.message);
-  button.disabled=false;
- }
+$("sendChat").onclick=async()=>{
+ const u=auth.currentUser,text=$("chatInput").value.trim(),name=$("username").value.trim();
+ if(!u||!room||!text)return;
+ $("sendChat").disabled=true;
+ try{await addDoc(collection(db,"rooms",room,"chat"),{uid:u.uid,name,text,createdAt:serverTimestamp()});$("chatInput").value=""}
+ catch(e){msg("lobbyMsg","Chat failed: "+errorText(e))}
+ finally{$("sendChat").disabled=false}
+};
+$("chatInput").onkeydown=e=>{if(e.key==="Enter")$("sendChat").click()};
+
+teams.forEach(([short,name,emoji])=>{
+ const b=document.createElement("button");b.className="team";
+ const icon=document.createElement("span");icon.textContent=emoji;
+ const title=document.createElement("b");title.textContent=short;
+ const sub=document.createElement("small");sub.textContent=name;
+ b.append(icon,title,sub);
+ b.onclick=()=>{selectedTeam=short;document.querySelectorAll(".team").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("confirmTeam").disabled=false};
+ $("teamGrid").append(b);
 });
-
-/* COPY AND NAVIGATION */
-
-$("copyCodeBtn").addEventListener("click",async()=>{
- try{
-  await navigator.clipboard.writeText(currentRoom);
-  $("copyCodeBtn").textContent="COPIED";
-  setTimeout(()=>$("copyCodeBtn").textContent="COPY ROOM CODE",1800);
- }catch{
-  setMessage("roomMessage","Copy unavailable. Please note the code manually.");
- }
-});
-
-$("backBtn").addEventListener("click",()=>{
- stopRoomListener();
- currentRoom=null;
- showScreen("dashboard");
-});
+$("confirmTeam").onclick=()=>{$("myTeam").textContent=selectedTeam;screen("auction")};
+$("teamBack").onclick=()=>screen("lobby");
+$("auctionBack").onclick=()=>screen("teams");
+$("bid").onclick=()=>{bid+=.2;$("bidPrice").textContent="₹"+bid.toFixed(2)+" Cr";msg("auctionMsg","Demo bid updated locally.")};
+$("sold").onclick=()=>{if(purse<bid){msg("auctionMsg","Insufficient demo purse.");return}purse-=bid;$("purse").textContent="₹"+purse.toFixed(2)+" Cr";msg("auctionMsg","Demo SOLD locally. Not saved to multiplayer auction.")};
+$("unsold").onclick=()=>msg("auctionMsg","Demo player marked UNSOLD locally.");
 </script>
 </body>
 </html>
