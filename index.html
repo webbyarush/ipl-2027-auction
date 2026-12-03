@@ -10,85 +10,154 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{background:#090a0c;color:#eeeae0;font-family:'DM Sans',sans-serif;padding:16px;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}
-.wrap{max-width:680px;margin:22px auto;animation:appear .4s}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:720px;margin:22px auto;animation:appear .35s}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #302c22;padding-bottom:16px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:45px;height:45px;object-fit:contain}
 .brand strong{font-size:10px;letter-spacing:2px}
 .brand small{display:block;color:#c4a66a;font-size:9px;margin-top:5px;letter-spacing:2px}
-.card{background:#111316;border:1px solid #302c22;padding:24px;margin:18px 0}
+.card{background:#111316;border:1px solid #302c22;padding:22px;margin:18px 0}
 h1{font:600 43px 'Cormorant Garamond',serif;margin:28px 0 8px}
 h2{font:600 28px 'Cormorant Garamond',serif;margin-bottom:8px}
 p{font-size:12px;color:#918e84;line-height:1.7}
 .label{font-size:9px;letter-spacing:2px;color:#c4a66a;font-weight:700;margin:15px 0 8px}
-input{width:100%;height:48px;background:#0b0d0f;border:1px solid #39362e;color:#eeeae0;padding:0 13px;margin:7px 0 13px;outline:none}
+input{width:100%;height:47px;background:#0b0d0f;border:1px solid #39362e;color:#eeeae0;padding:0 13px;margin:7px 0 13px;outline:none}
 input:focus{border-color:#c4a66a}
-.btn{width:100%;min-height:48px;background:#c4a66a;border:1px solid #c4a66a;color:#111;font-size:10px;font-weight:700;letter-spacing:2px;margin:7px 0}
+.btn{width:100%;min-height:47px;background:#c4a66a;border:1px solid #c4a66a;color:#111;font-size:10px;font-weight:700;letter-spacing:1.5px;margin:6px 0}
 .btn.alt{background:transparent;color:#d0b477;border-color:#78633e}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:disabled{opacity:.35;cursor:not-allowed}
 .small{background:transparent;border:1px solid #78633e;color:#d0b477;padding:10px;font-size:9px;letter-spacing:1px}
 .message{font-size:11px;color:#d18a78;text-align:center;min-height:20px;margin:10px 0}
-.member{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #292720;font-size:12px}
-.member small{color:#c4a66a}
-.code{font-size:32px;letter-spacing:7px;text-align:center;color:#d0b477;padding:20px}
-.stat{background:#171817;border:1px solid #302c22;padding:14px;margin:10px 0;font-size:11px;color:#aaa494;line-height:2}
+.member,.teamrow,.queueitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #292720;font-size:11px}
+.member small,.muted{color:#c4a66a}
+.code{font-size:32px;letter-spacing:7px;text-align:center;color:#d0b477;padding:16px}
+.stat{background:#171817;border:1px solid #302c22;padding:13px;margin:10px 0;font-size:11px;color:#aaa494;line-height:2}
 .stat strong{color:#d0b477}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.team{background:linear-gradient(145deg,#151719,#0b0d0f);border:1px solid #39362e;color:#eeeae0;padding:17px 10px;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:.25s}
-.team:hover{border-color:#9d8048;transform:translateY(-3px)}
-.team.selected{border-color:#d0b477;background:linear-gradient(145deg,#292315,#11100d)}
-.team-logo{width:78px;height:78px;object-fit:contain;display:block}
-.team-fallback{width:78px;height:78px;display:flex;align-items:center;justify-content:center;border:1px solid #80683e;border-radius:50%;color:#d0b477;font:700 23px 'Cormorant Garamond',serif}
-.team b{font-size:12px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.team{background:linear-gradient(145deg,#151719,#0b0d0f);border:1px solid #39362e;color:#eeeae0;padding:13px 8px;min-height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.team.selected{border-color:#d0b477;background:#292315}
+.team img{width:55px;height:55px;object-fit:contain}
+.team b{font-size:12px}
 .team small{font-size:9px;color:#aaa494;text-align:center}
-.chatlog{height:180px;overflow:auto;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin:10px 0}
-.chatline{font-size:11px;padding:7px 0;border-bottom:1px solid #252525;overflow-wrap:anywhere}
-.chatline b{color:#d0b477}
 .player{text-align:center;background:#0b0d0f;border:1px solid #39362e;padding:20px;margin:15px 0}
 .price{font:600 35px 'Cormorant Garamond',serif;color:#d0b477;margin:12px}
+.chatlog{height:160px;overflow:auto;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin:10px 0}
+.chatline{font-size:11px;padding:6px 0;border-bottom:1px solid #252525;overflow-wrap:anywhere}
+.chatline b{color:#d0b477}
+.poster{background:#101216;border:1px solid #80683e;padding:18px;margin:15px 0}
+.poster h2{color:#d0b477}
+.coinbox{background:linear-gradient(135deg,#241e10,#111316);border:1px solid #80683e;padding:16px;margin:15px 0}
+.coinvalue{font:700 30px 'Cormorant Garamond',serif;color:#e7bd64}
 footer{text-align:center;color:#666158;font-size:9px;letter-spacing:2px;margin:25px}
 a{color:#8fc9ed}
-.coinbox{background:linear-gradient(135deg,#241e10,#111316);border:1px solid #80683e;padding:18px;margin:15px 0}
-.coinvalue{font:700 34px 'Cormorant Garamond',serif;color:#e7bd64}
-.coinrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.queueitem{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #302c22;font-size:12px}
-.queueitem small{color:#aaa494}
-.queueitem.active{border-left:3px solid #d0b477;background:#1b1914}
-.teamstats{font-size:11px;color:#aaa494;line-height:1.9}
-.poster{background:#101216;border:1px solid #80683e;padding:20px;margin:15px 0}
-.poster h2{color:#d0b477}
 #loading{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .loader{width:34px;height:34px;border:3px solid #39362e;border-top-color:#d0b477;border-radius:50%;animation:spin .8s linear infinite;margin:20px}
+
+/* Premium coin wallet */
+.coin-widget{
+ position:fixed;
+ top:12px;
+ right:12px;
+ z-index:100;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:7px 11px 7px 7px;
+ background:linear-gradient(145deg,#211b0e,#101113);
+ border:1px solid #80683e;
+ box-shadow:0 4px 20px #0009,0 0 12px #d0a44718;
+ border-radius:30px;
+}
+.coin-sticker{
+ width:34px;
+ height:34px;
+ flex-shrink:0;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#30200a;
+ font-family:Georgia,serif;
+ font-weight:900;
+ font-size:19px;
+ background:radial-gradient(circle at 35% 30%,#fff0a8,#e6b84e 45%,#96651e 100%);
+ border:2px solid #f4d88a;
+ box-shadow:inset 0 0 0 2px #a87526;
+}
+.coin-info{display:flex;flex-direction:column;gap:2px}
+.coin-info small{font-size:8px;letter-spacing:1.3px;color:#b9a477}
+.coin-info strong{font:700 15px 'DM Sans',sans-serif;color:#f2cf78}
+.coin-reward{
+ background:transparent;
+ border:1px solid #80683e;
+ color:#e5c77f;
+ padding:7px 8px;
+ font-size:8px;
+ font-weight:700;
+ border-radius:20px;
+}
+.coin-reward:disabled{opacity:.4;cursor:not-allowed}
+.coin-msg{
+ position:fixed;
+ top:62px;
+ right:12px;
+ z-index:101;
+ font-size:10px;
+ color:#e5c77f;
+ background:#17130c;
+ border:1px solid #80683e;
+ padding:6px 10px;
+ border-radius:8px;
+}
 .fire{position:fixed;bottom:0;left:0;right:0;height:150px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 100%,#ff790033,transparent 60%),radial-gradient(ellipse at 80% 100%,#d99a2733,transparent 60%)}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:430px){h1{font-size:37px}.card{padding:18px}.team{min-height:145px}.team-logo,.team-fallback{width:68px;height:68px}}
+@media(max-width:430px){
+ h1{font-size:37px}
+ .card{padding:17px}
+ .grid{gap:8px}
+ .coin-widget{top:8px;right:8px;gap:6px;padding:5px 8px 5px 5px}
+ .coin-sticker{width:29px;height:29px;font-size:16px}
+ .coin-info strong{font-size:13px}
+ .coin-reward{padding:6px;font-size:7px}
+}
 </style>
 </head>
 <body>
 <div class="fire"></div>
 
+<!-- TOP CORNER COIN WALLET -->
+<div class="coin-widget" id="coinWidget" hidden>
+ <div class="coin-sticker">₹</div>
+ <div class="coin-info">
+  <small>YOUR COINS</small>
+  <strong id="coinBalance">0</strong>
+ </div>
+ <button class="coin-reward" id="dailyReward">+25 DAILY</button>
+</div>
+<div class="coin-msg" id="coinMsg" hidden></div>
+
 <section id="loading">
- <img src="image.png" style="width:75px;height:75px;object-fit:contain" alt="Logo">
+ <img src="image.png" style="width:75px;height:75px;object-fit:contain">
  <div class="loader"></div>
  <p>VERIFYING YOUR SESSION...</p>
 </section>
 
 <section class="wrap" id="auth" hidden>
- <div style="text-align:center;margin-bottom:25px">
-  <img src="image.png" style="width:75px;height:75px;object-fit:contain" alt="Logo">
-  <div style="font-size:11px;letter-spacing:4px">IPL AUCTION SIMULATOR</div>
+ <div style="text-align:center">
+  <img src="image.png" style="width:75px;height:75px;object-fit:contain">
+  <div style="letter-spacing:3px;font-size:11px">IPL AUCTION SIMULATOR</div>
   <div class="label">THE 2027 EDITION</div>
  </div>
  <div class="card">
   <h1 id="authTitle">Create your account.</h1>
-  <p>Enter the auction arena.</p>
   <form id="authForm">
-   <div class="label">EMAIL ADDRESS</div>
-   <input id="email" type="email" placeholder="Email address" required>
+   <div class="label">EMAIL</div>
+   <input id="email" type="email" required placeholder="Email address">
    <div class="label">PASSWORD</div>
-   <input id="password" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+   <input id="password" type="password" minlength="6" required placeholder="Minimum 6 characters">
    <button class="btn" id="authSubmit">CREATE ACCOUNT</button>
   </form>
   <button class="small" id="switchAuth">Already registered? Login</button>
@@ -99,51 +168,45 @@ a{color:#8fc9ed}
 
 <section class="wrap" id="dashboard" hidden>
  <header>
-  <div class="brand"><img src="image.png" alt=""><div><strong>IPL AUCTION SIMULATOR</strong><small>2027 EDITION</small></div></div>
+  <div class="brand">
+   <img src="image.png">
+   <div><strong>IPL AUCTION SIMULATOR</strong><small>2027 EDITION</small></div>
+  </div>
   <button class="small" id="logout">SIGN OUT</button>
  </header>
  <h1>Welcome to the<br>Auction.</h1>
  <p>Create a private room or join your friends.</p>
-
- <div class="coinbox">
-  <div class="coinrow">
-   <div><div class="label">YOUR COIN WALLET</div><div class="coinvalue" id="coinBalance">0 COINS</div></div>
-   <div style="font-size:27px">◈</div>
-  </div>
-  <p>Earn coins through daily rewards and auction achievements.</p>
-  <button class="btn" id="dailyReward">CLAIM DAILY REWARD · +25 COINS</button>
-  <div class="message" id="coinMsg"></div>
- </div>
-
  <div class="card">
   <div class="label">YOUR PLAYER NAME</div>
   <input id="username" maxlength="16" placeholder="Enter username">
   <h2>Create a Room</h2>
-  <p>Become the host and invite your friends.</p>
   <button class="btn" id="create">CREATE ROOM</button>
-  <hr style="border-color:#302c22;margin:20px 0">
+  <hr style="border-color:#302c22;margin:18px 0">
   <h2>Join a Room</h2>
   <input id="joinCode" maxlength="6" placeholder="6 CHARACTER ROOM CODE">
   <button class="btn alt" id="join">JOIN ROOM</button>
   <div class="message" id="dashMsg"></div>
  </div>
  <p style="text-align:center"><a href="https://t.me/ipl2027auctionsimulator" target="_blank">JOIN TELEGRAM CHANNEL ↗</a></p>
- <footer>BY @YOURKLASS</footer>
 </section>
 
 <section class="wrap" id="lobby" hidden>
  <header>
-  <div class="brand"><img src="image.png" alt=""><div><strong>AUCTION ROOM</strong><small>PRIVATE LOBBY</small></div></div>
+  <div class="brand"><img src="image.png"><div><strong>AUCTION ROOM</strong><small>PRIVATE LOBBY</small></div></div>
   <button class="small" id="back">DASHBOARD</button>
  </header>
  <h1>Room Lobby.</h1>
  <div class="card">
-  <div class="label">YOUR ROOM CODE</div>
-  <div class="code" id="roomCode">------</div>
+  <div class="label">ROOM CODE</div>
+  <div class="code" id="roomCode"></div>
   <button class="btn alt" id="copy">COPY ROOM CODE</button>
   <div class="label">PARTICIPANTS</div>
-  <div id="members">Loading...</div>
-  <div class="stat">Real players: <strong id="realCount">0</strong>/10<br>AI slots: <strong id="aiCount">10</strong><br>Minimum 2 real players to start.</div>
+  <div id="members"></div>
+  <div class="stat">
+   Human players: <strong id="realCount">0</strong>/10<br>
+   AI teams after team selection: <strong id="aiCount">10</strong><br>
+   Minimum 2 humans required.
+  </div>
   <button class="btn" id="start" disabled>WAITING FOR PLAYERS</button>
   <div class="message" id="lobbyMsg"></div>
  </div>
@@ -153,16 +216,15 @@ a{color:#8fc9ed}
   <input id="chatInput" maxlength="250" placeholder="Write a message...">
   <button class="btn alt" id="sendChat">SEND MESSAGE</button>
  </div>
- <footer>IPL AUCTION SIMULATOR · BY @YOURKLASS</footer>
 </section>
 
 <section class="wrap" id="teams" hidden>
  <header>
-  <div class="brand"><img src="image.png" alt=""><div><strong>TEAM SELECTION</strong><small>CHOOSE YOUR FRANCHISE</small></div></div>
+  <div class="brand"><img src="image.png"><div><strong>TEAM SELECTION</strong><small>CHOOSE YOUR FRANCHISE</small></div></div>
   <button class="small" id="teamBack">LOBBY</button>
  </header>
  <h1>Select your team.</h1>
- <p>Choose one IPL franchise for your auction squad.</p>
+ <p>Each human chooses one franchise. Remaining franchises become AI teams.</p>
  <div class="card">
   <div class="grid" id="teamGrid"></div>
   <button class="btn" id="confirmTeam" disabled>CONFIRM TEAM</button>
@@ -172,49 +234,44 @@ a{color:#8fc9ed}
 
 <section class="wrap" id="auction" hidden>
  <header>
-  <div class="brand"><img src="image.png" alt=""><div><strong>LIVE AUCTION</strong><small>IPL 2027</small></div></div>
-  <button class="small" id="auctionBack">TEAMS</button>
+  <div class="brand"><img src="image.png"><div><strong>LIVE AUCTION</strong><small>SHARED FIRESTORE ROOM</small></div></div>
+  <button class="small" id="auctionBack">LOBBY</button>
  </header>
  <h1>The Auction.</h1>
  <div class="card">
-  <div class="stat">Selected team: <strong id="myTeam">Not selected</strong><br>
-   Remaining purse: <strong id="purse">₹0 Cr</strong><br>
-   Indian slots: <strong id="indSlots">0</strong><br>
-   Overseas slots: <strong id="osSlots">0</strong><br>
-   Total slots: <strong id="totalSlots">0</strong>
+  <div class="stat">
+   Your team: <strong id="myTeam">Spectator</strong><br>
+   Remaining purse: <strong id="purse">—</strong><br>
+   Indian slots: <strong id="indSlots">—</strong> · Overseas slots: <strong id="osSlots">—</strong><br>
+   Total slots: <strong id="totalSlots">—</strong>
   </div>
   <div class="player">
-   <div class="label">CURRENT PLAYER CARD</div>
-   <h2 id="playerName">Loading player...</h2>
+   <div class="label">CURRENT PLAYER</div>
+   <h2 id="playerName">Waiting...</h2>
    <p id="playerNumber">PLAYER 1 / 132</p>
    <div class="price" id="bidPrice">₹0.20 Cr</div>
-   <p>Base price / bid value is a simulator placeholder until official prices are supplied.</p>
+   <p id="highBid">No bids yet</p>
   </div>
-  <button class="btn" id="bid">RAISE BID + ₹0.20 CR</button>
-  <button class="btn alt" id="sold">MARK SOLD</button>
-  <button class="btn alt" id="unsold">MARK UNSOLD</button>
+  <button class="btn" id="bid">BID + ₹0.20 CR</button>
+  <button class="btn alt" id="pass">PASS</button>
+  <div class="stat"><strong>TEAM STATUS</strong><div id="teamStatus"></div></div>
+  <button class="btn" id="sold" disabled>HOST: CONFIRM SOLD</button>
+  <button class="btn alt" id="unsold" disabled>HOST: MARK UNSOLD</button>
   <div class="message" id="auctionMsg"></div>
  </div>
-
  <div class="card">
   <h2>Upcoming Players</h2>
   <div id="upcomingList"></div>
  </div>
-
  <div class="card">
-  <h2>Team Auction Summary</h2>
-  <div id="teamSummary" class="teamstats"></div>
- </div>
-
- <div class="card">
-  <h2>Final Team Poster</h2>
-  <div id="poster" class="poster">
-   <h2 id="posterTeam">TEAM NAME</h2>
+  <h2>My Team Poster</h2>
+  <div class="poster" id="poster">
+   <h2 id="posterTeam">YOUR TEAM</h2>
    <p>IPL 2027 AUCTION SQUAD</p>
    <div id="posterPlayers">No players purchased yet.</div>
    <hr style="border-color:#51452e;margin:12px 0">
    <div id="posterStats"></div>
-   <p style="text-align:center;margin-top:18px">BY @YOURKLASS</p>
+   <p style="text-align:center;margin-top:15px">BY @YOURKLASS</p>
   </div>
   <button class="btn" id="downloadPoster">DOWNLOAD POSTER</button>
  </div>
@@ -233,297 +290,514 @@ const app=initializeApp({
  messagingSenderId:"393414293822",
  appId:"1:393414293822:web:040bcc6effce0b8261546f"
 });
+
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-let login=false,room=null,roomStop=null,chatStop=null,selectedTeam="",bid=.2;
-let currentPlayer=0,auctionTeams={};
+let login=false,room=null,roomStop=null,chatStop=null,selectedTeam="",roomData=null,aiTimer=null,coins=0;
+
+const teams=[
+["CSK","Chennai Super Kings","https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png"],
+["MI","Mumbai Indians","https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png"],
+["RCB","Royal Challengers Bengaluru","https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png"],
+["KKR","Kolkata Knight Riders","https://documents.iplt20.com/ipl/KKR/Logos/Logooutline/KKRoutline.png"],
+["SRH","Sunrisers Hyderabad","https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png"],
+["RR","Rajasthan Royals","https://documents.iplt20.com/ipl/RR/Logos/Logooutline/RRoutline.png"],
+["DC","Delhi Capitals","https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png"],
+["PBKS","Punjab Kings","https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png"],
+["GT","Gujarat Titans","https://documents.iplt20.com/ipl/GT/Logos/Logooutline/GToutline.png"],
+["LSG","Lucknow Super Giants","https://documents.iplt20.com/ipl/LSG/Logos/Logooutline/LSGoutline.png"]
+];
+
+const teamData={
+CSK:{purse:28.05,slots:6,os:2,ind:4},
+DC:{purse:39.5,slots:9,os:4,ind:5},
+GT:{purse:8.75,slots:3,os:2,ind:1},
+KKR:{purse:41.65,slots:8,os:3,ind:5},
+LSG:{purse:47.45,slots:7,os:3,ind:4},
+MI:{purse:32.6,slots:9,os:2,ind:7},
+PBKS:{purse:18.6,slots:6,os:2,ind:4},
+RCB:{purse:14.15,slots:5,os:1,ind:4},
+RR:{purse:27.05,slots:6,os:3,ind:3},
+SRH:{purse:40.15,slots:7,os:3,ind:4}
+};
+
+const names=[
+"Mitchell Starc","Travis Head","Trent Boult","Matheesha Pathirana","Rachin Ravindra","Devon Conway","Wanindu Hasaranga","Anrich Nortje","Gerald Coetzee","Shimron Hetmyer","David Warner","Jake Fraser-McGurk","Ben Stokes","Jonny Bairstow","Sam Curran","Jacob Bethell","Daryl Mitchell","Lockie Ferguson","Matt Henry","Adam Milne","Spencer Johnson","Jhye Richardson","Riley Meredith","Daniel Sams","Matthew Short","Mitchell Owen","Mustafizur Rahman","Pathum Nissanka","Dushmantha Chameera","Kamindu Mendis","Dilshan Madushanka","Kusal Mendis","Maheesh Theekshana","Rahmanullah Gurbaz","Mujeeb Ur Rahman","Fazalhaq Farooqi","Allah Mohammad Ghazanfar","Mohammad Nabi","Shai Hope","Jayden Seales","Keemo Paul","Rassie van der Dussen","Kwena Maphaka","Keshav Maharaj","George Linde","Matthew Breetzke","Connor Esterhuizen","Dian Forrester","Ben Duckett","Rehan Ahmed","Sam Billings","Tom Curran","Sonny Baker","Richard Gleeson","Luke Wood","David Payne","Will O'Rourke","Ben Sears","Bevon Jacobs","Zak Foulkes","Mahli Beardman","Cameron Bancroft","Blessing Muzarabani","Sikandar Raza","David Wiese","Deepak Chahar","Avesh Khan","Tushar Deshpande","Akash Deep","Jaydev Unadkat","Umesh Yadav","Ishant Sharma","Ajinkya Rahane","Nitish Rana","Rahul Tripathi","Mayank Agarwal","Karun Nair","Deepak Hooda","Shahrukh Khan","Abishek Porel","Nehal Wadhera","Prashant Veer","Akash Madhwal","Umran Malik","Shivam Mavi","Navdeep Saini","Kuldeep Sen","Mangesh Yadav","Vignesh Puthur","Robin Minz","Yudhvir Singh Charak","Mayank Markande","Swapnil Singh","Mahipal Lomror","Praveen Dubey","Kulwant Khejroliya","Aman Khan","Kuldip Yadav","Ajay Mandal","Tejasvi Singh","Ravi Singh","Sahil Parakh","Vihaan Malhotra","Macneil Noronha","Satvik Deswal","Onkar Tarmale","Amit Kumar","Pyla Avinash","Vishal Nishad","Tejasvi Dahiya","Daksh Kamra","Luvnith Sisodia","Atharva Ankolekar","Mohammed Izhar","Danish Malewar","Mayank Rawat","R.S. Ambrish","Ruchit Ahir","Himmat Singh","Prithviraj Yarra","Naman Tiwari","Emanjot Chahal","Krish Bhagat","Aaryavir Sehwag","Kane Williamson","Michael Bracewell","Mark Chapman","Will Young","Litton Das","Taskin Ahmed","Mehidy Hasan Miraz","Evin Lewis"
+];
+
+const osNames=new Set(names.slice(0,65).concat(names.slice(124)));
+const players=names.map((name,i)=>({name,os:osNames.has(name)}));
 
 function screen(id){
  ["loading","auth","dashboard","lobby","teams","auction"].forEach(x=>$(x).hidden=x!==id);
 }
-function msg(id,t){$(id).textContent=t}
-function stop(){if(roomStop)roomStop();if(chatStop)chatStop();roomStop=chatStop=null}
-function errorText(e){
- const map={"permission-denied":"Firestore Rules rejected this action. Check Rules.","unavailable":"Firebase unavailable. Check internet.","not-found":"Room not found.","unauthenticated":"Please login again."};
- return map[e.code]||e.message||"Something went wrong.";
+function say(id,t){$(id).textContent=t}
+function coinMessage(t){
+ say("coinMsg",t);
+ $("coinMsg").hidden=false;
+}
+function err(e){
+ return e.code==="permission-denied"
+ ? "Firestore Rules blocked this action. Check your rules."
+ : e.message||"Something went wrong.";
+}
+function stop(){
+ if(roomStop)roomStop();
+ if(chatStop)chatStop();
+ if(aiTimer)clearInterval(aiTimer);
+ roomStop=chatStop=aiTimer=null;
+}
+function roomRef(){return doc(db,"rooms",room)}
+function uid(){return auth.currentUser?.uid}
+function myName(){return roomData?.usernames?.[uid()]||"Player"}
+function isHost(){return roomData?.hostUid===uid()}
+function isMember(d){return !!uid()&&d.members?.includes(uid())}
+
+function defaultTeams(){
+ let x={};
+ for(const [k] of teams)x[k]={...teamData[k],owner:null,ownerName:"AI",ai:true,bought:[],passed:false,active:true};
+ return x;
+}
+function newAuction(){
+ return{started:false,playerIndex:0,bid:0.2,highestTeam:null,highestUid:null,passed:[],sold:[],teams:defaultTeams(),updatedAt:Date.now()};
+}
+function code(){
+ let s="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",v="";
+ for(let i=0;i<6;i++)v+=s[Math.floor(Math.random()*s.length)];
+ return v;
 }
 
-/* TEAM CONFIGURATION FROM YOUR TABLE */
-const teamData={
- CSK:{name:"Chennai Super Kings",players:19,os:6,purse:28.05,slots:6,osSlots:2},
- DC:{name:"Delhi Capitals",players:16,os:4,purse:39.50,slots:9,osSlots:4},
- GT:{name:"Gujarat Titans",players:22,os:6,purse:8.75,slots:3,osSlots:2},
- KKR:{name:"Kolkata Knight Riders",players:17,os:5,purse:41.65,slots:8,osSlots:3},
- LSG:{name:"Lucknow Super Giants",players:18,os:5,purse:47.45,slots:7,osSlots:3},
- MI:{name:"Mumbai Indians",players:16,os:6,purse:32.60,slots:9,osSlots:2},
- PBKS:{name:"Punjab Kings",players:19,os:6,purse:18.60,slots:6,osSlots:2},
- RCB:{name:"Royal Challengers Bengaluru",players:20,os:7,purse:14.15,slots:5,osSlots:1},
- RR:{name:"Rajasthan Royals",players:19,os:5,purse:27.05,slots:6,osSlots:3},
- SRH:{name:"Sunrisers Hyderabad",players:18,os:5,purse:40.15,slots:7,osSlots:3}
-};
-Object.values(teamData).forEach(t=>t.indSlots=t.slots-t.osSlots);
-
-/* 132 PLAYERS SUPPLIED BY YOU */
-const playerNames=[
-"Mitchell Starc","Travis Head","Trent Boult","Matheesha Pathirana","Rachin Ravindra","Devon Conway","Wanindu Hasaranga","Anrich Nortje","Gerald Coetzee","Shimron Hetmyer","David Warner","Jake Fraser-McGurk","Ben Stokes","Jonny Bairstow","Sam Curran","Jacob Bethell","Daryl Mitchell","Lockie Ferguson","Matt Henry","Adam Milne","Spencer Johnson","Jhye Richardson","Riley Meredith","Daniel Sams","Matthew Short","Mitchell Owen","Mustafizur Rahman","Pathum Nissanka","Dushmantha Chameera","Kamindu Mendis","Dilshan Madushanka","Kusal Mendis","Maheesh Theekshana","Rahmanullah Gurbaz","Mujeeb Ur Rahman","Fazalhaq Farooqi","Allah Mohammad Ghazanfar","Mohammad Nabi","Shai Hope","Jayden Seales","Keemo Paul","Rassie van der Dussen","Kwena Maphaka","Keshav Maharaj","George Linde","Matthew Breetzke","Connor Esterhuizen","Dian Forrester","Ben Duckett","Rehan Ahmed","Sam Billings","Tom Curran","Sonny Baker","Richard Gleeson","Luke Wood","David Payne","Will O'Rourke","Ben Sears","Bevon Jacobs","Zak Foulkes","Mahli Beardman","Cameron Bancroft","Blessing Muzarabani","Sikandar Raza","David Wiese","Deepak Chahar","Avesh Khan","Tushar Deshpande","Akash Deep","Jaydev Unadkat","Umesh Yadav","Ishant Sharma","Ajinkya Rahane","Nitish Rana","Rahul Tripathi","Mayank Agarwal","Karun Nair","Deepak Hooda","Shahrukh Khan","Abishek Porel","Nehal Wadhera","Prashant Veer","Akash Madhwal","Umran Malik","Shivam Mavi","Navdeep Saini","Kuldeep Sen","Mangesh Yadav","Vignesh Puthur","Robin Minz","Yudhvir Singh Charak","Mayank Markande","Swapnil Singh","Mahipal Lomror","Praveen Dubey","Kulwant Khejroliya","Aman Khan","Kuldip Yadav","Ajay Mandal","Tejasvi Singh","Ravi Singh","Sahil Parakh","Vihaan Malhotra","Macneil Noronha","Satvik Deswal","Onkar Tarmale","Amit Kumar","Pyla Avinash","Vishal Nishad","Tejasvi Dahiya","Daksh Kamra","Luvnith Sisodia","Atharva Ankolekar","Mohammed Izhar","Danish Malewar","Mayank Rawat","R.S. Ambrish","Ruchit Ahir","Himmat Singh","Prithviraj Yarra","Naman Tiwari","Emanjot Chahal","Krish Bhagat","Aaryavir Sehwag","Kane Williamson","Michael Bracewell","Mark Chapman","Will Young","Litton Das","Taskin Ahmed","Mehidy Hasan Miraz","Evin Lewis"
-];
-const overseas=new Set(playerNames.slice(0,65).concat(["Kane Williamson","Michael Bracewell","Mark Chapman","Will Young","Litton Das","Taskin Ahmed","Mehidy Hasan Miraz","Evin Lewis"]));
-const players=playerNames.map((name,i)=>({name,overseas:overseas.has(name)}));
-
-/* AUTH SESSION: KEEP ALL SCREENS HIDDEN UNTIL FIREBASE RESPONDS */
-let authResolved=false;
+/* Authentication and wallet visibility */
 onAuthStateChanged(auth,u=>{
- authResolved=true;
- if(u){screen("dashboard");loadCoins(u.uid)}
- else{stop();room=null;screen("auth")}
-},e=>{
- console.error("Auth state error",e);
- if(!authResolved){screen("auth");msg("authMsg","Could not verify session. Check your internet and reload.")}
+ if(u){
+  $("coinWidget").hidden=false;
+  screen("dashboard");
+  loadCoins();
+ }else{
+  stop();
+  room=null;
+  $("coinWidget").hidden=true;
+  $("coinMsg").hidden=true;
+  screen("auth");
+ }
 });
 
 $("switchAuth").onclick=()=>{
  login=!login;
- $("authTitle").textContent=login?"Welcome back.":"Create your account.";
+ say("authTitle",login?"Welcome back.":"Create your account.");
  $("authSubmit").textContent=login?"LOGIN":"CREATE ACCOUNT";
  $("switchAuth").textContent=login?"Need an account? Create one":"Already registered? Login";
 };
+
 $("authForm").onsubmit=async e=>{
- e.preventDefault();$("authSubmit").disabled=true;
+ e.preventDefault();
+ $("authSubmit").disabled=true;
  try{
   if(login)await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
   else await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){msg("authMsg",errorText(e))}
+ }catch(x){say("authMsg",err(x))}
  finally{$("authSubmit").disabled=false}
 };
 $("logout").onclick=()=>signOut(auth);
 
-/* VIRTUAL COINS - STORED ON THIS BROWSER */
-let coins=0;
-function coinKey(){return "ipl2027_coins_"+(auth.currentUser?.uid||"guest")}
+/* Coin wallet */
+function coinKey(){return"ipl2027_coins_"+uid()}
 function loadCoins(){
- coins=Number(localStorage.getItem(coinKey())||0);
- updateCoins();
-}
-function updateCoins(){
- $("coinBalance").textContent=coins.toLocaleString()+" COINS";
- localStorage.setItem(coinKey(),String(coins));
+ coins=+(localStorage.getItem(coinKey())||0);
+ $("coinBalance").textContent=coins.toLocaleString("en-IN");
 }
 $("dailyReward").onclick=()=>{
- const key="ipl2027_daily_"+(auth.currentUser?.uid||"guest");
- const today=new Date().toLocaleDateString("en-CA");
- if(localStorage.getItem(key)===today){msg("coinMsg","Daily reward already claimed. Come back tomorrow!");return}
- coins+=25;localStorage.setItem(key,today);updateCoins();
- msg("coinMsg","Daily reward claimed! +25 coins.");
- $("dailyReward").disabled=true;
+ let k="ipl2027_daily_"+uid();
+ let d=new Date().toLocaleDateString("en-CA");
+ if(localStorage.getItem(k)===d){
+  coinMessage("Daily reward already claimed.");
+  return;
+ }
+ coins+=25;
+ localStorage.setItem(k,d);
+ localStorage.setItem(coinKey(),coins);
+ loadCoins();
+ coinMessage("+25 coins claimed!");
 };
-function rewardAuctionWin(){
- coins+=100;updateCoins();
- msg("coinMsg","Auction achievement unlocked! +100 coins.");
-}
 
-/* ROOMS */
-function makeCode(){let c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
-function getName(){let n=$("username").value.trim();if(!/^[a-zA-Z0-9_ ]{2,16}$/.test(n)){msg("dashMsg","Username must be 2–16 characters.");return null}return n}
+/* Dashboard and rooms */
+function getName(){
+ let n=$("username").value.trim();
+ if(!/^[a-zA-Z0-9_ ]{2,16}$/.test(n)){
+  say("dashMsg","Username must be 2–16 characters.");
+  return null;
+ }
+ return n;
+}
 
 $("create").onclick=async()=>{
- const u=auth.currentUser,n=getName();if(!u||!n)return;
- $("create").disabled=true;msg("dashMsg","Creating room...");
+ let n=getName();
+ if(!n)return;
+ let u=uid();
+ $("create").disabled=true;
  try{
-  let code=null;
+  let c;
   for(let i=0;i<8;i++){
-   let candidate=makeCode(),ref=doc(db,"rooms",candidate);
+   let test=code(),r=doc(db,"rooms",test);
    try{
     await runTransaction(db,async tx=>{
-     const s=await tx.get(ref);if(s.exists())throw Error("CODE_TAKEN");
-     tx.set(ref,{hostUid:u.uid,members:[u.uid],usernames:{[u.uid]:n},status:"waiting",createdAt:serverTimestamp()});
+     let s=await tx.get(r);
+     if(s.exists())throw Error("taken");
+     tx.set(r,{hostUid:u,members:[u],usernames:{[u]:n},status:"waiting",auction:null,createdAt:serverTimestamp()});
     });
-    code=candidate;break;
-   }catch(e){if(e.message!=="CODE_TAKEN")throw e}
+    c=test;break;
+   }catch(e){if(e.message!=="taken")throw e}
   }
-  if(!code)throw Error("Could not generate room code.");
-  enterRoom(code);
- }catch(e){msg("dashMsg","Create failed: "+errorText(e))}
+  if(!c)throw Error("Could not create room.");
+  enter(c);
+ }catch(e){say("dashMsg",err(e))}
  finally{$("create").disabled=false}
 };
+
 $("join").onclick=async()=>{
- const u=auth.currentUser,n=getName(),code=$("joinCode").value.trim().toUpperCase();
- if(!u||!n)return;
- if(!/^[A-Z2-9]{6}$/.test(code)){msg("dashMsg","Enter a valid 6-character code.");return}
- $("join").disabled=true;msg("dashMsg","Joining room...");
+ let n=getName(),c=$("joinCode").value.trim().toUpperCase();
+ if(!n)return;
+ if(!/^[A-Z2-9]{6}$/.test(c)){
+  say("dashMsg","Enter a valid 6-character room code.");
+  return;
+ }
  try{
-  const ref=doc(db,"rooms",code);
   await runTransaction(db,async tx=>{
-   const s=await tx.get(ref);if(!s.exists())throw Error("Room not found.");
-   const d=s.data();if(d.status!=="waiting")throw Error("Match already started.");
-   if(d.members.includes(u.uid)){if(d.usernames?.[u.uid]!==n)tx.update(ref,{[`usernames.${u.uid}`]:n});return}
-   if(d.members.length>=10)throw Error("Room is full.");
-   if(Object.values(d.usernames||{}).some(x=>String(x).toLowerCase()===n.toLowerCase()))throw Error("Username already taken.");
-   tx.update(ref,{members:[...d.members,u.uid],[`usernames.${u.uid}`]:n});
+   let r=doc(db,"rooms",c),s=await tx.get(r);
+   if(!s.exists())throw Error("Room not found");
+   let d=s.data();
+   if(d.status!=="waiting")throw Error("Match already started");
+   if(d.members.includes(uid()))return;
+   if(d.members.length>=10)throw Error("Room is full");
+   if(Object.values(d.usernames||{}).some(x=>x.toLowerCase()===n.toLowerCase()))throw Error("Username already used");
+   tx.update(r,{members:[...d.members,uid()],["usernames."+uid()]:n});
   });
-  enterRoom(code);
- }catch(e){msg("dashMsg","Join failed: "+errorText(e))}
- finally{$("join").disabled=false}
+  enter(c);
+ }catch(e){say("dashMsg",err(e))}
 };
-function enterRoom(code){
- stop();room=code;$("roomCode").textContent=code;screen("lobby");
- roomStop=onSnapshot(doc(db,"rooms",code),s=>{
-  if(!s.exists()){msg("lobbyMsg","Room no longer exists.");return}
-  const d=s.data(),u=auth.currentUser;
-  if(!u||!d.members.includes(u.uid)){msg("lobbyMsg","You are not a room member.");return}
+
+function enter(c){
+ stop();
+ room=c;
+ $("roomCode").textContent=c;
+ screen("lobby");
+
+ roomStop=onSnapshot(roomRef(),s=>{
+  if(!s.exists())return;
+  roomData=s.data();
+  if(!isMember(roomData)){
+   say("lobbyMsg","You are not a member.");
+   return;
+  }
+  let d=roomData;
   $("members").innerHTML="";
   d.members.forEach(id=>{
-   const r=document.createElement("div");r.className="member";
-   const name=document.createElement("span");name.textContent=d.usernames?.[id]||"Player";
-   const role=document.createElement("small");role.textContent=id===d.hostUid?"HOST":id===u.uid?"YOU":"PLAYER";
-   r.append(name,role);$("members").append(r);
+   let row=document.createElement("div");
+   row.className="member";
+   row.textContent=(d.usernames[id]||"Player")+" · "+(id===d.hostUid?"HOST":id===uid()?"YOU":"PLAYER");
+   $("members").append(row);
   });
-  let count=d.members.length,host=u.uid===d.hostUid,started=d.status==="started";
-  $("realCount").textContent=count;$("aiCount").textContent=10-count;
-  $("start").disabled=!host||count<2||started;
-  $("start").textContent=started?"MATCH STARTED":!host?"WAITING FOR HOST":count<2?"WAITING FOR 2 PLAYERS":"START MATCH";
-  if(started)screen("teams");
- },e=>msg("lobbyMsg",errorText(e)));
- const q=query(collection(db,"rooms",code,"chat"),orderBy("createdAt","asc"),limit(60));
- chatStop=onSnapshot(q,s=>{
+  $("realCount").textContent=d.members.length;
+  $("aiCount").textContent=10-d.members.length;
+  $("start").disabled=!isHost()||d.members.length<2||d.status!=="waiting";
+  $("start").textContent=d.status==="started"?"MATCH STARTED":!isHost()?"WAITING FOR HOST":d.members.length<2?"WAITING FOR 2 PLAYERS":"START MATCH";
+
+  if(d.status==="started"){
+   if(d.auction?.started){
+    screen("auction");
+    renderAuction();
+   }else{
+    screen("teams");
+    if(isHost())initAuction();
+   }
+  }
+ },e=>say("lobbyMsg",err(e)));
+
+ chatStop=onSnapshot(query(collection(db,"rooms",c,"chat"),orderBy("createdAt","asc"),limit(60)),s=>{
   $("chatLog").innerHTML="";
   s.forEach(x=>{
-   const d=x.data(),line=document.createElement("div");line.className="chatline";
-   const b=document.createElement("b");b.textContent=(d.name||"Player")+": ";
-   const t=document.createElement("span");t.textContent=d.text||"";
-   line.append(b,t);$("chatLog").append(line);
+   let d=x.data(),line=document.createElement("div");
+   line.className="chatline";
+   let b=document.createElement("b");
+   b.textContent=(d.name||"Player")+": ";
+   let span=document.createElement("span");
+   span.textContent=d.text;
+   line.append(b,span);
+   $("chatLog").append(line);
   });
   $("chatLog").scrollTop=$("chatLog").scrollHeight;
- },e=>msg("lobbyMsg","Chat: "+errorText(e)));
+ },e=>say("lobbyMsg","Chat: "+err(e)));
 }
-$("back").onclick=()=>{stop();room=null;screen("dashboard")};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(room);msg("lobbyMsg","Room code copied.")}catch{msg("lobbyMsg","Copy unavailable; note the code.")}};
+
+$("back").onclick=()=>{
+ stop();room=null;roomData=null;screen("dashboard");
+};
+$("copy").onclick=()=>{
+ navigator.clipboard?.writeText(room)
+ .then(()=>say("lobbyMsg","Room code copied."))
+ .catch(()=>say("lobbyMsg","Copy unavailable."));
+};
+
 $("start").onclick=async()=>{
- const u=auth.currentUser;if(!u||!room)return;
- $("start").disabled=true;
  try{
   await runTransaction(db,async tx=>{
-   const ref=doc(db,"rooms",room),s=await tx.get(ref);
-   if(!s.exists())throw Error("Room not found.");
-   const d=s.data();if(d.hostUid!==u.uid)throw Error("Only host can start.");
-   if(d.status!=="waiting"||d.members.length<2)throw Error("At least 2 players required.");
-   tx.update(ref,{status:"started"});
+   let s=await tx.get(roomRef());
+   if(!s.exists())throw Error("Room missing");
+   let d=s.data();
+   if(d.hostUid!==uid()||d.members.length<2||d.status!=="waiting")throw Error("Host needs at least 2 players.");
+   tx.update(roomRef(),{status:"started",auction:newAuction()});
   });
- }catch(e){msg("lobbyMsg",errorText(e));$("start").disabled=false}
+ }catch(e){say("lobbyMsg",err(e))}
 };
+
 $("sendChat").onclick=async()=>{
- const u=auth.currentUser,text=$("chatInput").value.trim(),name=$("username").value.trim();
- if(!u||!room||!text)return;
- $("sendChat").disabled=true;
+ let t=$("chatInput").value.trim();
+ if(!t||!room)return;
  try{
-  await addDoc(collection(db,"rooms",room,"chat"),{uid:u.uid,name,text,createdAt:serverTimestamp()});
+  await addDoc(collection(db,"rooms",room,"chat"),{uid:uid(),name:myName(),text:t,createdAt:serverTimestamp()});
   $("chatInput").value="";
- }catch(e){msg("lobbyMsg","Chat failed: "+errorText(e))}
- finally{$("sendChat").disabled=false}
+ }catch(e){say("lobbyMsg",err(e))}
 };
 $("chatInput").onkeydown=e=>{if(e.key==="Enter")$("sendChat").click()};
 
-/* TEAM LOGOS */
-const teams=[
- ["CSK","Chennai Super Kings","https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png"],
- ["MI","Mumbai Indians","https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png"],
- ["RCB","Royal Challengers Bengaluru","https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png"],
- ["KKR","Kolkata Knight Riders","https://documents.iplt20.com/ipl/KKR/Logos/Logooutline/KKRoutline.png"],
- ["SRH","Sunrisers Hyderabad","https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png"],
- ["RR","Rajasthan Royals","https://documents.iplt20.com/ipl/RR/Logos/Logooutline/RRoutline.png"],
- ["DC","Delhi Capitals","https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png"],
- ["PBKS","Punjab Kings","https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png"],
- ["GT","Gujarat Titans","https://documents.iplt20.com/ipl/GT/Logos/Logooutline/GToutline.png"],
- ["LSG","Lucknow Super Giants","https://documents.iplt20.com/ipl/LSG/Logos/Logooutline/LSGoutline.png"]
-];
-teams.forEach(([short,name,logo])=>{
- const b=document.createElement("button");b.className="team";b.type="button";
- const icon=document.createElement("img");icon.className="team-logo";icon.src=logo;icon.alt=name+" official logo";icon.loading="lazy";
- icon.onerror=()=>{const f=document.createElement("div");f.className="team-fallback";f.textContent=short;icon.replaceWith(f)};
- const title=document.createElement("b");title.textContent=short;
- const sub=document.createElement("small");sub.textContent=name;
- const data=teamData[short];
- const stats=document.createElement("small");stats.textContent=`₹${data.purse.toFixed(2)} Cr · ${data.slots} slots · ${data.osSlots} OS`;
- b.append(icon,title,sub,stats);
+/* Team selection */
+teams.forEach(([k,n,logo])=>{
+ let b=document.createElement("button");
+ b.className="team";b.type="button";
+ let im=document.createElement("img");
+ im.src=logo;im.alt=k;
+ im.onerror=()=>{im.style.display="none"};
+ let title=document.createElement("b");title.textContent=k;
+ let sub=document.createElement("small");
+ sub.textContent=n+" · ₹"+teamData[k].purse.toFixed(2)+" Cr";
+ b.append(im,title,sub);
  b.onclick=()=>{
-  selectedTeam=short;document.querySelectorAll(".team").forEach(x=>x.classList.remove("selected"));
-  b.classList.add("selected");$("confirmTeam").disabled=false;
+  selectedTeam=k;
+  document.querySelectorAll(".team").forEach(x=>x.classList.remove("selected"));
+  b.classList.add("selected");
+  $("confirmTeam").disabled=false;
  };
  $("teamGrid").append(b);
 });
-$("confirmTeam").onclick=()=>{
- if(!selectedTeam)return;
- startAuction(selectedTeam);
-};
-$("teamBack").onclick=()=>screen("lobby");
-$("auctionBack").onclick=()=>screen("teams");
 
-/* LOCAL AUCTION DEMO */
-function startAuction(team){
- selectedTeam=team;
- if(!auctionTeams[team])auctionTeams[team]={purse:teamData[team].purse,slots:teamData[team].slots,osSlots:teamData[team].osSlots,indSlots:teamData[team].indSlots,bought:[]};
- currentPlayer=0;bid=.2;
- $("myTeam").textContent=team+" · "+teamData[team].name;
- renderPlayer();renderTeam();
- screen("auction");
+$("confirmTeam").onclick=async()=>{
+ if(!selectedTeam)return;
+ try{
+  await runTransaction(db,async tx=>{
+   let s=await tx.get(roomRef()),d=s.data();
+   if(d.auction?.started)throw Error("Auction already initialized");
+   let a=d.auction||newAuction();
+   for(const [k] of teams){
+    a.teams[k].owner=null;
+    a.teams[k].ai=true;
+   }
+   let other=a.teams[selectedTeam];
+   other.owner=uid();
+   other.ownerName=myName();
+   other.ai=false;
+   other.active=true;
+   tx.update(roomRef(),{auction:a});
+  });
+  say("teamMsg","Team locked. Waiting for host to initialize all teams.");
+ }catch(e){say("teamMsg",err(e))}
+};
+
+$("teamBack").onclick=()=>screen("lobby");
+$("auctionBack").onclick=()=>screen("lobby");
+
+async function initAuction(){
+ if(!isHost())return;
+ try{
+  await runTransaction(db,async tx=>{
+   let s=await tx.get(roomRef()),d=s.data();
+   if(d.auction?.started)return;
+   let a=d.auction||newAuction();
+   let humanTeams=Object.entries(a.teams).filter(([k,t])=>t.owner).length;
+   if(!humanTeams)throw Error("At least one team must be selected by a human.");
+   a.started=true;
+   a.playerIndex=0;
+   a.bid=.2;
+   a.highestTeam=null;
+   a.highestUid=null;
+   a.passed=[];
+   for(const [k,t] of Object.entries(a.teams)){
+    if(!t.owner){
+     t.ai=true;t.owner=null;t.ownerName="AI "+k;
+    }else t.ai=false;
+   }
+   tx.update(roomRef(),{auction:a});
+  });
+ }catch(e){say("teamMsg",err(e))}
 }
-function renderPlayer(){
- const p=players[currentPlayer];
- if(!p){$("playerName").textContent="Auction completed";$("playerNumber").textContent="132 / 132 PLAYERS";$("bidPrice").textContent="—";$("bid").disabled=true;$("sold").disabled=true;$("unsold").disabled=true;return}
- $("playerName").textContent=p.name;
- $("playerNumber").textContent=`PLAYER ${currentPlayer+1} / ${players.length} · ${p.overseas?"OVERSEAS":"INDIAN"}`;
- $("bidPrice").textContent="₹"+bid.toFixed(2)+" Cr";
- $("bid").disabled=false;$("sold").disabled=false;$("unsold").disabled=false;
- renderUpcoming();
+
+/* Auction display */
+function renderAuction(){
+ let a=roomData?.auction;
+ if(!a?.started)return;
+ let p=players[a.playerIndex];
+ if(!p){
+  say("playerName","Auction completed");
+  $("bid").disabled=$("pass").disabled=$("sold").disabled=$("unsold").disabled=true;
+  return;
+ }
+
+ say("playerName",p.name);
+ say("playerNumber",`PLAYER ${a.playerIndex+1} / ${players.length} · ${p.os?"OVERSEAS":"INDIAN"}`);
+ say("bidPrice","₹"+Number(a.bid).toFixed(2)+" Cr");
+ say("highBid",a.highestTeam?"Highest: "+a.highestTeam+" · ₹"+a.bid.toFixed(2)+" Cr":"No bids yet");
+
+ let my=Object.entries(a.teams).find(([k,t])=>t.owner===uid());
+ let myKey=my?.[0],t=my?.[1];
+ say("myTeam",myKey||"Spectator");
+ say("purse",t?"₹"+t.purse.toFixed(2)+" Cr":"—");
+ say("indSlots",t?.ind??"—");
+ say("osSlots",t?.os??"—");
+ say("totalSlots",t?.slots??"—");
+
+ let eligible=Object.entries(a.teams).filter(([k,x])=>x.active&&x.slots>0&&(p.os?x.os>0:x.ind>0));
+ let allPassed=eligible.every(([k])=>a.passed.includes(k));
+ $("sold").disabled=!isHost()||!allPassed;
+ $("unsold").disabled=!isHost()||!allPassed;
+
+ let can=t&&t.active&&t.slots>0&&(p.os?t.os>0:t.ind>0)&&!a.passed.includes(myKey);
+ $("bid").disabled=!can;
+ $("pass").disabled=!can;
+
+ $("teamStatus").innerHTML="";
+ Object.entries(a.teams).forEach(([k,x])=>{
+  let r=document.createElement("div");
+  r.className="teamrow";
+  let status=x.slots<=0?"SQUAD FULL":(p.os?x.os<=0:x.ind<=0)?"SLOT UNAVAILABLE":a.passed.includes(k)?"PASSED":a.highestTeam===k?"HIGHEST BID":x.ai?"AI ACTIVE":"READY";
+  r.textContent=k+" · "+(x.ownerName||"AI")+" · "+status;
+  $("teamStatus").append(r);
+ });
+
+ $("upcomingList").innerHTML="";
+ players.slice(a.playerIndex,a.playerIndex+7).forEach((x,i)=>{
+  let r=document.createElement("div");
+  r.className="queueitem";
+  r.textContent=(a.playerIndex+i+1)+". "+x.name+" · "+(x.os?"OS":"IND");
+  $("upcomingList").append(r);
+ });
+
+ if(t){
+  $("posterTeam").textContent=myKey+" · "+teams.find(x=>x[0]===myKey)[1].toUpperCase();
+  $("posterPlayers").innerHTML=t.bought.length?t.bought.map(x=>`<div class="teamrow"><span>${esc(x.name)}</span><b>₹${x.price.toFixed(2)} Cr</b></div>`).join(""):"No players purchased yet.";
+  say("posterStats",`Bought ${t.bought.length} · Purse ₹${t.purse.toFixed(2)} Cr`);
+ }else{
+  $("posterTeam").textContent="SPECTATOR";
+  $("posterPlayers").textContent="Choose a franchise to view its poster.";
+ }
+ if(isHost())runAI();
 }
-function renderUpcoming(){
- const box=$("upcomingList");box.innerHTML="";
- players.slice(currentPlayer,currentPlayer+8).forEach((p,i)=>{
-  const r=document.createElement("div");r.className="queueitem"+(i===0?" active":"");
-  const name=document.createElement("span");name.textContent=(currentPlayer+i+1)+". "+p.name;
-  const type=document.createElement("small");type.textContent=p.overseas?"OS":"IND";
-  r.append(name,type);box.append(r);
+
+function esc(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function mutateAuction(action,teamOverride=null){
+ let key=teamOverride||Object.entries(roomData.auction.teams).find(([k,t])=>t.owner===uid())?.[0];
+ if(!key)throw Error("You do not control a team.");
+
+ await runTransaction(db,async tx=>{
+  let s=await tx.get(roomRef()),d=s.data(),a=d.auction,p=players[a.playerIndex],t=a.teams[key];
+  if(!a?.started||!p)throw Error("Auction is not active.");
+  if(!t||!t.active||t.slots<=0||a.passed.includes(key))throw Error("This team cannot act.");
+  if(p.os?t.os<=0:t.ind<=0)throw Error("No eligible slot.");
+
+  if(action==="bid"){
+   let next=+(a.bid+.2).toFixed(2);
+   if(next>t.purse)throw Error("Insufficient purse.");
+   a.bid=next;
+   a.highestTeam=key;
+   a.highestUid=uid();
+   a.passed=[];
+  }else if(action==="pass"){
+   a.passed=[...new Set([...a.passed,key])];
+  }
+  a.updatedAt=Date.now();
+  tx.update(roomRef(),{auction:a});
  });
 }
-function renderTeam(){
- const t=auctionTeams[selectedTeam],base=teamData[selectedTeam];
- $("purse").textContent="₹"+t.purse.toFixed(2)+" Cr";
- $("indSlots").textContent=t.indSlots;
- $("osSlots").textContent=t.osSlots;
- $("totalSlots").textContent=t.slots;
- $("teamSummary").innerHTML=`Current squad: ${base.players+t.bought.length}<br>Players bought: ${t.bought.length}<br>Indian slots left: ${t.indSlots}<br>Overseas slots left: ${t.osSlots}<br>Total slots left: ${t.slots}<br>Remaining purse: ₹${t.purse.toFixed(2)} Cr`;
- $("posterTeam").textContent=selectedTeam+" · "+base.name.toUpperCase();
- $("posterPlayers").innerHTML=t.bought.length?t.bought.map(p=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #302c22"><span>${escapeHTML(p.name)}</span><b>₹${p.price.toFixed(2)} Cr</b></div>`).join(""):"No players purchased yet.";
- $("posterStats").textContent=`Players bought: ${t.bought.length} | Remaining purse: ₹${t.purse.toFixed(2)} Cr`;
-}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("bid").onclick=()=>{
- const t=auctionTeams[selectedTeam];bid=+(bid+.2).toFixed(2);
- if(bid>t.purse){bid=+(bid-.2).toFixed(2);msg("auctionMsg","Your bid exceeds the remaining purse.");return}
- $("bidPrice").textContent="₹"+bid.toFixed(2)+" Cr";
+
+$("bid").onclick=async()=>{
+ try{await mutateAuction("bid")}
+ catch(e){say("auctionMsg",err(e))}
 };
-function nextPlayer(){currentPlayer++;bid=.2;renderPlayer();renderTeam()}
-$("sold").onclick=()=>{
- const t=auctionTeams[selectedTeam],p=players[currentPlayer];
- if(!p)return;
- if(t.slots<=0){msg("auctionMsg","Your team has completed its squad. You are now a spectator.");return}
- if(p.overseas&&t.osSlots<=0){msg("auctionMsg","No overseas slots remaining for this team.");return}
- if(!p.overseas&&t.indSlots<=0){msg("auctionMsg","No Indian slots remaining for this team.");return}
- if(bid>t.purse){msg("auctionMsg","Insufficient purse.");return}
- t.purse=+(t.purse-bid).toFixed(2);t.slots--;
- if(p.overseas)t.osSlots--;else t.indSlots--;
- t.bought.push({name:p.name,price:bid,overseas:p.overseas});
- rewardAuctionWin();
- msg("auctionMsg",p.name+" marked SOLD to "+selectedTeam+". +100 coins!");
- renderTeam();nextPlayer();
- if(t.slots===0)msg("auctionMsg","Squad complete! "+selectedTeam+" is now in spectator mode.");
+$("pass").onclick=async()=>{
+ try{await mutateAuction("pass")}
+ catch(e){say("auctionMsg",err(e))}
 };
-$("unsold").onclick=()=>{if(currentPlayer<players.length){msg("auctionMsg",players[currentPlayer].name+" marked UNSOLD.");nextPlayer()}};
-$("downloadPoster").onclick=async()=>{
- const node=$("poster");
- if(!window.html2canvas){msg("auctionMsg","Poster export library loading. Try again in a moment.");return}
+
+async function settle(sold){
+ if(!isHost())return;
  try{
-  const canvas=await window.html2canvas(node,{backgroundColor:"#101216",scale:2});
-  const a=document.createElement("a");a.download=selectedTeam+"_IPL_2027_Auction.png";a.href=canvas.toDataURL("image/png");a.click();
- }catch(e){msg("auctionMsg","Poster download failed.")}
+  await runTransaction(db,async tx=>{
+   let s=await tx.get(roomRef()),d=s.data(),a=d.auction,p=players[a.playerIndex];
+   if(!p)throw Error("No current player.");
+   let eligible=Object.entries(a.teams).filter(([k,t])=>t.active&&t.slots>0&&(p.os?t.os>0:t.ind>0));
+   if(!eligible.every(([k])=>a.passed.includes(k)))throw Error("All eligible teams must PASS first.");
+
+   if(sold&&a.highestTeam){
+    let t=a.teams[a.highestTeam];
+    if(t.purse<a.bid||t.slots<=0||(p.os?t.os<=0:t.ind<=0))throw Error("Winning team no longer eligible.");
+    t.purse=+(t.purse-a.bid).toFixed(2);
+    t.slots--;
+    if(p.os)t.os--;else t.ind--;
+    t.bought.push({name:p.name,price:a.bid,os:p.os});
+    if(!t.slots)t.active=false;
+    a.sold.push({name:p.name,team:a.highestTeam,price:a.bid});
+   }
+   a.playerIndex++;
+   a.bid=.2;
+   a.highestTeam=null;
+   a.highestUid=null;
+   a.passed=[];
+   a.updatedAt=Date.now();
+   tx.update(roomRef(),{auction:a});
+  });
+  say("auctionMsg",sold?"Player result saved.":"Player marked unsold.");
+ }catch(e){say("auctionMsg",err(e))}
+}
+
+$("sold").onclick=()=>settle(true);
+$("unsold").onclick=()=>settle(false);
+
+/* AI bidding */
+let aiBusy=false;
+async function runAI(){
+ if(!isHost()||aiBusy||!roomData?.auction?.started)return;
+ let a=roomData.auction,p=players[a.playerIndex];
+ if(!p)return;
+
+ let eligible=Object.entries(a.teams).filter(([k,t])=>t.ai&&t.active&&t.slots>0&&(p.os?t.os>0:t.ind>0)&&!a.passed.includes(k));
+ if(!eligible.length)return;
+
+ aiBusy=true;
+ try{
+  for(const [k,t] of eligible){
+   let affordability=t.purse>=a.bid+.2;
+   let capacity=t.slots>0&&(p.os?t.os>0:t.ind>0);
+   let propensity=Math.min(.72,Math.max(.12,t.purse/50));
+   let shouldBid=affordability&&capacity&&Math.random()<propensity;
+   if(shouldBid)await mutateAuction("bid",k);
+   else await mutateAuction("pass",k);
+   await new Promise(r=>setTimeout(r,900));
+   if(roomData?.auction?.playerIndex!==a.playerIndex)break;
+  }
+ }catch(e){console.warn("AI action",e)}
+ finally{aiBusy=false}
+}
+
+$("downloadPoster").onclick=async()=>{
+ if(!window.html2canvas){
+  say("auctionMsg","Poster library loading. Retry.");
+  return;
+ }
+ let c=await window.html2canvas($("poster"),{backgroundColor:"#101216",scale:2});
+ let a=document.createElement("a");
+ a.download="IPL_2027_Team_Poster.png";
+ a.href=c.toDataURL("image/png");
+ a.click();
 };
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
