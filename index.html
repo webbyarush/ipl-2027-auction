@@ -35,24 +35,47 @@
       font-weight: bold;
       cursor: pointer;
     }
-    #status {
+    button.secondary {
+      background: #28355e;
+      color: #ffffff;
+    }
+    #status, #profileCard {
       margin-top: 14px;
       font-size: 14px;
       color: #90e0ef;
+    }
+    #profileCard {
+      padding: 12px;
+      border-radius: 8px;
+      background: #0b1020;
+      border: 1px solid #28355e;
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="box">
     <h2>IPL 2027 Auction Simulator</h2>
-    <p>Phone OTP Login</p>
 
-    <input type="tel" id="phoneInput" placeholder="+91 9876543210" />
-    <div id="recaptcha-container"></div>
-    <button id="sendOtpBtn" type="button">Send OTP</button>
+    <div id="authSection">
+      <p>Phone OTP Login</p>
+      <input type="tel" id="phoneInput" placeholder="+91 9876543210" />
+      <div id="recaptcha-container"></div>
+      <button id="sendOtpBtn" type="button">Send OTP</button>
 
-    <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" />
-    <button id="verifyOtpBtn" type="button">Verify OTP</button>
+      <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" />
+      <button id="verifyOtpBtn" type="button">Verify OTP</button>
+    </div>
+
+    <div id="profileCard">
+      <div><strong>Logged-in Manager</strong></div>
+      <div id="profileName"></div>
+      <div id="profilePhone"></div>
+      <div id="profileUid"></div>
+      <input type="text" id="displayNameInput" placeholder="Apna Manager Name likhiye" />
+      <button id="saveProfileBtn" type="button">Save Profile</button>
+      <button id="logoutBtn" class="secondary" type="button">Logout</button>
+    </div>
 
     <div id="status">Ready</div>
   </div>
@@ -62,8 +85,17 @@
     import {
       getAuth,
       RecaptchaVerifier,
-      signInWithPhoneNumber
+      signInWithPhoneNumber,
+      onAuthStateChanged,
+      signOut
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
@@ -77,29 +109,82 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
 
     const statusEl = document.getElementById("status");
+    const authSection = document.getElementById("authSection");
+    const profileCard = document.getElementById("profileCard");
+    const profileName = document.getElementById("profileName");
+    const profilePhone = document.getElementById("profilePhone");
+    const profileUid = document.getElementById("profileUid");
+    const displayNameInput = document.getElementById("displayNameInput");
+
     const phoneInput = document.getElementById("phoneInput");
     const otpInput = document.getElementById("otpInput");
     const sendOtpBtn = document.getElementById("sendOtpBtn");
     const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
 
     let confirmationResult = null;
+    let currentUser = null;
 
     window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
       size: "invisible"
     });
 
+    async function syncUserProfile(user) {
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+
+      if (!snap.exists()) {
+        const defaultName = "Manager_" + user.uid.slice(0, 5);
+        await setDoc(userRef, {
+          uid: user.uid,
+          phoneNumber: user.phoneNumber || "",
+          displayName: defaultName,
+          createdAt: serverTimestamp(),
+          lastLoginAt: serverTimestamp()
+        });
+        return { displayName: defaultName, phoneNumber: user.phoneNumber || "" };
+      } else {
+        await setDoc(userRef, { lastLoginAt: serverTimestamp() }, { merge: true });
+        return snap.data();
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        authSection.style.display = "none";
+        profileCard.style.display = "block";
+        profileUid.textContent = "UID: " + user.uid;
+        profilePhone.textContent = "Phone: " + (user.phoneNumber || "N/A");
+
+        try {
+          const data = await syncUserProfile(user);
+          profileName.textContent = "Name: " + (data.displayName || "Manager");
+          displayNameInput.value = data.displayName || "";
+          statusEl.textContent = "Profile synced with Firestore.";
+        } catch (err) {
+          statusEl.textContent = "Profile sync error (Firestore rules check karein): " + err.message;
+        }
+      } else {
+        authSection.style.display = "block";
+        profileCard.style.display = "none";
+        statusEl.textContent = "Logged out. Phone OTP se login kijiye.";
+      }
+    });
+
     sendOtpBtn.addEventListener("click", async () => {
       try {
         statusEl.textContent = "OTP bheja ja raha hai...";
-        const phoneNumber = phoneInput.value.trim();
         confirmationResult = await signInWithPhoneNumber(
           auth,
-          phoneNumber,
+          phoneInput.value.trim(),
           window.recaptchaVerifier
         );
-        statusEl.textContent = "OTP bhej diya gaya hai. Code enter kijiye.";
+        statusEl.textContent = "OTP bhej diya gaya hai.";
       } catch (err) {
         statusEl.textContent = "Error: " + err.message;
       }
@@ -112,11 +197,34 @@
           return;
         }
         statusEl.textContent = "OTP verify ho raha hai...";
-        const cred = await confirmationResult.confirm(otpInput.value.trim());
-        statusEl.textContent = "Login successful! User ID: " + cred.user.uid;
+        await confirmationResult.confirm(otpInput.value.trim());
       } catch (err) {
         statusEl.textContent = "OTP verify nahi hua: " + err.message;
       }
+    });
+
+    saveProfileBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+      const newName = displayNameInput.value.trim();
+      if (!newName) {
+        statusEl.textContent = "Naam khali nahi ho sakta.";
+        return;
+      }
+      try {
+        await setDoc(
+          doc(db, "users", currentUser.uid),
+          { displayName: newName, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+        profileName.textContent = "Name: " + newName;
+        statusEl.textContent = "Profile name update ho gaya.";
+      } catch (err) {
+        statusEl.textContent = "Save error: " + err.message;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
     });
   </script>
 </body>
