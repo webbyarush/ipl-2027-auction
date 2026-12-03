@@ -48,22 +48,15 @@ input:focus{border-color:#c4a66a}
 .chatline b{color:#d0b477}
 .poster{background:#101216;border:1px solid #80683e;padding:18px;margin:15px 0}
 .poster h2{color:#d0b477}
-.coinbox{background:linear-gradient(135deg,#241e10,#111316);border:1px solid #80683e;padding:16px;margin:15px 0}
-.coinvalue{font:700 30px 'Cormorant Garamond',serif;color:#e7bd64}
 footer{text-align:center;color:#666158;font-size:9px;letter-spacing:2px;margin:25px}
 a{color:#8fc9ed}
 #loading{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .loader{width:34px;height:34px;border:3px solid #39362e;border-top-color:#d0b477;border-radius:50%;animation:spin .8s linear infinite;margin:20px}
 
-/* Premium coin wallet */
+/* Fixed premium coin wallet */
 .coin-widget{
- position:fixed;
- top:12px;
- right:12px;
- z-index:100;
- display:flex;
- align-items:center;
- gap:9px;
+ position:fixed;top:12px;right:12px;z-index:1000;
+ display:flex;align-items:center;gap:9px;
  padding:7px 11px 7px 7px;
  background:linear-gradient(145deg,#211b0e,#101113);
  border:1px solid #80683e;
@@ -71,46 +64,18 @@ a{color:#8fc9ed}
  border-radius:30px;
 }
 .coin-sticker{
- width:34px;
- height:34px;
- flex-shrink:0;
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- color:#30200a;
- font-family:Georgia,serif;
- font-weight:900;
- font-size:19px;
+ width:34px;height:34px;flex-shrink:0;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ color:#30200a;font-family:Georgia,serif;font-weight:900;font-size:19px;
  background:radial-gradient(circle at 35% 30%,#fff0a8,#e6b84e 45%,#96651e 100%);
- border:2px solid #f4d88a;
- box-shadow:inset 0 0 0 2px #a87526;
+ border:2px solid #f4d88a;box-shadow:inset 0 0 0 2px #a87526;
 }
 .coin-info{display:flex;flex-direction:column;gap:2px}
 .coin-info small{font-size:8px;letter-spacing:1.3px;color:#b9a477}
 .coin-info strong{font:700 15px 'DM Sans',sans-serif;color:#f2cf78}
-.coin-reward{
- background:transparent;
- border:1px solid #80683e;
- color:#e5c77f;
- padding:7px 8px;
- font-size:8px;
- font-weight:700;
- border-radius:20px;
-}
+.coin-reward{background:transparent;border:1px solid #80683e;color:#e5c77f;padding:7px 8px;font-size:8px;font-weight:700;border-radius:20px}
 .coin-reward:disabled{opacity:.4;cursor:not-allowed}
-.coin-msg{
- position:fixed;
- top:62px;
- right:12px;
- z-index:101;
- font-size:10px;
- color:#e5c77f;
- background:#17130c;
- border:1px solid #80683e;
- padding:6px 10px;
- border-radius:8px;
-}
+.coin-msg{position:fixed;top:62px;right:12px;z-index:1001;font-size:10px;color:#e5c77f;background:#17130c;border:1px solid #80683e;padding:6px 10px;border-radius:8px}
 .fire{position:fixed;bottom:0;left:0;right:0;height:150px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 100%,#ff790033,transparent 60%),radial-gradient(ellipse at 80% 100%,#d99a2733,transparent 60%)}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -128,7 +93,7 @@ a{color:#8fc9ed}
 <body>
 <div class="fire"></div>
 
-<!-- TOP CORNER COIN WALLET -->
+<!-- FIXED TOP-RIGHT COIN WALLET -->
 <div class="coin-widget" id="coinWidget" hidden>
  <div class="coin-sticker">₹</div>
  <div class="coin-info">
@@ -280,7 +245,7 @@ a{color:#8fc9ed}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,runTransaction,serverTimestamp,onSnapshot,collection,addDoc,query,orderBy,limit}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,runTransaction,serverTimestamp,onSnapshot,collection,addDoc,query,orderBy,limit,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app=initializeApp({
  apiKey:"AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
@@ -366,15 +331,17 @@ function code(){
  return v;
 }
 
-/* Authentication and wallet visibility */
+/* Authentication and wallet */
 onAuthStateChanged(auth,u=>{
  if(u){
   $("coinWidget").hidden=false;
+  $("coinMsg").hidden=true;
   screen("dashboard");
   loadCoins();
  }else{
   stop();
   room=null;
+  roomData=null;
   $("coinWidget").hidden=true;
   $("coinMsg").hidden=true;
   screen("auth");
@@ -429,28 +396,34 @@ function getName(){
  return n;
 }
 
+/* FIXED ROOM CREATION: no transaction read before creating */
 $("create").onclick=async()=>{
  let n=getName();
  if(!n)return;
  let u=uid();
+ if(!u)return;
+
  $("create").disabled=true;
+ say("dashMsg","Creating your room...");
+
  try{
-  let c;
-  for(let i=0;i<8;i++){
-   let test=code(),r=doc(db,"rooms",test);
-   try{
-    await runTransaction(db,async tx=>{
-     let s=await tx.get(r);
-     if(s.exists())throw Error("taken");
-     tx.set(r,{hostUid:u,members:[u],usernames:{[u]:n},status:"waiting",auction:null,createdAt:serverTimestamp()});
-    });
-    c=test;break;
-   }catch(e){if(e.message!=="taken")throw e}
-  }
-  if(!c)throw Error("Could not create room.");
+  let c=code();
+
+  await setDoc(doc(db,"rooms",c),{
+   hostUid:u,
+   members:[u],
+   usernames:{[u]:n},
+   status:"waiting",
+   auction:null,
+   createdAt:serverTimestamp()
+  });
+
   enter(c);
- }catch(e){say("dashMsg",err(e))}
- finally{$("create").disabled=false}
+ }catch(e){
+  say("dashMsg",err(e));
+ }finally{
+  $("create").disabled=false;
+ }
 };
 
 $("join").onclick=async()=>{
@@ -478,6 +451,7 @@ $("join").onclick=async()=>{
 function enter(c){
  stop();
  room=c;
+ roomData=null;
  $("roomCode").textContent=c;
  screen("lobby");
 
@@ -586,10 +560,9 @@ $("confirmTeam").onclick=async()=>{
    let s=await tx.get(roomRef()),d=s.data();
    if(d.auction?.started)throw Error("Auction already initialized");
    let a=d.auction||newAuction();
-   for(const [k] of teams){
-    a.teams[k].owner=null;
-    a.teams[k].ai=true;
-   }
+   let existing=Object.entries(a.teams).find(([k,t])=>t.owner===uid());
+   if(existing&&existing[0]!==selectedTeam)throw Error("You already selected a team.");
+   if(a.teams[selectedTeam].owner&&a.teams[selectedTeam].owner!==uid())throw Error("This team is already taken.");
    let other=a.teams[selectedTeam];
    other.owner=uid();
    other.ownerName=myName();
@@ -598,6 +571,7 @@ $("confirmTeam").onclick=async()=>{
    tx.update(roomRef(),{auction:a});
   });
   say("teamMsg","Team locked. Waiting for host to initialize all teams.");
+  $("confirmTeam").disabled=true;
  }catch(e){say("teamMsg",err(e))}
 };
 
@@ -655,7 +629,7 @@ function renderAuction(){
 
  let eligible=Object.entries(a.teams).filter(([k,x])=>x.active&&x.slots>0&&(p.os?x.os>0:x.ind>0));
  let allPassed=eligible.every(([k])=>a.passed.includes(k));
- $("sold").disabled=!isHost()||!allPassed;
+ $("sold").disabled=!isHost()||!allPassed||!a.highestTeam;
  $("unsold").disabled=!isHost()||!allPassed;
 
  let can=t&&t.active&&t.slots>0&&(p.os?t.os>0:t.ind>0)&&!a.passed.includes(myKey);
@@ -709,7 +683,7 @@ async function mutateAuction(action,teamOverride=null){
    if(next>t.purse)throw Error("Insufficient purse.");
    a.bid=next;
    a.highestTeam=key;
-   a.highestUid=uid();
+   a.highestUid=teamOverride?null:uid();
    a.passed=[];
   }else if(action==="pass"){
    a.passed=[...new Set([...a.passed,key])];
