@@ -35,12 +35,48 @@ input:focus{border-color:#c4a66a}
 .code{font-size:32px;letter-spacing:7px;text-align:center;color:#d0b477;padding:20px}
 .stat{background:#171817;border:1px solid #302c22;padding:14px;margin:10px 0;font-size:11px;color:#aaa494;line-height:2}
 .stat strong{color:#d0b477}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.team{background:#0b0d0f;border:1px solid #39362e;color:#eeeae0;padding:16px 8px;min-height:95px}
-.team.selected{border-color:#d0b477;background:#211d14}
-.team span{font-size:24px;display:block}
-.team b{display:block;font-size:12px;margin:7px}
-.team small{font-size:9px;color:#aaa494}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.team{
+ background:linear-gradient(145deg,#151719,#0b0d0f);
+ border:1px solid #39362e;
+ color:#eeeae0;
+ padding:17px 10px;
+ min-height:155px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ transition:.25s ease;
+}
+.team:hover{border-color:#9d8048;transform:translateY(-3px)}
+.team.selected{
+ border-color:#d0b477;
+ background:linear-gradient(145deg,#292315,#11100d);
+ box-shadow:0 0 20px #c4a66a18;
+}
+.team-logo{
+ width:78px;
+ height:78px;
+ object-fit:contain;
+ display:block;
+ filter:drop-shadow(0 5px 10px #0008);
+}
+.team-fallback{
+ width:78px;
+ height:78px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border:1px solid #80683e;
+ border-radius:50%;
+ color:#d0b477;
+ font:700 23px 'Cormorant Garamond',serif;
+}
+.team b{font-size:12px;letter-spacing:1px}
+.team small{font-size:9px;color:#aaa494;text-align:center}
+
 .chatlog{height:180px;overflow:auto;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin:10px 0}
 .chatline{font-size:11px;padding:7px 0;border-bottom:1px solid #252525;overflow-wrap:anywhere}
 .chatline b{color:#d0b477}
@@ -50,7 +86,12 @@ footer{text-align:center;color:#666158;font-size:9px;letter-spacing:2px;margin:2
 a{color:#8fc9ed}
 .fire{position:fixed;bottom:0;left:0;right:0;height:150px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 100%,#ff790033,transparent 60%),radial-gradient(ellipse at 80% 100%,#d99a2733,transparent 60%)}
 @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:430px){h1{font-size:37px}.card{padding:18px}}
+@media(max-width:430px){
+ h1{font-size:37px}
+ .card{padding:18px}
+ .team{min-height:145px}
+ .team-logo,.team-fallback{width:68px;height:68px}
+}
 </style>
 </head>
 <body>
@@ -127,7 +168,10 @@ a{color:#8fc9ed}
 </section>
 
 <section class="wrap" id="teams" hidden>
- <header><div class="brand"><img src="image.png" alt=""><div><strong>TEAM SELECTION</strong><small>CHOOSE YOUR FRANCHISE</small></div></div><button class="small" id="teamBack">LOBBY</button></header>
+ <header>
+  <div class="brand"><img src="image.png" alt=""><div><strong>TEAM SELECTION</strong><small>CHOOSE YOUR FRANCHISE</small></div></div>
+  <button class="small" id="teamBack">LOBBY</button>
+ </header>
  <h1>Select your team.</h1>
  <p>Choose one IPL franchise for your auction squad.</p>
  <div class="card">
@@ -138,7 +182,10 @@ a{color:#8fc9ed}
 </section>
 
 <section class="wrap" id="auction" hidden>
- <header><div class="brand"><img src="image.png" alt=""><div><strong>LIVE AUCTION</strong><small>IPL 2027</small></div></div><button class="small" id="auctionBack">TEAMS</button></header>
+ <header>
+  <div class="brand"><img src="image.png" alt=""><div><strong>LIVE AUCTION</strong><small>IPL 2027</small></div></div>
+  <button class="small" id="auctionBack">TEAMS</button>
+ </header>
  <h1>The Auction.</h1>
  <div class="card">
   <div class="stat">Selected team: <strong id="myTeam">Not selected</strong><br>Remaining demo purse: <strong id="purse">₹120 Cr</strong></div>
@@ -172,12 +219,18 @@ const app=initializeApp({
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let login=false,room=null,roomStop=null,chatStop=null,selectedTeam="",purse=120,bid=.2;
 
+/* OFFICIAL IPL TEAM LOGO IMAGE URLS */
 const teams=[
-["CSK","Chennai Super Kings","🦁"],["MI","Mumbai Indians","🔵"],
-["RCB","Royal Challengers Bengaluru","🔴"],["KKR","Kolkata Knight Riders","🟣"],
-["SRH","Sunrisers Hyderabad","🟠"],["RR","Rajasthan Royals","🩷"],
-["DC","Delhi Capitals","🔷"],["PBKS","Punjab Kings","🔴"],
-["GT","Gujarat Titans","⚫"],["LSG","Lucknow Super Giants","🟦"]
+ ["CSK","Chennai Super Kings","https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png"],
+ ["MI","Mumbai Indians","https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png"],
+ ["RCB","Royal Challengers Bengaluru","https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png"],
+ ["KKR","Kolkata Knight Riders","https://documents.iplt20.com/ipl/KKR/Logos/Logooutline/KKRoutline.png"],
+ ["SRH","Sunrisers Hyderabad","https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png"],
+ ["RR","Rajasthan Royals","https://documents.iplt20.com/ipl/RR/Logos/Logooutline/RRoutline.png"],
+ ["DC","Delhi Capitals","https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png"],
+ ["PBKS","Punjab Kings","https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png"],
+ ["GT","Gujarat Titans","https://documents.iplt20.com/ipl/GT/Logos/Logooutline/GToutline.png"],
+ ["LSG","Lucknow Super Giants","https://documents.iplt20.com/ipl/LSG/Logos/Logooutline/LSGoutline.png"]
 ];
 
 function screen(id){["auth","dashboard","lobby","teams","auction"].forEach(x=>$(x).hidden=x!==id)}
@@ -190,16 +243,21 @@ function errorText(e){
 }
 
 $("switchAuth").onclick=()=>{login=!login;$("authTitle").textContent=login?"Welcome back.":"Create your account.";$("authSubmit").textContent=login?"LOGIN":"CREATE ACCOUNT";$("switchAuth").textContent=login?"Need an account? Create one":"Already registered? Login"};
+
 $("authForm").onsubmit=async e=>{
  e.preventDefault();$("authSubmit").disabled=true;
- try{if(login)await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);else await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(e){msg("authMsg",errorText(e))}
+ try{
+  if(login)await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  else await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){msg("authMsg",errorText(e))}
  finally{$("authSubmit").disabled=false}
 };
+
 onAuthStateChanged(auth,u=>{if(u)screen("dashboard");else{stop();room=null;screen("auth")}});
 $("logout").onclick=()=>signOut(auth);
 
 function makeCode(){let c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+
 $("create").onclick=async()=>{
  const u=auth.currentUser,n=getName();if(!u||!n)return;
  $("create").disabled=true;msg("dashMsg","Creating room...");
@@ -223,7 +281,8 @@ $("create").onclick=async()=>{
 
 $("join").onclick=async()=>{
  const u=auth.currentUser,n=getName(),code=$("joinCode").value.trim().toUpperCase();
- if(!u||!n)return;if(!/^[A-Z2-9]{6}$/.test(code)){msg("dashMsg","Enter a valid 6-character code.");return}
+ if(!u||!n)return;
+ if(!/^[A-Z2-9]{6}$/.test(code)){msg("dashMsg","Enter a valid 6-character code.");return}
  $("join").disabled=true;msg("dashMsg","Joining room...");
  try{
   const ref=doc(db,"rooms",code);
@@ -294,26 +353,72 @@ $("sendChat").onclick=async()=>{
  const u=auth.currentUser,text=$("chatInput").value.trim(),name=$("username").value.trim();
  if(!u||!room||!text)return;
  $("sendChat").disabled=true;
- try{await addDoc(collection(db,"rooms",room,"chat"),{uid:u.uid,name,text,createdAt:serverTimestamp()});$("chatInput").value=""}
- catch(e){msg("lobbyMsg","Chat failed: "+errorText(e))}
+ try{
+  await addDoc(collection(db,"rooms",room,"chat"),{uid:u.uid,name,text,createdAt:serverTimestamp()});
+  $("chatInput").value="";
+ }catch(e){msg("lobbyMsg","Chat failed: "+errorText(e))}
  finally{$("sendChat").disabled=false}
 };
 $("chatInput").onkeydown=e=>{if(e.key==="Enter")$("sendChat").click()};
 
-teams.forEach(([short,name,emoji])=>{
- const b=document.createElement("button");b.className="team";
- const icon=document.createElement("span");icon.textContent=emoji;
- const title=document.createElement("b");title.textContent=short;
- const sub=document.createElement("small");sub.textContent=name;
+/* TEAM CARDS WITH LOGO IMAGES - NO EMOJIS */
+teams.forEach(([short,name,logo])=>{
+ const b=document.createElement("button");
+ b.className="team";
+ b.type="button";
+
+ const icon=document.createElement("img");
+ icon.className="team-logo";
+ icon.src=logo;
+ icon.alt=name+" official logo";
+ icon.loading="lazy";
+
+ icon.onerror=()=>{
+  const fallback=document.createElement("div");
+  fallback.className="team-fallback";
+  fallback.textContent=short;
+  icon.replaceWith(fallback);
+ };
+
+ const title=document.createElement("b");
+ title.textContent=short;
+
+ const sub=document.createElement("small");
+ sub.textContent=name;
+
  b.append(icon,title,sub);
- b.onclick=()=>{selectedTeam=short;document.querySelectorAll(".team").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("confirmTeam").disabled=false};
+
+ b.onclick=()=>{
+  selectedTeam=short;
+  document.querySelectorAll(".team").forEach(x=>x.classList.remove("selected"));
+  b.classList.add("selected");
+  $("confirmTeam").disabled=false;
+ };
+
  $("teamGrid").append(b);
 });
-$("confirmTeam").onclick=()=>{$("myTeam").textContent=selectedTeam;screen("auction")};
+
+$("confirmTeam").onclick=()=>{
+ $("myTeam").textContent=selectedTeam;
+ screen("auction");
+};
+
 $("teamBack").onclick=()=>screen("lobby");
 $("auctionBack").onclick=()=>screen("teams");
-$("bid").onclick=()=>{bid+=.2;$("bidPrice").textContent="₹"+bid.toFixed(2)+" Cr";msg("auctionMsg","Demo bid updated locally.")};
-$("sold").onclick=()=>{if(purse<bid){msg("auctionMsg","Insufficient demo purse.");return}purse-=bid;$("purse").textContent="₹"+purse.toFixed(2)+" Cr";msg("auctionMsg","Demo SOLD locally. Not saved to multiplayer auction.")};
+
+$("bid").onclick=()=>{
+ bid+=.2;
+ $("bidPrice").textContent="₹"+bid.toFixed(2)+" Cr";
+ msg("auctionMsg","Demo bid updated locally.");
+};
+
+$("sold").onclick=()=>{
+ if(purse<bid){msg("auctionMsg","Insufficient demo purse.");return}
+ purse-=bid;
+ $("purse").textContent="₹"+purse.toFixed(2)+" Cr";
+ msg("auctionMsg","Demo SOLD locally. Not saved to multiplayer auction.");
+};
+
 $("unsold").onclick=()=>msg("auctionMsg","Demo player marked UNSOLD locally.");
 </script>
 </body>
