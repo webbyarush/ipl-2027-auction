@@ -1,231 +1,163 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPL 2027 Auction Simulator</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: #ffffff;
-    }
-    .box {
-      max-width: 480px;
-      margin: 24px auto;
-      padding: 20px;
-      border-radius: 12px;
-      background: #141c33;
-      border: 1px solid #28355e;
-    }
-    input, button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      border-radius: 8px;
-      border: none;
-      font-size: 15px;
-      box-sizing: border-box;
-    }
-    button {
-      background: #ffb703;
-      color: #0b1020;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: #28355e;
-      color: #ffffff;
-    }
-    #status, #profileCard {
-      margin-top: 14px;
-      font-size: 14px;
-      color: #90e0ef;
-    }
-    #profileCard {
-      padding: 12px;
-      border-radius: 8px;
-      background: #0b1020;
-      border: 1px solid #28355e;
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL 2027 | Auction Arena</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:
+  radial-gradient(ellipse at 50% 0%,#46330d 0%,transparent 48%),
+  linear-gradient(145deg,#090b10,#11151c 65%,#08090c);
+  color:#fff;display:grid;place-items:center;
+  padding:22px;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(115deg,transparent 0 70px,#ffffff04 71px 72px);
+}
+.arena{width:100%;max-width:440px;position:relative}
+.top{text-align:center;margin-bottom:28px}
+.logo{
+ width:72px;height:72px;margin:auto auto 17px;
+ display:grid;place-items:center;border-radius:22px;
+ border:1px solid #b58a36;
+ background:linear-gradient(145deg,#34260e,#15120b);
+ color:#f3c96a;font-size:27px;font-weight:900;
+ box-shadow:0 0 35px #d9a44125;
+}
+.tag{font-size:10px;letter-spacing:4px;color:#c9a45a}
+h1{font-size:34px;letter-spacing:1px;margin:12px 0 7px}
+h1 span{color:#e6bb61}
+.sub{color:#8e939d;font-size:13px}
+.card{
+ background:linear-gradient(145deg,#191e27ed,#10141bed);
+ border:1px solid #ffffff16;border-radius:24px;
+ padding:28px 23px;box-shadow:0 25px 80px #0009;
+}
+.card h2{font-size:21px;margin-bottom:7px}
+.desc{font-size:12px;color:#9299a4;margin-bottom:24px}
+label{display:block;font-size:11px;color:#c8cbd1;margin:16px 0 8px}
+input{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #ffffff1c;background:#0c1017;
+ color:white;outline:none;font-size:14px;
+}
+input:focus{border-color:#d4a84e;box-shadow:0 0 0 3px #d4a84e18}
+button{
+ width:100%;padding:15px;border:0;border-radius:12px;
+ background:linear-gradient(100deg,#b88632,#f0d080);
+ color:#17120a;font-size:14px;font-weight:900;
+ cursor:pointer;margin-top:20px;
+}
+button:disabled{opacity:.5}
+.switch{text-align:center;color:#aab0b9;font-size:12px;margin-top:19px}
+.switch a{color:#e5bd67;text-decoration:none;font-weight:bold}
+#status{font-size:12px;margin-top:16px;text-align:center;line-height:1.5}
+.footer{text-align:center;color:#555d68;font-size:10px;margin-top:23px;letter-spacing:2px}
+</style>
 </head>
 <body>
-  <div class="box">
-    <h2>IPL 2027 Auction Simulator</h2>
+<main class="arena">
+ <header class="top">
+  <div class="logo">IPL</div>
+  <div class="tag">THE ULTIMATE BIDDING EXPERIENCE</div>
+  <h1>AUCTION <span>ARENA</span></h1>
+  <p class="sub">IPL 2027 · Multiplayer Auction Simulator</p>
+ </header>
 
-    <div id="authSection">
-      <p>Phone OTP Login</p>
-      <input type="tel" id="phoneInput" placeholder="+91 9876543210" />
-      <div id="recaptcha-container"></div>
-      <button id="sendOtpBtn" type="button">Send OTP</button>
+ <section class="card">
+  <h2 id="heading">Welcome to the Arena</h2>
+  <p class="desc" id="description">Sign in to manage your franchise and enter the auction.</p>
 
-      <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" />
-      <button id="verifyOtpBtn" type="button">Verify OTP</button>
-    </div>
+  <form id="authForm">
+   <label>Email Address</label>
+   <input id="email" type="email" placeholder="you@example.com" required>
 
-    <div id="profileCard">
-      <div><strong>Logged-in Manager</strong></div>
-      <div id="profileName"></div>
-      <div id="profilePhone"></div>
-      <div id="profileUid"></div>
-      <input type="text" id="displayNameInput" placeholder="Apna Manager Name likhiye" />
-      <button id="saveProfileBtn" type="button">Save Profile</button>
-      <button id="logoutBtn" class="secondary" type="button">Logout</button>
-    </div>
+   <label>Password</label>
+   <input id="password" type="password" placeholder="Enter password" minlength="6" required>
 
-    <div id="status">Ready</div>
+   <button id="submitBtn" type="submit">ENTER THE ARENA →</button>
+  </form>
+
+  <div class="switch">
+   <span id="switchText">New to the auction?</span>
+   <a href="#" id="switchMode">Create account</a>
   </div>
+  <p id="status"></p>
+ </section>
+ <footer class="footer">PRIVATE AUCTION · SEASON 2027</footer>
+</main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      RecaptchaVerifier,
-      signInWithPhoneNumber,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
-      authDomain: "ipl-2027-auction-2ac72.firebaseapp.com",
-      projectId: "ipl-2027-auction-2ac72",
-      storageBucket: "ipl-2027-auction-2ac72.firebasestorage.app",
-      messagingSenderId: "393414293822",
-      appId: "1:393414293822:web:040bcc6effce0b8261546f",
-      measurementId: "G-REVSD4YK4L"
-    };
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+const firebaseConfig = {
+  apiKey: "AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
+  authDomain: "ipl-2027-auction-2ac72.firebaseapp.com",
+  projectId: "ipl-2027-auction-2ac72",
+  storageBucket: "ipl-2027-auction-2ac72.firebasestorage.app",
+  messagingSenderId: "393414293822",
+  appId: "1:393414293822:web:040bcc6effce0b8261546f",
+  measurementId: "G-REVSD4YK4L"
+};
 
-    const statusEl = document.getElementById("status");
-    const authSection = document.getElementById("authSection");
-    const profileCard = document.getElementById("profileCard");
-    const profileName = document.getElementById("profileName");
-    const profilePhone = document.getElementById("profilePhone");
-    const profileUid = document.getElementById("profileUid");
-    const displayNameInput = document.getElementById("displayNameInput");
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 
-    const phoneInput = document.getElementById("phoneInput");
-    const otpInput = document.getElementById("otpInput");
-    const sendOtpBtn = document.getElementById("sendOtpBtn");
-    const verifyOtpBtn = document.getElementById("verifyOtpBtn");
-    const saveProfileBtn = document.getElementById("saveProfileBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
+let signup=false;
+const $=id=>document.getElementById(id);
 
-    let confirmationResult = null;
-    let currentUser = null;
+$("switchMode").onclick=e=>{
+ e.preventDefault();
+ signup=!signup;
+ $("heading").textContent=signup?"Create Your Account":"Welcome to the Arena";
+ $("description").textContent=signup?"Register to enter the IPL 2027 auction.":"Sign in to manage your franchise and enter the auction.";
+ $("submitBtn").textContent=signup?"CREATE ACCOUNT →":"ENTER THE ARENA →";
+ $("switchText").textContent=signup?"Already registered?":"New to the auction?";
+ $("switchMode").textContent=signup?"Sign in":"Create account";
+ $("status").textContent="";
+};
 
-    window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-      size: "invisible"
-    });
+$("authForm").onsubmit=async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const btn=$("submitBtn");
+ btn.disabled=true;
+ btn.textContent="PLEASE WAIT...";
+ $("status").textContent="";
 
-    async function syncUserProfile(user) {
-      const userRef = doc(db, "users", user.uid);
-      const snap = await getDoc(userRef);
+ try{
+  const result=signup
+   ?await createUserWithEmailAndPassword(auth,email,password)
+   :await signInWithEmailAndPassword(auth,email,password);
 
-      if (!snap.exists()) {
-        const defaultName = "Manager_" + user.uid.slice(0, 5);
-        await setDoc(userRef, {
-          uid: user.uid,
-          phoneNumber: user.phoneNumber || "",
-          displayName: defaultName,
-          createdAt: serverTimestamp(),
-          lastLoginAt: serverTimestamp()
-        });
-        return { displayName: defaultName, phoneNumber: user.phoneNumber || "" };
-      } else {
-        await setDoc(userRef, { lastLoginAt: serverTimestamp() }, { merge: true });
-        return snap.data();
-      }
-    }
+  $("status").textContent="Authentication successful! UID: "+result.user.uid;
+ }catch(error){
+  $("status").textContent=error.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent=signup?"CREATE ACCOUNT →":"ENTER THE ARENA →";
+ }
+};
 
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (user) {
-        authSection.style.display = "none";
-        profileCard.style.display = "block";
-        profileUid.textContent = "UID: " + user.uid;
-        profilePhone.textContent = "Phone: " + (user.phoneNumber || "N/A");
-
-        try {
-          const data = await syncUserProfile(user);
-          profileName.textContent = "Name: " + (data.displayName || "Manager");
-          displayNameInput.value = data.displayName || "";
-          statusEl.textContent = "Profile synced with Firestore.";
-        } catch (err) {
-          statusEl.textContent = "Profile sync error (Firestore rules check karein): " + err.message;
-        }
-      } else {
-        authSection.style.display = "block";
-        profileCard.style.display = "none";
-        statusEl.textContent = "Logged out. Phone OTP se login kijiye.";
-      }
-    });
-
-    sendOtpBtn.addEventListener("click", async () => {
-      try {
-        statusEl.textContent = "OTP bheja ja raha hai...";
-        confirmationResult = await signInWithPhoneNumber(
-          auth,
-          phoneInput.value.trim(),
-          window.recaptchaVerifier
-        );
-        statusEl.textContent = "OTP bhej diya gaya hai.";
-      } catch (err) {
-        statusEl.textContent = "Error: " + err.message;
-      }
-    });
-
-    verifyOtpBtn.addEventListener("click", async () => {
-      try {
-        if (!confirmationResult) {
-          statusEl.textContent = "Pehle OTP bhejiye.";
-          return;
-        }
-        statusEl.textContent = "OTP verify ho raha hai...";
-        await confirmationResult.confirm(otpInput.value.trim());
-      } catch (err) {
-        statusEl.textContent = "OTP verify nahi hua: " + err.message;
-      }
-    });
-
-    saveProfileBtn.addEventListener("click", async () => {
-      if (!currentUser) return;
-      const newName = displayNameInput.value.trim();
-      if (!newName) {
-        statusEl.textContent = "Naam khali nahi ho sakta.";
-        return;
-      }
-      try {
-        await setDoc(
-          doc(db, "users", currentUser.uid),
-          { displayName: newName, updatedAt: serverTimestamp() },
-          { merge: true }
-        );
-        profileName.textContent = "Name: " + newName;
-        statusEl.textContent = "Profile name update ho gaya.";
-      } catch (err) {
-        statusEl.textContent = "Save error: " + err.message;
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-    });
-  </script>
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("status").textContent="Logged in successfully. Your account is ready.";
+ }
+});
+</script>
 </body>
 </html>
