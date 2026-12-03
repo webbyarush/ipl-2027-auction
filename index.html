@@ -16,29 +16,25 @@ body{
  background:#f7f6f2;
  color:#25251f;
  font-family:'DM Sans',sans-serif;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:24px;
- overflow-x:hidden;
+ padding:25px;
 }
+
+button{font-family:inherit}
 
 .container{
  width:100%;
- max-width:430px;
- animation:appear .8s ease both;
- position:relative;
+ max-width:460px;
+ margin:35px auto;
+ animation:appear .7s ease both;
 }
 
-.brand{text-align:center;margin-bottom:35px}
+.brand{text-align:center;margin-bottom:32px}
 
 .logo{
- width:75px;
- height:75px;
+ width:75px;height:75px;
  object-fit:contain;
  display:block;
- margin:0 auto 18px;
- animation:logoIn 1s ease;
+ margin:0 auto 16px;
 }
 
 .brand-name{
@@ -57,13 +53,12 @@ body{
 .card{
  background:#fffefa;
  border:1px solid #e9e5dc;
- padding:38px 30px;
+ padding:36px 29px;
  box-shadow:0 20px 65px rgba(53,44,27,.045);
 }
 
 .topline{
- width:38px;
- height:2px;
+ width:38px;height:2px;
  background:#b49a69;
  margin-bottom:24px;
 }
@@ -72,7 +67,7 @@ h1{
  font-family:'Cormorant Garamond',serif;
  font-size:42px;
  font-weight:600;
- line-height:1;
+ line-height:1.05;
  margin-bottom:12px;
 }
 
@@ -80,6 +75,7 @@ h1{
  font-size:12px;
  color:#99958c;
  margin-bottom:30px;
+ line-height:1.7;
 }
 
 .field{margin-bottom:20px}
@@ -123,26 +119,10 @@ input::placeholder{color:#c0bdb5}
  font-weight:700;
  cursor:pointer;
  transition:.3s;
- position:relative;
- overflow:hidden;
 }
 
-.main-btn:hover{
- background:#8e7449;
- letter-spacing:2.5px;
-}
-
+.main-btn:hover{background:#8e7449}
 .main-btn:disabled{opacity:.6;cursor:wait}
-
-.main-btn:before{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.2),transparent 65%);
- background-size:200% 100%;
- animation:shine 4s linear infinite;
- pointer-events:none;
-}
 
 .switch{
  text-align:center;
@@ -176,32 +156,224 @@ input::placeholder{color:#c0bdb5}
  letter-spacing:2px;
 }
 
+/* DASHBOARD */
+
+.dashboard{
+ max-width:650px;
+ margin:25px auto;
+ animation:appear .6s ease both;
+}
+
+.dash-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ padding-bottom:22px;
+ border-bottom:1px solid #e7e2d8;
+}
+
+.dash-brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.dash-logo{
+ width:48px;height:48px;
+ object-fit:contain;
+}
+
+.dash-brand strong{
+ display:block;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.dash-brand span{
+ display:block;
+ color:#a18b63;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:5px;
+}
+
+.signout{
+ border:1px solid #e5dfd3;
+ background:transparent;
+ padding:11px 15px;
+ font-size:9px;
+ letter-spacing:1px;
+ font-weight:700;
+ color:#82765f;
+ cursor:pointer;
+}
+
+.welcome{
+ margin-top:45px;
+ margin-bottom:30px;
+}
+
+.eyebrow{
+ font-size:9px;
+ color:#a18b63;
+ letter-spacing:3px;
+ font-weight:700;
+ margin-bottom:14px;
+}
+
+.welcome h1{
+ font-size:49px;
+ margin-bottom:10px;
+}
+
+.welcome p{
+ font-size:12px;
+ color:#99958c;
+ line-height:1.7;
+}
+
+.edition{
+ background:#eee9df;
+ padding:17px 19px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:24px;
+}
+
+.edition span:first-child{
+ font-size:9px;
+ letter-spacing:2px;
+ font-weight:700;
+}
+
+.edition span:last-child{
+ color:#a18b63;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+.section-label{
+ font-size:9px;
+ letter-spacing:2px;
+ color:#8f887b;
+ font-weight:700;
+ margin-bottom:13px;
+}
+
+.action-card{
+ background:#fffefa;
+ border:1px solid #e9e5dc;
+ padding:24px;
+ margin-bottom:13px;
+ transition:.25s;
+}
+
+.action-card:hover{
+ border-color:#b49a69;
+ transform:translateY(-2px);
+}
+
+.action-card h2{
+ font-family:'Cormorant Garamond',serif;
+ font-size:29px;
+ font-weight:600;
+ margin-bottom:7px;
+}
+
+.action-card p{
+ font-size:11px;
+ color:#99958c;
+ margin-bottom:20px;
+}
+
+.action-btn{
+ width:100%;
+ height:46px;
+ border:0;
+ background:#a88d5c;
+ color:white;
+ font-size:9px;
+ font-weight:700;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.action-btn:hover{background:#8e7449}
+
+.action-btn.secondary{
+ background:#fffefa;
+ border:1px solid #d9cfbd;
+ color:#92784f;
+}
+
+.action-btn.secondary:hover{
+ background:#f5f0e7;
+}
+
+.status-card{
+ margin-top:25px;
+ padding:20px;
+ border:1px solid #e9e5dc;
+ background:#fbfaf6;
+}
+
+.status-title{
+ font-size:9px;
+ letter-spacing:2px;
+ font-weight:700;
+ margin-bottom:12px;
+}
+
+.status-line{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ font-size:11px;
+ color:#888276;
+ padding:9px 0;
+ border-top:1px solid #eeeae2;
+}
+
+.status-line strong{
+ color:#a18b63;
+ font-size:10px;
+}
+
+.dash-message{
+ text-align:center;
+ font-size:11px;
+ color:#92784f;
+ min-height:20px;
+ margin-top:18px;
+}
+
+.user-email{
+ overflow-wrap:anywhere;
+}
+
 @keyframes appear{
- from{opacity:0;transform:translateY(18px)}
+ from{opacity:0;transform:translateY(15px)}
  to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes logoIn{
- from{opacity:0;transform:scale(.85)}
- to{opacity:1;transform:scale(1)}
-}
-
-@keyframes shine{
- 0%{background-position:200%}
- 100%{background-position:-200%}
-}
-
 @media(max-width:480px){
- body{padding:20px}
- .card{padding:32px 23px}
+ body{padding:17px}
+ .card{padding:31px 22px}
  h1{font-size:38px}
+ .welcome h1{font-size:43px}
+ .dashboard{margin:12px auto}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- AUTHENTICATION SCREEN -->
+
+<div class="container" id="authScreen">
 
  <header class="brand">
   <img src="image.png" class="logo" alt="IPL Simulator Logo">
@@ -248,10 +420,87 @@ input::placeholder{color:#c0bdb5}
  <footer class="footer">
   BY @YOURKLASS · 2027
  </footer>
+</div>
+
+
+<!-- DASHBOARD SCREEN -->
+
+<div class="dashboard" id="dashboard" hidden>
+
+ <header class="dash-header">
+  <div class="dash-brand">
+   <img src="image.png" class="dash-logo" alt="Logo">
+   <div>
+    <strong>IPL AUCTION SIMULATOR</strong>
+    <span>2027 EDITION</span>
+   </div>
+  </div>
+
+  <button class="signout" id="logoutBtn">SIGN OUT</button>
+ </header>
+
+ <section class="welcome">
+  <div class="eyebrow">YOUR AUCTION EXPERIENCE</div>
+  <h1>Welcome to the<br>Auction.</h1>
+  <p>
+   Your account is ready. Get prepared to build your
+   ultimate IPL squad.
+  </p>
+ </section>
+
+ <div class="edition">
+  <span>IPL AUCTION</span>
+  <span>2027 SEASON</span>
+ </div>
+
+ <div class="section-label">GAME LOBBY</div>
+
+ <section class="action-card">
+  <h2>Create a Room</h2>
+  <p>Become the host and invite your friends to the auction.</p>
+  <button class="action-btn" id="createRoomBtn">
+   CREATE ROOM
+  </button>
+ </section>
+
+ <section class="action-card">
+  <h2>Join a Room</h2>
+  <p>Enter a room code to join an existing auction.</p>
+  <button class="action-btn secondary" id="joinRoomBtn">
+   JOIN ROOM
+  </button>
+ </section>
+
+ <div class="status-card">
+  <div class="status-title">ACCOUNT INFORMATION</div>
+
+  <div class="status-line">
+   <span>Signed in as</span>
+   <strong class="user-email" id="userEmail">Loading...</strong>
+  </div>
+
+  <div class="status-line">
+   <span>Authentication</span>
+   <strong>VERIFIED</strong>
+  </div>
+
+  <div class="status-line">
+   <span>Room system</span>
+   <strong>COMING NEXT</strong>
+  </div>
+ </div>
+
+ <p class="dash-message" id="dashMessage"></p>
+
+ <footer class="footer">
+  IPL AUCTION SIMULATOR · BY @YOURKLASS
+ </footer>
 
 </div>
 
+
 <script type="module">
+
 import { initializeApp }
  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -262,6 +511,7 @@ import {
  onAuthStateChanged,
  signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 
 const firebaseConfig = {
  apiKey: "AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
@@ -278,6 +528,9 @@ const auth = getAuth(app);
 
 let isLogin = false;
 
+const authScreen = document.getElementById("authScreen");
+const dashboard = document.getElementById("dashboard");
+
 const form = document.getElementById("authForm");
 const heading = document.getElementById("heading");
 const subtitle = document.getElementById("subtitle");
@@ -286,7 +539,9 @@ const switchBtn = document.getElementById("switchBtn");
 const switchText = document.getElementById("switchText");
 const message = document.getElementById("message");
 
+
 switchBtn.addEventListener("click", () => {
+
  isLogin = !isLogin;
 
  heading.textContent = isLogin
@@ -312,7 +567,9 @@ switchBtn.addEventListener("click", () => {
  message.textContent = "";
 });
 
+
 form.addEventListener("submit", async (e) => {
+
  e.preventDefault();
 
  const email = document.getElementById("email").value.trim();
@@ -323,12 +580,15 @@ form.addEventListener("submit", async (e) => {
  submitBtn.textContent = "PLEASE WAIT...";
 
  try {
+
   if(isLogin){
    await signInWithEmailAndPassword(auth,email,password);
   } else {
    await createUserWithEmailAndPassword(auth,email,password);
   }
+
  } catch(error) {
+
   const errors = {
    "auth/email-already-in-use":"Account already exists. Please login.",
    "auth/invalid-email":"Please enter a valid email.",
@@ -339,28 +599,70 @@ form.addEventListener("submit", async (e) => {
 
   message.textContent =
    errors[error.code] || "Something went wrong. Please try again.";
+
  } finally {
+
   submitBtn.disabled = false;
+
   submitBtn.textContent = isLogin
    ? "LOGIN & ENTER"
    : "CREATE ACCOUNT";
  }
+
 });
 
+
+/* AUTH SESSION */
+
 onAuthStateChanged(auth, (user) => {
+
  if(user){
-  // Authenticated user: open your dashboard here.
-  console.log("Authenticated:",user.uid);
-  document.querySelector(".container").innerHTML =
-   `<main class="card" style="text-align:center">
-      <img src="image.png" style="width:75px;height:75px;object-fit:contain;margin-bottom:20px">
-      <h1>Welcome back</h1>
-      <p style="font-size:12px;color:#999;margin:15px 0 25px">${user.email}</p>
-      <button class="main-btn" id="logoutBtn">SIGN OUT</button>
-    </main>`;
-  document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+  authScreen.hidden = true;
+  dashboard.hidden = false;
+
+  document.getElementById("userEmail").textContent =
+   user.email || "Account verified";
+
+ } else {
+
+  dashboard.hidden = true;
+  authScreen.hidden = false;
+
  }
+
 });
+
+
+/* SIGN OUT */
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+ try{
+  await signOut(auth);
+ }catch(error){
+  alert("Unable to sign out. Please try again.");
+ }
+
+});
+
+
+/* TEMPORARY ROOM BUTTONS */
+
+document.getElementById("createRoomBtn").addEventListener("click", () => {
+
+ document.getElementById("dashMessage").textContent =
+  "Room creation is coming in the next development step.";
+
+});
+
+document.getElementById("joinRoomBtn").addEventListener("click", () => {
+
+ document.getElementById("dashMessage").textContent =
+  "Room joining will be available in the next development step.";
+
+});
+
 </script>
 
 </body>
