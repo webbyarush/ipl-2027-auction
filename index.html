@@ -44,10 +44,20 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .team img{width:55px;height:55px;object-fit:contain}
 .team b{font-size:12px}
 .team small{font-size:9px;color:#aaa494;text-align:center}
-.player{text-align:center;background:#0b0d0f;border:1px solid #39362e;padding:20px;margin:15px 0}
-.price{font:600 35px 'Cormorant Garamond',serif;color:#d0b477;margin:10px 0}
-.base-tag{display:inline-block;font-size:10px;letter-spacing:1.5px;color:#c4a66a;border:1px solid #39362e;padding:4px 10px;margin-top:6px}
+
+/* Player Card */
+.player-card{background:linear-gradient(155deg,#16181d,#0b0d10);border:1px solid #80683e;padding:20px;margin:15px 0;box-shadow:0 8px 24px #00000066}
+.player-top{display:flex;flex-direction:column;align-items:center;gap:12px}
+.player-photo-wrap{position:relative;width:118px;height:118px;border-radius:14px;overflow:hidden;border:2px solid #c4a66a;background:#e5e7eb;display:flex;align-items:center;justify-content:center}
+.player-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.player-role-pill{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1.8px;padding:4px 10px;border-radius:20px;background:#e5e7eb;color:#1f242b;text-transform:uppercase}
+.player-meta-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.player-name-big{font:600 32px 'Cormorant Garamond',serif;color:#eeeae0;margin-top:4px;text-align:center}
+.price{font:600 35px 'Cormorant Garamond',serif;color:#d0b477;margin:8px 0;text-align:center}
+.base-tag{display:inline-block;font-size:10px;letter-spacing:1.5px;color:#c4a66a;border:1px solid #39362e;padding:4px 10px}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.queue-left{display:flex;align-items:center;gap:10px;min-width:0}
+.queue-thumb{width:34px;height:34px;border-radius:6px;object-fit:cover;background:#e5e7eb;border:1px solid #555;flex-shrink:0}
 .chatlog{height:160px;overflow:auto;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin:10px 0}
 .chatline{font-size:11px;padding:6px 0;border-bottom:1px solid #252525;overflow-wrap:anywhere}
 .chatline b{color:#d0b477}
@@ -56,7 +66,7 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .poster-head img{width:54px;height:54px;object-fit:contain;flex-shrink:0}
 .poster h2{color:#d0b477;margin-bottom:2px;font-size:24px}
 .poster-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:#d0b477;margin-top:10px}
-.badge{font-size:9px;padding:2px 6px;border:1px solid #51452e;color:#c4a66a;letter-spacing:1px}
+.badge{font-size:9px;padding:2px 6px;border:1px solid #51452e;color:#c4a66a;letter-spacing:1px;white-space:nowrap}
 footer{text-align:center;color:#666158;font-size:9px;letter-spacing:2px;margin:25px}
 a{color:#8fc9ed}
 #loading{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -94,6 +104,7 @@ a{color:#8fc9ed}
  .card{padding:16px}
  .grid{gap:8px}
  .btn-row{grid-template-columns:1fr}
+ .player-name-big{font-size:28px}
  .coin-widget{top:8px;right:8px;gap:6px;padding:5px 8px 5px 5px}
  .coin-sticker{width:28px;height:28px;font-size:15px}
  .coin-info strong{font-size:13px}
@@ -229,14 +240,28 @@ a{color:#8fc9ed}
    Remaining purse: <strong id="purse">—</strong><br>
    Indian slots: <strong id="indSlots">—</strong> · Overseas slots: <strong id="osSlots">—</strong> · Total slots: <strong id="totalSlots">—</strong>
   </div>
-  <div class="player">
-   <div class="label">CURRENT PLAYER</div>
-   <h2 id="playerName">Waiting...</h2>
-   <p id="playerNumber">PLAYER 1 / 132</p>
-   <div class="base-tag" id="basePriceTag">BASE PRICE: ₹0.20 Cr</div>
+
+  <!-- PLAYER CARD -->
+  <div class="player-card" id="playerCard">
+   <div class="label" style="text-align:center;margin-top:0">CURRENT PLAYER CARD</div>
+   <div class="player-top">
+    <div class="player-photo-wrap">
+     <img id="playerPhoto" src="" alt="Player" crossorigin="anonymous">
+    </div>
+    <div class="player-meta-pills">
+     <span class="player-role-pill">PLAYER</span>
+     <span class="badge" id="playerOriginBadge">INDIAN</span>
+     <span class="badge" id="playerNumber">PLAYER 1</span>
+    </div>
+   </div>
+   <div class="player-name-big" id="playerName">Waiting...</div>
+   <div style="text-align:center">
+    <span class="base-tag" id="basePriceTag">BASE PRICE: ₹0.20 Cr</span>
+   </div>
    <div class="price" id="bidPrice">₹0.20 Cr</div>
-   <p id="highBid">No bids yet</p>
+   <p id="highBid" style="text-align:center">No bids yet</p>
   </div>
+
   <div class="btn-row">
    <button class="btn" id="bid" type="button">BID + ₹0.20 CR</button>
    <button class="btn alt" id="pass" type="button">PASS</button>
@@ -327,11 +352,48 @@ RR:{purse:27.05,slots:6,os:3,ind:3},
 SRH:{purse:40.15,slots:7,os:3,ind:4}
 };
 
-const names=[
+// Cricketers with available photos
+const playerPhotos={
+"Trent Boult":"https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRDAUQAztaaEW8TEediezgH2KUa3gjs9940SKV05ZRZUlMxxDpoQxEsYeCjO8lEO0J-JLe9CfeLZcTUUo0",
+"Ben Stokes":"https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT7nDFZexHJQUf94GlgDFH8j57hF0DpC7ilCw2U91P7EHyQ2LzgBzrta7yUu5mwFzmgB5alwPoUrq18mEg",
+"Deepak Chahar":"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSF8BjfCTrcSjR6vD6zOyyK2tDXM-AW7C0a-bGInFfwrgTLkc_JQLgNTFz65Fs_8wVcorh6Q7xN1YOMskA",
+"Ajinkya Rahane":"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRI3WZNsWsppeXu_CPyoodKx5RJUaJKk0Zu_OaKmAGBMW5X_7oJ4L3X9lasSXtRc09K5H5XWKXK5_IrTzY"
+};
+
+function makeGreyWhitePlayerSvg(name){
+ const initials=(name||"PL").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"PL";
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <rect width="160" height="160" fill="#e5e7eb"/>
+  <circle cx="80" cy="58" r="26" fill="#9ca3af"/>
+  <path d="M32 142c4-28 24-44 48-44s44 16 48 44" fill="#9ca3af"/>
+  <rect x="34" y="124" width="92" height="24" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="80" y="140" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#374151">PLAYER · ${initials}</text>
+ </svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+
+function getPlayerPhoto(name){
+ return playerPhotos[name]||makeGreyWhitePlayerSvg(name);
+}
+
+// Removed: Mitchell Starc, Travis Head, David Warner, Rahmanullah Gurbaz, and Bangladeshi cricketers (Mustafizur Rahman, Litton Das, Taskin Ahmed, Mehidy Hasan Miraz)
+const removedPlayers=new Set([
+"Mitchell Starc",
+"Travis Head",
+"David Warner",
+"Rahmanullah Gurbaz",
+"Mustafizur Rahman",
+"Litton Das",
+"Taskin Ahmed",
+"Mehidy Hasan Miraz"
+]);
+
+const originalNames=[
 "Mitchell Starc","Travis Head","Trent Boult","Matheesha Pathirana","Rachin Ravindra","Devon Conway","Wanindu Hasaranga","Anrich Nortje","Gerald Coetzee","Shimron Hetmyer","David Warner","Jake Fraser-McGurk","Ben Stokes","Jonny Bairstow","Sam Curran","Jacob Bethell","Daryl Mitchell","Lockie Ferguson","Matt Henry","Adam Milne","Spencer Johnson","Jhye Richardson","Riley Meredith","Daniel Sams","Matthew Short","Mitchell Owen","Mustafizur Rahman","Pathum Nissanka","Dushmantha Chameera","Kamindu Mendis","Dilshan Madushanka","Kusal Mendis","Maheesh Theekshana","Rahmanullah Gurbaz","Mujeeb Ur Rahman","Fazalhaq Farooqi","Allah Mohammad Ghazanfar","Mohammad Nabi","Shai Hope","Jayden Seales","Keemo Paul","Rassie van der Dussen","Kwena Maphaka","Keshav Maharaj","George Linde","Matthew Breetzke","Connor Esterhuizen","Dian Forrester","Ben Duckett","Rehan Ahmed","Sam Billings","Tom Curran","Sonny Baker","Richard Gleeson","Luke Wood","David Payne","Will O'Rourke","Ben Sears","Bevon Jacobs","Zak Foulkes","Mahli Beardman","Cameron Bancroft","Blessing Muzarabani","Sikandar Raza","David Wiese","Deepak Chahar","Avesh Khan","Tushar Deshpande","Akash Deep","Jaydev Unadkat","Umesh Yadav","Ishant Sharma","Ajinkya Rahane","Nitish Rana","Rahul Tripathi","Mayank Agarwal","Karun Nair","Deepak Hooda","Shahrukh Khan","Abishek Porel","Nehal Wadhera","Prashant Veer","Akash Madhwal","Umran Malik","Shivam Mavi","Navdeep Saini","Kuldeep Sen","Mangesh Yadav","Vignesh Puthur","Robin Minz","Yudhvir Singh Charak","Mayank Markande","Swapnil Singh","Mahipal Lomror","Praveen Dubey","Kulwant Khejroliya","Aman Khan","Kuldip Yadav","Ajay Mandal","Tejasvi Singh","Ravi Singh","Sahil Parakh","Vihaan Malhotra","Macneil Noronha","Satvik Deswal","Onkar Tarmale","Amit Kumar","Pyla Avinash","Vishal Nishad","Tejasvi Dahiya","Daksh Kamra","Luvnith Sisodia","Atharva Ankolekar","Mohammed Izhar","Danish Malewar","Mayank Rawat","R.S. Ambrish","Ruchit Ahir","Himmat Singh","Prithviraj Yarra","Naman Tiwari","Emanjot Chahal","Krish Bhagat","Aaryavir Sehwag","Kane Williamson","Michael Bracewell","Mark Chapman","Will Young","Litton Das","Taskin Ahmed","Mehidy Hasan Miraz","Evin Lewis"
 ];
 
-const osNames=new Set(names.slice(0,65).concat(names.slice(124)));
+const osNames=new Set(originalNames.slice(0,65).concat(originalNames.slice(124)));
+const names=originalNames.filter(n=>!removedPlayers.has(n));
 const players=names.map(name=>({name,os:osNames.has(name),base:0.20}));
 
 function screen(id){
@@ -803,6 +865,20 @@ function getEligibleTeams(a,p){
  );
 }
 
+function setPlayerCardVisual(p,indexLabel,originLabel){
+ const photoEl=$("playerPhoto");
+ const fallback=makeGreyWhitePlayerSvg(p?.name||"PLAYER");
+ const preferred=p?getPlayerPhoto(p.name):fallback;
+ photoEl.onerror=function(){
+  this.onerror=null;
+  this.src=fallback;
+ };
+ photoEl.src=preferred;
+ photoEl.alt=p?`${p.name} (Player)`:"Player";
+ say("playerOriginBadge",originLabel);
+ say("playerNumber",indexLabel);
+}
+
 function renderAuction(){
  let a=roomData?.auction;
  if(!a?.started)return;
@@ -821,8 +897,8 @@ function renderAuction(){
 
  let p=players[a.playerIndex];
  if(!p||a.completed){
+  setPlayerCardVisual(null,`ALL ${players.length} PLAYERS DONE`,"COMPLETED");
   say("playerName","Auction Completed");
-  say("playerNumber",`ALL ${players.length} PLAYERS PROCESSED`);
   say("basePriceTag","FINAL SQUADS READY");
   say("bidPrice","COMPLETED");
   say("highBid","Download any franchise poster below.");
@@ -830,14 +906,14 @@ function renderAuction(){
   $("pass").disabled=true;
   $("sold").disabled=true;
   $("unsold").disabled=true;
-  $("upcomingList").innerHTML="<p>All 132 players have been auctioned.</p>";
+  $("upcomingList").innerHTML="<p>All players in the pool have been auctioned.</p>";
   renderTeamStatusTable(a,null);
   renderPosters(a,myKey);
   return;
  }
 
+ setPlayerCardVisual(p,`PLAYER ${a.playerIndex+1} / ${players.length}`,p.os?"OVERSEAS":"INDIAN");
  say("playerName",p.name);
- say("playerNumber",`PLAYER ${a.playerIndex+1} / ${players.length} · ${p.os?"OVERSEAS":"INDIAN"}`);
  say("basePriceTag",`BASE PRICE: ₹${p.base.toFixed(2)} Cr`);
  say("bidPrice","₹"+Number(a.bid).toFixed(2)+" Cr");
  say("highBid",a.highestTeam
@@ -873,11 +949,20 @@ function renderAuction(){
   upcoming.forEach((x,i)=>{
    let r=document.createElement("div");
    r.className="queueitem";
-   let left=document.createElement("span");
-   left.textContent=`${a.playerIndex+i+2}. ${x.name}`;
+   let left=document.createElement("div");
+   left.className="queue-left";
+   let thumb=document.createElement("img");
+   thumb.className="queue-thumb";
+   thumb.src=getPlayerPhoto(x.name);
+   thumb.alt=x.name;
+   thumb.onerror=function(){this.onerror=null;this.src=makeGreyWhitePlayerSvg(x.name)};
+   let label=document.createElement("span");
+   label.textContent=`${a.playerIndex+i+2}. ${x.name}`;
+   left.append(thumb,label);
+
    let right=document.createElement("span");
    right.className="badge";
-   right.textContent=`${x.os?"OS":"IND"} · ₹${x.base.toFixed(2)} Cr`;
+   right.textContent=`PLAYER · ${x.os?"OS":"IND"} · ₹${x.base.toFixed(2)} Cr`;
    r.append(left,right);
    $("upcomingList").append(r);
   });
