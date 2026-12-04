@@ -23,10 +23,12 @@ h2{font:600 28px 'Cormorant Garamond',serif;margin-bottom:8px}
 p{font-size:12px;color:#918e84;line-height:1.7}
 .label{font-size:9px;letter-spacing:2px;color:#c4a66a;font-weight:700;margin:15px 0 8px;text-transform:uppercase}
 input{width:100%;height:47px;background:#0b0d0f;border:1px solid #39362e;color:#eeeae0;padding:0 13px;margin:7px 0 13px;outline:none}
+input[type="file"]{padding:10px;height:auto}
 input:focus{border-color:#c4a66a}
 input:disabled{opacity:.55;cursor:not-allowed}
 .btn{width:100%;min-height:47px;background:#c4a66a;border:1px solid #c4a66a;color:#111;font-size:10px;font-weight:700;letter-spacing:1.5px;margin:6px 0;transition:opacity .15s,background .15s}
 .btn.alt{background:transparent;color:#d0b477;border-color:#78633e}
+.btn.danger{background:transparent;color:#e08c79;border-color:#7a3e33}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .small{background:transparent;border:1px solid #78633e;color:#d0b477;padding:10px;font-size:9px;letter-spacing:1px}
 .message{font-size:11px;color:#d18a78;text-align:center;min-height:20px;margin:10px 0}
@@ -45,6 +47,15 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .team b{font-size:12px}
 .team small{font-size:9px;color:#aaa494;text-align:center}
 
+/* Profile Setup & User Pill */
+.pfp-box{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0}
+.pfp-preview{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #c4a66a;background:#1d2026}
+.uid-box{background:#0b0d0f;border:1px dashed #6b5835;padding:10px 12px;font-family:monospace;font-size:11px;color:#d0b477;word-break:break-all;text-align:center;margin:8px 0}
+.user-strip{display:flex;align-items:center;gap:12px;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin-bottom:14px}
+.user-strip img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid #c4a66a;flex-shrink:0}
+.member-left{display:flex;align-items:center;gap:9px}
+.member-pfp{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid #80683e;flex-shrink:0}
+
 /* Player Card */
 .player-card{background:linear-gradient(155deg,#16181d,#0b0d10);border:1px solid #80683e;padding:20px;margin:15px 0;box-shadow:0 8px 24px #00000066}
 .player-top{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -56,6 +67,7 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .price{font:600 35px 'Cormorant Garamond',serif;color:#d0b477;margin:8px 0;text-align:center}
 .base-tag{display:inline-block;font-size:10px;letter-spacing:1.5px;color:#c4a66a;border:1px solid #39362e;padding:4px 10px}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.btn-row-3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin:8px 0}
 .queue-left{display:flex;align-items:center;gap:10px;min-width:0}
 .queue-thumb{width:34px;height:34px;border-radius:6px;object-fit:cover;background:#e5e7eb;border:1px solid #555;flex-shrink:0}
 .chatlog{height:160px;overflow:auto;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin:10px 0}
@@ -67,6 +79,12 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .poster h2{color:#d0b477;margin-bottom:2px;font-size:24px}
 .poster-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:#d0b477;margin-top:10px}
 .badge{font-size:9px;padding:2px 6px;border:1px solid #51452e;color:#c4a66a;letter-spacing:1px;white-space:nowrap}
+
+/* Toggle Switch Bar */
+.toggle-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#15171b;border:1px solid #39362e;padding:11px 13px;margin:10px 0}
+.toggle-bar span{font-size:11px;color:#d6d0c2}
+.toggle-pill{padding:7px 12px;font-size:9px;font-weight:700;letter-spacing:1.2px;border:1px solid #80683e;background:#231d11;color:#f2cf78}
+.toggle-pill.on{background:#18301c;border-color:#74b87e;color:#a7e8b0}
 
 /* SOLD Animation Overlay */
 .sold-overlay{
@@ -143,7 +161,7 @@ a{color:#8fc9ed}
  h1{font-size:35px}
  .card{padding:16px}
  .grid{gap:8px}
- .btn-row{grid-template-columns:1fr}
+ .btn-row,.btn-row-3{grid-template-columns:1fr}
  .player-name-big{font-size:28px}
  .coin-widget{top:8px;right:8px;gap:6px;padding:5px 8px 5px 5px}
  .coin-sticker{width:28px;height:28px;font-size:15px}
@@ -193,18 +211,47 @@ a{color:#8fc9ed}
   <div class="label">THE 2027 EDITION</div>
  </div>
  <div class="card">
-  <h1 id="authTitle">Create your account.</h1>
+  <h1 id="authTitle">Login with Email.</h1>
   <form id="authForm">
    <div class="label">EMAIL</div>
    <input id="email" type="email" required placeholder="Email address">
    <div class="label">PASSWORD</div>
    <input id="password" type="password" minlength="6" required placeholder="Minimum 6 characters">
-   <button class="btn" id="authSubmit" type="submit">CREATE ACCOUNT</button>
+   <button class="btn" id="authSubmit" type="submit">CONTINUE WITH EMAIL</button>
   </form>
-  <button class="small" id="switchAuth" type="button">Already registered? Login</button>
+  <button class="small" id="switchAuth" type="button">New user? Register with Email</button>
   <div class="message" id="authMsg"></div>
  </div>
  <footer>BY @YOURKLASS · 2027</footer>
+</section>
+
+<!-- CREATE YOUR ACCOUNT / PROFILE PAGE (AFTER EMAIL LOGIN) -->
+<section class="wrap" id="profileSetup" hidden>
+ <header>
+  <div class="brand">
+   <img src="image.png" alt="IPL" onerror="this.style.display='none'">
+   <div><strong>IPL AUCTION SIMULATOR</strong><small>PLAYER IDENTITY</small></div>
+  </div>
+  <button class="small" id="profileLogout" type="button">SIGN OUT</button>
+ </header>
+ <h1>Create your<br>account.</h1>
+ <p>Add your profile photo (PFP) and player name. Your unique UID is linked to your account.</p>
+ <div class="card">
+  <div class="pfp-box">
+   <img id="pfpPreview" class="pfp-preview" src="" alt="Profile Photo">
+   <div class="label" style="margin:4px 0">ADD PROFILE PHOTO (PFP)</div>
+   <input id="pfpInput" type="file" accept="image/*">
+  </div>
+
+  <div class="label">YOUR UNIQUE ACCOUNT UID</div>
+  <div class="uid-box" id="profileUidDisplay">—</div>
+
+  <div class="label">YOUR NAME (LOCKED ONCE IN A ROOM)</div>
+  <input id="profileNameInput" maxlength="16" placeholder="Enter your player name (2–16 chars)">
+
+  <button class="btn" id="saveProfileBtn" type="button">SAVE PROFILE & CONTINUE</button>
+  <div class="message" id="profileMsg"></div>
+ </div>
 </section>
 
 <section class="wrap" id="dashboard" hidden>
@@ -216,10 +263,19 @@ a{color:#8fc9ed}
   <button class="small" id="logout" type="button">SIGN OUT</button>
  </header>
  <h1>Welcome to the<br>Auction.</h1>
- <p>Enter your name once, then create a private room or join your friends.</p>
  <div class="card">
-  <div class="label">YOUR PLAYER NAME (LOCKED ONCE IN A ROOM)</div>
-  <input id="username" maxlength="16" placeholder="Enter username (2–16 chars)">
+  <div class="user-strip">
+   <img id="dashPfp" src="" alt="PFP">
+   <div style="min-width:0;flex:1">
+    <div style="font-size:14px;font-weight:700;color:#eeeae0" id="dashPlayerName">Player</div>
+    <div style="font-size:10px;color:#c4a66a;font-family:monospace;overflow-wrap:anywhere" id="dashPlayerUid">UID: —</div>
+   </div>
+   <button class="small" id="editProfileBtn" type="button">EDIT PFP</button>
+  </div>
+
+  <div class="label">YOUR LOCKED PLAYER NAME</div>
+  <input id="username" maxlength="16" placeholder="Enter username" disabled>
+
   <h2>Create a Room</h2>
   <button class="btn" id="create" type="button">CREATE ROOM</button>
   <hr style="border-color:#302c22;margin:18px 0">
@@ -245,6 +301,7 @@ a{color:#8fc9ed}
   <div id="members"></div>
   <div class="stat">
    Your locked name: <strong id="lobbyMyName">—</strong><br>
+   Your UID: <strong id="lobbyMyUid" style="font-family:monospace">—</strong><br>
    Human players: <strong id="realCount">0</strong>/10<br>
    AI teams after team selection: <strong id="aiCount">10</strong><br>
    Minimum 2 human players required (Host plays too).
@@ -295,6 +352,15 @@ a{color:#8fc9ed}
    Indian slots: <strong id="indSlots">—</strong> · Overseas slots: <strong id="osSlots">—</strong> · Total slots: <strong id="totalSlots">—</strong>
   </div>
 
+  <!-- PASS RULE TOGGLE (PERMANENT OFF vs RE-BID ON) -->
+  <div class="toggle-bar">
+   <div>
+    <strong style="font-size:10px;letter-spacing:1px;color:#d0b477;display:block">PASS RE-BID OPTION</strong>
+    <span id="passModeDesc">OFF: Ek baar PASS dabane ke baad dubara bid nahi kar sakte</span>
+   </div>
+   <button class="toggle-pill" id="togglePassRebid" type="button">PASS RE-BID: OFF</button>
+  </div>
+
   <!-- PLAYER CARD -->
   <div class="player-card" id="playerCard">
    <div class="label" style="text-align:center;margin-top:0">CURRENT PLAYER CARD</div>
@@ -316,10 +382,12 @@ a{color:#8fc9ed}
    <p id="highBid" style="text-align:center">No bids yet</p>
   </div>
 
-  <div class="btn-row">
+  <div class="btn-row-3">
    <button class="btn" id="bid" type="button">BID + ₹0.20 CR</button>
-   <button class="btn alt" id="pass" type="button">PASS (PERMANENT FOR PLAYER)</button>
+   <button class="btn alt" id="pass" type="button">PASS</button>
+   <button class="btn danger" id="notInterested" type="button">NOT INTERESTED</button>
   </div>
+
   <div class="stat"><strong>FRANCHISE BIDDING STATUS</strong><div id="teamStatus"></div></div>
   <div id="hostControls" hidden>
    <div class="label">HOST AUCTIONEER CONTROLS</div>
@@ -376,7 +444,9 @@ const app=initializeApp({
 });
 
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-let login=false,room=null,roomStop=null,chatStop=null,selectedTeam="",roomData=null,aiTimer=null,coins=0,lockedUsername="",lastSoldStamp="";
+let login=true,room=null,roomStop=null,chatStop=null,selectedTeam="",roomData=null,aiTimer=null,coins=0;
+let userProfile={name:"",pfp:""};
+let draftPfp="";
 
 const teams=[
 ["CSK","Chennai Super Kings","https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png"],
@@ -406,13 +476,23 @@ RR:{purse:27.05,slots:6,os:3,ind:3},
 SRH:{purse:40.15,slots:7,os:3,ind:4}
 };
 
-// Cricketers with available photos
 const playerPhotos={
 "Trent Boult":"https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRDAUQAztaaEW8TEediezgH2KUa3gjs9940SKV05ZRZUlMxxDpoQxEsYeCjO8lEO0J-JLe9CfeLZcTUUo0",
 "Ben Stokes":"https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT7nDFZexHJQUf94GlgDFH8j57hF0DpC7ilCw2U91P7EHyQ2LzgBzrta7yUu5mwFzmgB5alwPoUrq18mEg",
 "Deepak Chahar":"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSF8BjfCTrcSjR6vD6zOyyK2tDXM-AW7C0a-bGInFfwrgTLkc_JQLgNTFz65Fs_8wVcorh6Q7xN1YOMskA",
 "Ajinkya Rahane":"https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRI3WZNsWsppeXu_CPyoodKx5RJUaJKk0Zu_OaKmAGBMW5X_7oJ4L3X9lasSXtRc09K5H5XWKXK5_IrTzY"
 };
+
+function makeDefaultUserSvg(name){
+ const initials=(name||"U").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"U";
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#1d2026"/>
+  <circle cx="60" cy="44" r="20" fill="#c4a66a"/>
+  <path d="M24 106c3-21 18-33 36-33s33 12 36 33" fill="#c4a66a"/>
+  <text x="60" y="114" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#eeeae0">${initials}</text>
+ </svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
 
 function makeGreyWhitePlayerSvg(name){
  const initials=(name||"PL").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"PL";
@@ -430,7 +510,6 @@ function getPlayerPhoto(name){
  return playerPhotos[name]||makeGreyWhitePlayerSvg(name);
 }
 
-// Removed: Mitchell Starc, Travis Head, David Warner, Rahmanullah Gurbaz, and Bangladeshi cricketers
 const removedPlayers=new Set([
 "Mitchell Starc",
 "Travis Head",
@@ -451,7 +530,6 @@ const filteredPlayers=originalNames
  .filter(name=>!removedPlayers.has(name))
  .map(name=>({name,os:osNames.has(name),base:0.20}));
 
-// Mix OS and IND players alternately so pools are evenly blended
 function buildMixedPlayers(list){
  const osList=list.filter(p=>p.os);
  const indList=list.filter(p=>!p.os);
@@ -473,7 +551,6 @@ function playSoldSound(){
   if(!AudioCtx)return;
   const ctx=new AudioCtx();
   const now=ctx.currentTime;
-  // Crisp gavel + celebratory chord chime
   const notes=[
    {freq:392.00,start:0,dur:0.14,type:"triangle",gain:0.28},
    {freq:523.25,start:0.15,dur:0.18,type:"sine",gain:0.24},
@@ -496,6 +573,7 @@ function playSoldSound(){
  }catch(e){}
 }
 
+let lastSoldStamp="";
 function triggerSoldAnimation(soldEntry){
  if(!soldEntry)return;
  const stamp=`${soldEntry.name}|${soldEntry.team}|${soldEntry.price}`;
@@ -526,7 +604,7 @@ $("closeSoldOverlay").onclick=()=>{
 };
 
 function screen(id){
- ["loading","auth","dashboard","lobby","teams","auction"].forEach(x=>$(x).hidden=x!==id);
+ ["loading","auth","profileSetup","dashboard","lobby","teams","auction"].forEach(x=>$(x).hidden=x!==id);
 }
 function say(id,t,ok=false){
  const el=$(id);
@@ -541,7 +619,7 @@ function coinMessage(t){
 }
 function err(e){
  return e?.code==="permission-denied"
- ? "Firestore Rules blocked this action. Update your rules as documented."
+ ? "Firestore Rules blocked this action. Check your rules."
  : e?.message||"Something went wrong.";
 }
 function stop(){
@@ -552,9 +630,108 @@ function stop(){
 }
 function roomRef(){return doc(db,"rooms",room)}
 function uid(){return auth.currentUser?.uid}
-function myName(){return roomData?.usernames?.[uid()]||lockedUsername||"Player"}
+function myName(){return roomData?.usernames?.[uid()]||userProfile.name||"Player"}
+function myPfp(){return roomData?.pfps?.[uid()]||userProfile.pfp||makeDefaultUserSvg(myName())}
 function isHost(){return !!uid()&&roomData?.hostUid===uid()}
 function isMember(d){return !!uid()&&Array.isArray(d?.members)&&d.members.includes(uid())}
+
+/* Profile Storage (UID-linked) */
+function profileStorageKey(u){return "ipl2027_profile_"+u}
+function loadStoredProfile(u){
+ try{
+  const raw=localStorage.getItem(profileStorageKey(u));
+  if(!raw)return null;
+  const parsed=JSON.parse(raw);
+  if(parsed&&parsed.name)return parsed;
+ }catch(e){}
+ return null;
+}
+function saveStoredProfile(u,prof){
+ localStorage.setItem(profileStorageKey(u),JSON.stringify(prof));
+}
+
+function compressImageToDataUrl(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const size=128;
+    canvas.width=size;
+    canvas.height=size;
+    const ctx=canvas.getContext("2d");
+    const minSide=Math.min(img.width,img.height);
+    const sx=(img.width-minSide)/2;
+    const sy=(img.height-minSide)/2;
+    ctx.drawImage(img,sx,sy,minSide,minSide,0,0,size,size);
+    resolve(canvas.toDataURL("image/jpeg",0.78));
+   };
+   img.onerror=()=>reject(Error("Invalid image file."));
+   img.src=reader.result;
+  };
+  reader.onerror=()=>reject(Error("Could not read image."));
+  reader.readAsDataURL(file);
+ });
+}
+
+function openProfileSetup(u,existing=null){
+ say("profileUidDisplay",u);
+ $("profileNameInput").value=existing?.name||"";
+ $("profileNameInput").disabled=!!room;
+ draftPfp=existing?.pfp||"";
+ $("pfpPreview").src=draftPfp||makeDefaultUserSvg(existing?.name||"P");
+ say("profileMsg","");
+ screen("profileSetup");
+}
+
+function syncDashboardIdentity(){
+ const u=uid();
+ const pfpUrl=userProfile.pfp||makeDefaultUserSvg(userProfile.name);
+ $("dashPfp").src=pfpUrl;
+ say("dashPlayerName",userProfile.name||"Player");
+ say("dashPlayerUid","UID: "+u);
+ $("username").value=userProfile.name||"";
+ $("username").disabled=true;
+}
+
+$("pfpInput").onchange=async e=>{
+ const file=e.target.files?.[0];
+ if(!file)return;
+ try{
+  say("profileMsg","Processing photo...",true);
+  draftPfp=await compressImageToDataUrl(file);
+  $("pfpPreview").src=draftPfp;
+  say("profileMsg","Photo ready!",true);
+ }catch(ex){
+  say("profileMsg",err(ex));
+ }
+};
+
+$("profileNameInput").oninput=()=>{
+ if(!draftPfp){
+  $("pfpPreview").src=makeDefaultUserSvg($("profileNameInput").value.trim()||"P");
+ }
+};
+
+$("saveProfileBtn").onclick=()=>{
+ const u=uid();
+ if(!u)return;
+ const rawName=room?myName():$("profileNameInput").value.trim();
+ if(!/^[a-zA-Z0-9_ ]{2,16}$/.test(rawName)){
+  say("profileMsg","Name must be 2–16 letters, numbers, or spaces.");
+  return;
+ }
+ const finalPfp=draftPfp||userProfile.pfp||makeDefaultUserSvg(rawName);
+ userProfile={name:rawName,pfp:finalPfp,uid:u};
+ saveStoredProfile(u,userProfile);
+ syncDashboardIdentity();
+ screen("dashboard");
+};
+
+$("editProfileBtn").onclick=()=>{
+ openProfileSetup(uid(),userProfile);
+};
 
 function defaultTeams(){
  let x={};
@@ -573,6 +750,8 @@ function newAuction(){
   highestUid:null,
   passed:[],
   permanentlyPassed:[],
+  notInterested:[],
+  allowPassRebid:false,
   sold:[],
   lastSold:null,
   teams:defaultTeams(),
@@ -593,14 +772,22 @@ onAuthStateChanged(auth,u=>{
  if(u){
   $("coinWidget").hidden=false;
   $("coinMsg").hidden=true;
-  screen("dashboard");
   loadCoins();
+  const stored=loadStoredProfile(u.uid);
+  if(stored&&stored.name){
+   userProfile={...stored,uid:u.uid};
+   syncDashboardIdentity();
+   screen("dashboard");
+  }else{
+   userProfile={name:"",pfp:"",uid:u.uid};
+   openProfileSetup(u.uid,null);
+  }
  }else{
   stop();
   room=null;
   roomData=null;
-  lockedUsername="";
-  $("username").disabled=false;
+  userProfile={name:"",pfp:""};
+  draftPfp="";
   $("coinWidget").hidden=true;
   $("coinMsg").hidden=true;
   screen("auth");
@@ -609,9 +796,9 @@ onAuthStateChanged(auth,u=>{
 
 $("switchAuth").onclick=()=>{
  login=!login;
- say("authTitle",login?"Welcome back.":"Create your account.");
- $("authSubmit").textContent=login?"LOGIN":"CREATE ACCOUNT";
- $("switchAuth").textContent=login?"Need an account? Create one":"Already registered? Login";
+ say("authTitle",login?"Login with Email.":"Register with Email.");
+ $("authSubmit").textContent=login?"CONTINUE WITH EMAIL":"REGISTER WITH EMAIL";
+ $("switchAuth").textContent=login?"New user? Register with Email":"Already registered? Login";
  say("authMsg","");
 };
 
@@ -626,6 +813,7 @@ $("authForm").onsubmit=async e=>{
  finally{$("authSubmit").disabled=false}
 };
 $("logout").onclick=()=>signOut(auth);
+$("profileLogout").onclick=()=>signOut(auth);
 
 /* Coin wallet */
 function coinKey(){return"ipl2027_coins_"+uid()}
@@ -649,10 +837,9 @@ $("dailyReward").onclick=()=>{
 
 /* Dashboard and rooms */
 function getName(){
- if(lockedUsername)return lockedUsername;
- let n=$("username").value.trim();
+ let n=(userProfile.name||$("username").value||"").trim();
  if(!/^[a-zA-Z0-9_ ]{2,16}$/.test(n)){
-  say("dashMsg","Username must be 2–16 letters, numbers, or spaces.");
+  say("dashMsg","Please complete your profile name first.");
   return null;
  }
  return n;
@@ -673,13 +860,11 @@ $("create").onclick=async()=>{
    hostUid:u,
    members:[u],
    usernames:{[u]:n},
+   pfps:{[u]:myPfp()},
    status:"waiting",
    auction:null,
    createdAt:serverTimestamp()
   });
-  lockedUsername=n;
-  $("username").value=n;
-  $("username").disabled=true;
   say("dashMsg","");
   enter(c);
  }catch(e){
@@ -712,12 +897,10 @@ $("join").onclick=async()=>{
    if(Object.values(d.usernames||{}).some(x=>x.toLowerCase()===n.toLowerCase()))throw Error("Username already taken in this room.");
    tx.update(r,{
     members:[...d.members,uid()],
-    ["usernames."+uid()]:n
+    ["usernames."+uid()]:n,
+    ["pfps."+uid()]:myPfp()
    });
   });
-  lockedUsername=n;
-  $("username").value=n;
-  $("username").disabled=true;
   say("dashMsg","");
   enter(c);
  }catch(e){
@@ -746,19 +929,23 @@ function enter(c){
    say("lobbyMsg","You are not a member of this room.");
    return;
   }
-  if(roomData.usernames?.[uid()]){
-   lockedUsername=roomData.usernames[uid()];
-   $("username").value=lockedUsername;
-   $("username").disabled=true;
-  }
   let d=roomData;
   say("lobbyMyName",myName());
+  say("lobbyMyUid",uid());
   $("members").innerHTML="";
   d.members.forEach(id=>{
    let row=document.createElement("div");
    row.className="member";
-   let left=document.createElement("span");
-   left.textContent=d.usernames?.[id]||"Player";
+   let left=document.createElement("div");
+   left.className="member-left";
+   let av=document.createElement("img");
+   av.className="member-pfp";
+   av.src=d.pfps?.[id]||makeDefaultUserSvg(d.usernames?.[id]||"P");
+   av.alt="PFP";
+   let nameSpan=document.createElement("span");
+   nameSpan.textContent=d.usernames?.[id]||"Player";
+   left.append(av,nameSpan);
+
    let right=document.createElement("small");
    right.textContent=id===d.hostUid?(id===uid()?"HOST (YOU)":"HOST"):(id===uid()?"YOU":"PLAYER");
    row.append(left,right);
@@ -811,8 +998,7 @@ $("back").onclick=()=>{
  room=null;
  roomData=null;
  selectedTeam="";
- lockedUsername="";
- $("username").disabled=false;
+ syncDashboardIdentity();
  screen("dashboard");
 };
 $("copy").onclick=()=>{
@@ -983,6 +1169,8 @@ $("startAuctionBtn").onclick=async()=>{
    a.highestUid=null;
    a.passed=[];
    a.permanentlyPassed=[];
+   a.notInterested=[];
+   a.allowPassRebid=!!a.allowPassRebid;
    a.lastSold=null;
    a.updatedAt=Date.now();
 
@@ -1007,11 +1195,37 @@ $("startAuctionBtn").onclick=async()=>{
 $("teamBack").onclick=()=>screen("lobby");
 $("auctionBack").onclick=()=>screen("lobby");
 
+/* Toggle PASS Re-Bid Option (Host controls for room) */
+$("togglePassRebid").onclick=async()=>{
+ if(!isHost()){
+  say("auctionMsg","Only the host can switch Pass Re-Bid ON/OFF.");
+  return;
+ }
+ try{
+  await runTransaction(db,async tx=>{
+   let s=await tx.get(roomRef()),d=s.data(),a=d.auction;
+   if(!a?.started)return;
+   a.allowPassRebid=!a.allowPassRebid;
+   if(a.allowPassRebid){
+    // Unlock permanent passes when switched ON (keep notInterested locked)
+    a.permanentlyPassed=[];
+   }
+   a.updatedAt=Date.now();
+   tx.update(roomRef(),{auction:a});
+  });
+ }catch(e){say("auctionMsg",err(e))}
+};
+
 /* Auction display & logic */
-function isTeamPassed(a,key){
+function isTeamNotInterested(a,key){
+ return Array.isArray(a.notInterested)&&a.notInterested.includes(key);
+}
+
+function isTeamOutForPlayer(a,key){
+ if(isTeamNotInterested(a,key))return true;
  const perm=Array.isArray(a.permanentlyPassed)&&a.permanentlyPassed.includes(key);
  const round=Array.isArray(a.passed)&&a.passed.includes(key);
- return perm||round;
+ return a.allowPassRebid?round:(perm||round);
 }
 
 function getEligibleTeams(a,p){
@@ -1042,6 +1256,15 @@ function renderAuction(){
  say("auctionMyName",myName());
  say("auctionRole",isHost()?"Host & Franchise Owner":"Franchise Owner");
 
+ const rebidOn=!!a.allowPassRebid;
+ const toggleBtn=$("togglePassRebid");
+ toggleBtn.classList.toggle("on",rebidOn);
+ toggleBtn.textContent=rebidOn?"PASS RE-BID: ON":"PASS RE-BID: OFF";
+ toggleBtn.disabled=!isHost();
+ say("passModeDesc",rebidOn
+  ? "ON: Nayi bid aane par PASS reset hoga (NOT INTERESTED permanent rahega)"
+  : "OFF: Ek baar PASS dabane ke baad dubara bid nahi kar sakte");
+
  let my=Object.entries(a.teams).find(([,t])=>t.owner===uid());
  let myKey=my?.[0],t=my?.[1];
  say("myTeam",myKey?`${myKey} (${teamMap[myKey].name})`:"Spectator");
@@ -1059,6 +1282,7 @@ function renderAuction(){
   say("highBid","Download any franchise poster below.");
   $("bid").disabled=true;
   $("pass").disabled=true;
+  $("notInterested").disabled=true;
   $("sold").disabled=true;
   $("unsold").disabled=true;
   $("upcomingList").innerHTML="<p>All players in the pool have been auctioned.</p>";
@@ -1076,23 +1300,24 @@ function renderAuction(){
   : `Opening Bid: ₹${p.base.toFixed(2)} Cr (No bids yet)`);
 
  const nextBid=a.highestTeam?+(a.bid+0.2).toFixed(2):+p.base.toFixed(2);
- $("bid").textContent=a.highestTeam?`BID ₹${nextBid.toFixed(2)} CR (+0.20)`:`BID BASE ₹${nextBid.toFixed(2)} CR`;
+ $("bid").textContent=a.highestTeam?`BID ₹${nextBid.toFixed(2)} CR`:`BID ₹${nextBid.toFixed(2)} CR`;
 
  const eligible=getEligibleTeams(a,p);
  const otherEligible=eligible.filter(([k])=>k!==a.highestTeam);
- const allOthersPassed=otherEligible.every(([k])=>isTeamPassed(a,k));
- const allEligiblePassed=eligible.every(([k])=>isTeamPassed(a,k));
+ const allOthersPassed=otherEligible.every(([k])=>isTeamOutForPlayer(a,k));
+ const allEligiblePassed=eligible.every(([k])=>isTeamOutForPlayer(a,k));
 
  $("sold").disabled=!isHost()||!a.highestTeam||!allOthersPassed;
  $("unsold").disabled=!isHost()||!!a.highestTeam||!allEligiblePassed;
 
  const isAlreadyHighest=!!myKey&&a.highestTeam===myKey;
  const hasSlot=!!t&&t.active&&t.slots>0&&(p.os?t.os>0:t.ind>0);
- const hasPassed=!!myKey&&isTeamPassed(a,myKey);
+ const isOut=!!myKey&&isTeamOutForPlayer(a,myKey);
  const canAfford=!!t&&t.purse>=nextBid;
 
- $("bid").disabled=!hasSlot||hasPassed||isAlreadyHighest||!canAfford;
- $("pass").disabled=!hasSlot||hasPassed||isAlreadyHighest;
+ $("bid").disabled=!hasSlot||isOut||isAlreadyHighest||!canAfford;
+ $("pass").disabled=!hasSlot||isOut||isAlreadyHighest;
+ $("notInterested").disabled=!hasSlot||isTeamNotInterested(a,myKey)||isAlreadyHighest;
 
  renderTeamStatusTable(a,p);
 
@@ -1141,18 +1366,21 @@ function renderTeamStatusTable(a,p){
      ? (p.os?"OS SLOTS FULL":"IND SLOTS FULL")
      : a.highestTeam===k
       ? "HIGHEST BIDDER"
-      : isTeamPassed(a,k)
-       ? "PASSED (LOCKED)"
-       : x.purse<(a.highestTeam?a.bid+0.2:p.base)
-        ? "LOW PURSE"
-        : x.ai
-         ? "AI ACTIVE"
-         : "READY";
+      : isTeamNotInterested(a,k)
+       ? "NOT INTERESTED"
+       : isTeamOutForPlayer(a,k)
+        ? (a.allowPassRebid?"PASSED":"PASSED (LOCKED)")
+        : x.purse<(a.highestTeam?a.bid+0.2:p.base)
+         ? "LOW PURSE"
+         : x.ai
+          ? "AI ACTIVE"
+          : "READY";
   let left=document.createElement("span");
   left.textContent=`${k} · ${x.ownerName||"AI"} (₹${x.purse.toFixed(2)} Cr | ${x.slots} left)`;
   let right=document.createElement("strong");
   right.textContent=status;
   if(status==="HIGHEST BIDDER")right.style.color="#9fd18b";
+  else if(status==="NOT INTERESTED")right.style.color="#e08c79";
   else if(status.startsWith("PASSED")||status.includes("FULL"))right.style.color="#918e84";
   r.append(left,right);
   $("teamStatus").append(r);
@@ -1221,7 +1449,13 @@ async function mutateAuction(action,teamOverride=null){
   let s=await tx.get(roomRef()),d=s.data(),a=d.auction,p=players[a.playerIndex],t=a.teams[key];
   if(!a?.started||a.completed||!p)throw Error("Auction is not active.");
   let permList=Array.isArray(a.permanentlyPassed)?a.permanentlyPassed:[];
-  if(!t||!t.active||t.slots<=0||permList.includes(key))throw Error("This team cannot act right now.");
+  let niList=Array.isArray(a.notInterested)?a.notInterested:[];
+  let roundList=Array.isArray(a.passed)?a.passed:[];
+
+  if(!t||!t.active||t.slots<=0)throw Error("This team cannot act right now.");
+  if(niList.includes(key))throw Error("This team marked Not Interested.");
+  if(!a.allowPassRebid&&permList.includes(key))throw Error("This team already passed on this player.");
+  if(a.allowPassRebid&&roundList.includes(key))throw Error("This team already passed in this round.");
   if(p.os?t.os<=0:t.ind<=0)throw Error("No eligible slot remaining.");
   if(a.highestTeam===key)throw Error("You are already the highest bidder.");
 
@@ -1231,11 +1465,20 @@ async function mutateAuction(action,teamOverride=null){
    a.bid=next;
    a.highestTeam=key;
    a.highestUid=teamOverride?null:uid();
-   // Keep permanentlyPassed locked for teams that already tapped PASS on this player
-   a.passed=[...permList];
+   if(a.allowPassRebid){
+    a.passed=[...niList];
+   }else{
+    a.passed=[...new Set([...permList,...niList])];
+   }
   }else if(action==="pass"){
+   if(!a.allowPassRebid){
+    a.permanentlyPassed=[...new Set([...permList,key])];
+   }
+   a.passed=[...new Set([...roundList,key,...(a.permanentlyPassed||[]),...niList])];
+  }else if(action==="not_interested"){
+   a.notInterested=[...new Set([...niList,key])];
    a.permanentlyPassed=[...new Set([...permList,key])];
-   a.passed=[...new Set([...(a.passed||[]),key,...a.permanentlyPassed])];
+   a.passed=[...new Set([...roundList,key,...a.notInterested])];
   }
   a.updatedAt=Date.now();
   tx.update(roomRef(),{auction:a});
@@ -1254,6 +1497,12 @@ $("pass").onclick=async()=>{
  try{await mutateAuction("pass")}
  catch(e){say("auctionMsg",err(e));renderAuction()}
 };
+$("notInterested").onclick=async()=>{
+ $("notInterested").disabled=true;
+ say("auctionMsg","");
+ try{await mutateAuction("not_interested")}
+ catch(e){say("auctionMsg",err(e));renderAuction()}
+};
 
 async function settle(sold){
  if(!isHost())return;
@@ -1269,7 +1518,7 @@ async function settle(sold){
 
    if(sold){
     if(!a.highestTeam)throw Error("Cannot mark SOLD without a bid.");
-    if(!otherEligible.every(([k])=>isTeamPassed(a,k)))throw Error("All other eligible teams must PASS first.");
+    if(!otherEligible.every(([k])=>isTeamOutForPlayer(a,k)))throw Error("All other eligible teams must PASS or mark NOT INTERESTED first.");
     let t=a.teams[a.highestTeam];
     if(t.purse<a.bid||t.slots<=0||(p.os?t.os<=0:t.ind<=0))throw Error("Winning team no longer eligible.");
     t.purse=+(t.purse-a.bid).toFixed(2);
@@ -1282,7 +1531,7 @@ async function settle(sold){
     a.lastSold=settledEntry;
    }else{
     if(a.highestTeam)throw Error("Cannot mark UNSOLD when there is an active bid.");
-    if(!eligible.every(([k])=>isTeamPassed(a,k)))throw Error("All eligible teams must PASS first.");
+    if(!eligible.every(([k])=>isTeamOutForPlayer(a,k)))throw Error("All eligible teams must PASS or mark NOT INTERESTED first.");
    }
 
    a.playerIndex++;
@@ -1296,6 +1545,7 @@ async function settle(sold){
    a.highestUid=null;
    a.passed=[];
    a.permanentlyPassed=[];
+   a.notInterested=[];
    a.updatedAt=Date.now();
    tx.update(roomRef(),{auction:a});
   });
@@ -1330,7 +1580,7 @@ async function runAIStep(){
   t.active &&
   t.slots>0 &&
   (p.os?t.os>0:t.ind>0) &&
-  !isTeamPassed(a,k) &&
+  !isTeamOutForPlayer(a,k) &&
   a.highestTeam!==k
  );
 
@@ -1346,7 +1596,13 @@ async function runAIStep(){
   const propensity=nextBid<=priceCap?Math.min(0.68,Math.max(0.18,t.purse/55)):0;
   const shouldBid=canAfford && Math.random()<propensity;
 
-  await mutateAuction(shouldBid?"bid":"pass",k);
+  if(shouldBid){
+   await mutateAuction("bid",k);
+  }else if(!canAfford || Math.random()<0.45){
+   await mutateAuction("not_interested",k);
+  }else{
+   await mutateAuction("pass",k);
+  }
  }catch(e){
   console.warn("AI step skipped:",e?.message||e);
  }finally{
