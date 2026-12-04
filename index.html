@@ -47,7 +47,6 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .team b{font-size:12px}
 .team small{font-size:9px;color:#aaa494;text-align:center}
 
-/* Profile Setup, Badges & Presence Pills */
 .pfp-box{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0}
 .pfp-preview{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #c4a66a;background:#1d2026}
 .uid-box{background:#0b0d0f;border:1px dashed #6b5835;padding:10px 12px;font-family:monospace;font-size:11px;color:#d0b477;word-break:break-all;text-align:center;margin:8px 0}
@@ -63,12 +62,10 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .status-ingame{color:#f2cf78;border-color:#8a6d2b;background:#261f0e}
 .status-offline{color:#9b968c;border-color:#45423c;background:#171717}
 
-/* Search Bidder Box */
 .search-wrap{margin:12px 0 6px}
 .search-wrap input{margin:4px 0 8px;height:42px;font-size:12px}
 .bidder-list{max-height:260px;overflow-y:auto;border:1px solid #2e2a21;background:#0c0e11;padding:0 10px}
 
-/* Player Card */
 .player-card{background:linear-gradient(155deg,#16181d,#0b0d10);border:1px solid #80683e;padding:20px;margin:15px 0;box-shadow:0 8px 24px #00000066}
 .player-top{display:flex;flex-direction:column;align-items:center;gap:12px}
 .player-photo-wrap{position:relative;width:118px;height:118px;border-radius:14px;overflow:hidden;border:2px solid #c4a66a;background:#e5e7eb;display:flex;align-items:center;justify-content:center}
@@ -92,13 +89,11 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .poster-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:#d0b477;margin-top:10px}
 .badge{font-size:9px;padding:2px 6px;border:1px solid #51452e;color:#c4a66a;letter-spacing:1px;white-space:nowrap}
 
-/* Toggle Switch Bar */
 .toggle-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#15171b;border:1px solid #39362e;padding:11px 13px;margin:10px 0}
 .toggle-bar span{font-size:11px;color:#d6d0c2}
 .toggle-pill{padding:7px 12px;font-size:9px;font-weight:700;letter-spacing:1.2px;border:1px solid #80683e;background:#231d11;color:#f2cf78}
 .toggle-pill.on{background:#18301c;border-color:#74b87e;color:#a7e8b0}
 
-/* SOLD Animation Overlay */
 .sold-overlay{
  position:fixed;inset:0;z-index:2000;
  background:rgba(5,6,8,.84);
@@ -139,7 +134,6 @@ a{color:#8fc9ed}
 #loading{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .loader{width:34px;height:34px;border:3px solid #39362e;border-top-color:#d0b477;border-radius:50%;animation:spin .8s linear infinite;margin:20px}
 
-/* Fixed premium coin wallet */
 .coin-widget{
  position:fixed;top:12px;right:12px;z-index:1000;
  display:flex;align-items:center;gap:9px;
@@ -185,7 +179,6 @@ a{color:#8fc9ed}
 <body>
 <div class="fire"></div>
 
-<!-- SOLD ANIMATION OVERLAY -->
 <div class="sold-overlay" id="soldOverlay" hidden>
  <div class="sold-modal">
   <div class="sold-stamp">HAMMER DOWN · SOLD</div>
@@ -199,7 +192,6 @@ a{color:#8fc9ed}
  </div>
 </div>
 
-<!-- FIXED TOP-RIGHT COIN WALLET -->
 <div class="coin-widget" id="coinWidget" hidden>
  <div class="coin-sticker">₹</div>
  <div class="coin-info">
@@ -237,7 +229,6 @@ a{color:#8fc9ed}
  <footer>BY @YOURKLASS · 2027</footer>
 </section>
 
-<!-- CREATE YOUR ACCOUNT / PROFILE PAGE (AFTER EMAIL LOGIN) -->
 <section class="wrap" id="profileSetup" hidden>
  <header>
   <div class="brand">
@@ -367,7 +358,6 @@ a{color:#8fc9ed}
    Indian slots: <strong id="indSlots">—</strong> · Overseas slots: <strong id="osSlots">—</strong> · Total slots: <strong id="totalSlots">—</strong>
   </div>
 
-  <!-- PASS RULE TOGGLE -->
   <div class="toggle-bar">
    <div>
     <strong style="font-size:10px;letter-spacing:1px;color:#d0b477;display:block">PASS RE-BID OPTION</strong>
@@ -376,7 +366,6 @@ a{color:#8fc9ed}
    <button class="toggle-pill" id="togglePassRebid" type="button">PASS RE-BID: OFF</button>
   </div>
 
-  <!-- PLAYER CARD -->
   <div class="player-card" id="playerCard">
    <div class="label" style="text-align:center;margin-top:0">CURRENT PLAYER CARD</div>
    <div class="player-top">
@@ -403,7 +392,6 @@ a{color:#8fc9ed}
    <button class="btn danger" id="notInterested" type="button">NOT INTERESTED</button>
   </div>
 
-  <!-- SEARCH BIDDER & BIDDER LIST -->
   <div class="search-wrap">
    <div class="label" style="margin-top:6px">SEARCH BIDDER / FRANCHISE LIST</div>
    <input id="bidderSearch" type="text" placeholder="Search by team (CSK, MI), owner/AI name, status, or ONLINE/IN-GAME/OFFLINE...">
@@ -533,14 +521,8 @@ function getPlayerPhoto(name){
 }
 
 const removedPlayers=new Set([
-"Mitchell Starc",
-"Travis Head",
-"David Warner",
-"Rahmanullah Gurbaz",
-"Mustafizur Rahman",
-"Litton Das",
-"Taskin Ahmed",
-"Mehidy Hasan Miraz"
+"Mitchell Starc","Travis Head","David Warner","Rahmanullah Gurbaz",
+"Mustafizur Rahman","Litton Das","Taskin Ahmed","Mehidy Hasan Miraz"
 ]);
 
 const originalNames=[
@@ -566,7 +548,6 @@ function buildMixedPlayers(list){
 
 const players=buildMixedPlayers(filteredPlayers);
 
-/* Badges & Rank for 10+ Auctions */
 function getPlayerBadgeInfo(count){
  const n=Number(count)||0;
  if(n>=10){
@@ -591,7 +572,6 @@ function applyRankBadge(el,count){
  el.classList.toggle("veteran",info.isVeteran);
 }
 
-/* Online / In-Game / Offline Presence */
 function getUserPresenceState(memberUid,data){
  const presMap=data?.presence||{};
  const entry=presMap[memberUid];
@@ -646,7 +626,6 @@ window.addEventListener("pagehide",()=>{
  if(room&&uid())pushPresence("offline");
 });
 
-/* Web Audio SOLD Sound Effect */
 function playSoldSound(){
  try{
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
@@ -706,9 +685,10 @@ $("closeSoldOverlay").onclick=()=>{
 };
 
 function screen(id){
+ const changed=currentScreen!==id;
  currentScreen=id;
  ["loading","auth","profileSetup","dashboard","lobby","teams","auction"].forEach(x=>$(x).hidden=x!==id);
- if(room&&uid()){
+ if(changed&&room&&uid()){
   pushPresence((id==="teams"||id==="auction")?"in-game":"online");
  }
 }
@@ -744,7 +724,6 @@ function myAuctionCount(){return Number(roomData?.auctionCounts?.[uid()] ?? user
 function isHost(){return !!uid()&&roomData?.hostUid===uid()}
 function isMember(d){return !!uid()&&Array.isArray(d?.members)&&d.members.includes(uid())}
 
-/* Profile Storage (UID-linked Local + Firestore users/{uid}) */
 function profileStorageKey(u){return "ipl2027_profile_"+u}
 function loadStoredProfile(u){
  try{
@@ -928,7 +907,6 @@ function esc(s){
  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-/* Authentication and wallet */
 onAuthStateChanged(auth,async u=>{
  if(u){
   $("coinWidget").hidden=false;
@@ -978,7 +956,6 @@ $("authForm").onsubmit=async e=>{
 $("logout").onclick=async()=>{await stop();signOut(auth)};
 $("profileLogout").onclick=async()=>{await stop();signOut(auth)};
 
-/* Coin wallet */
 function coinKey(){return"ipl2027_coins_"+uid()}
 function loadCoins(){
  coins=+(localStorage.getItem(coinKey())||0);
@@ -998,7 +975,6 @@ $("dailyReward").onclick=()=>{
  coinMessage("+25 coins claimed!");
 };
 
-/* Dashboard and rooms */
 function getName(){
  let n=(userProfile.name||$("username").value||"").trim();
  if(!/^[a-zA-Z0-9_ ]{2,16}$/.test(n)){
@@ -1154,6 +1130,8 @@ function enter(c){
     screen("teams");
     renderTeamSelection();
    }
+  }else if(currentScreen==="teams"||currentScreen==="auction"){
+   screen("lobby");
   }
  },e=>say("lobbyMsg",err(e)));
 
@@ -1219,7 +1197,6 @@ $("sendChat").onclick=async()=>{
 };
 $("chatInput").onkeydown=e=>{if(e.key==="Enter")$("sendChat").click()};
 
-/* Team selection */
 function buildTeamButtons(){
  $("teamGrid").innerHTML="";
  teams.forEach(([k,n,logo])=>{
@@ -1240,7 +1217,9 @@ function buildTeamButtons(){
   ownerTag.textContent="AVAILABLE";
   b.append(im,title,sub,ownerTag);
   b.onclick=()=>{
+   if(b.disabled)return;
    selectedTeam=k;
+   say("teamMsg","");
    renderTeamSelection();
   };
   $("teamGrid").append(b);
@@ -1249,7 +1228,9 @@ function buildTeamButtons(){
 buildTeamButtons();
 
 function renderTeamSelection(){
- const a=roomData?.auction||newAuction();
+ const base=newAuction();
+ const rawA=roomData?.auction||{};
+ const a={...base,...rawA,teams:{...base.teams,...(rawA.teams||{})}};
  const members=roomData?.members||[];
  const myEntry=Object.entries(a.teams).find(([,t])=>t.owner===uid());
  const myLockedTeam=myEntry?.[0]||null;
@@ -1305,20 +1286,25 @@ function renderTeamSelection(){
 $("confirmTeam").onclick=async()=>{
  if(!selectedTeam)return;
  $("confirmTeam").disabled=true;
+ say("teamMsg","Locking franchise...",true);
  try{
   await runTransaction(db,async tx=>{
    let s=await tx.get(roomRef()),d=s.data();
+   if(!s.exists())throw Error("Room not found.");
    if(d.auction?.started)throw Error("Auction already started.");
-   let a=d.auction||newAuction();
+   const base=newAuction();
+   const rawA=d.auction||{};
+   let a={...base,...rawA,teams:{...base.teams,...(rawA.teams||{})}};
    let existing=Object.entries(a.teams).find(([,t])=>t.owner===uid());
    if(existing&&existing[0]!==selectedTeam)throw Error("You already selected "+existing[0]+".");
+   if(!a.teams[selectedTeam])throw Error("Invalid franchise.");
    if(a.teams[selectedTeam].owner&&a.teams[selectedTeam].owner!==uid())throw Error("This team is already taken.");
    let chosen=a.teams[selectedTeam];
    chosen.owner=uid();
    chosen.ownerName=myName();
    chosen.ai=false;
    chosen.active=true;
-   tx.update(roomRef(),{auction:a});
+   tx.update(roomRef(),{status:"started",auction:a});
   });
   say("teamMsg","Franchise locked! Waiting for all human players and host.",true);
  }catch(e){
@@ -1335,7 +1321,9 @@ $("startAuctionBtn").onclick=async()=>{
    let s=await tx.get(roomRef()),d=s.data();
    if(d.hostUid!==uid())throw Error("Only the host can start the auction.");
    if(d.auction?.started)return;
-   let a=d.auction||newAuction();
+   const base=newAuction();
+   const rawA=d.auction||{};
+   let a={...base,...rawA,teams:{...base.teams,...(rawA.teams||{})}};
    let members=d.members||[];
    if(members.length<2)throw Error("Minimum 2 human players required.");
    let allHumansSelected=members.every(mUid=>Object.values(a.teams).some(t=>t.owner===mUid));
@@ -1364,7 +1352,7 @@ $("startAuctionBtn").onclick=async()=>{
      t.ai=false;
     }
    }
-   tx.update(roomRef(),{auction:a});
+   tx.update(roomRef(),{status:"started",auction:a});
   });
   say("teamMsg","");
  }catch(e){
@@ -1376,7 +1364,6 @@ $("startAuctionBtn").onclick=async()=>{
 $("teamBack").onclick=()=>screen("lobby");
 $("auctionBack").onclick=()=>screen("lobby");
 
-/* Toggle PASS Re-Bid Option */
 $("togglePassRebid").onclick=async()=>{
  if(!isHost()){
   say("auctionMsg","Only the host can switch Pass Re-Bid ON/OFF.");
@@ -1403,7 +1390,6 @@ $("bidderSearch").oninput=()=>{
  renderTeamStatusTable(a,p||null);
 };
 
-/* Auction display & logic */
 function isTeamNotInterested(a,key){
  return Array.isArray(a.notInterested)&&a.notInterested.includes(key);
 }
@@ -1778,7 +1764,6 @@ async function settle(sold){
 $("sold").onclick=()=>settle(true);
 $("unsold").onclick=()=>settle(false);
 
-/* Host-browser AI bidding engine */
 let aiBusy=false;
 function scheduleAI(){
  if(!isHost()||aiBusy||!roomData?.auction?.started||roomData?.auction?.completed)return;
