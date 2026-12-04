@@ -47,14 +47,26 @@ input:disabled{opacity:.55;cursor:not-allowed}
 .team b{font-size:12px}
 .team small{font-size:9px;color:#aaa494;text-align:center}
 
-/* Profile Setup & User Pill */
+/* Profile Setup, Badges & Presence Pills */
 .pfp-box{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 0}
 .pfp-preview{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #c4a66a;background:#1d2026}
 .uid-box{background:#0b0d0f;border:1px dashed #6b5835;padding:10px 12px;font-family:monospace;font-size:11px;color:#d0b477;word-break:break-all;text-align:center;margin:8px 0}
 .user-strip{display:flex;align-items:center;gap:12px;background:#0b0d0f;border:1px solid #302c22;padding:12px;margin-bottom:14px}
 .user-strip img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid #c4a66a;flex-shrink:0}
-.member-left{display:flex;align-items:center;gap:9px}
+.member-left{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
+.member-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .member-pfp{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid #80683e;flex-shrink:0}
+.rank-badge{display:inline-flex;align-items:center;gap:4px;font-size:8px;font-weight:700;letter-spacing:1.1px;padding:3px 8px;border-radius:20px;border:1px solid #78633e;background:#1b170e;color:#e5c77f;text-transform:uppercase}
+.rank-badge.veteran{border-color:#f2cf78;background:linear-gradient(90deg,#3a2c0e,#241b09);color:#ffe49e;box-shadow:0 0 12px #d0a44733}
+.status-pill{font-size:8px;font-weight:700;letter-spacing:1px;padding:3px 7px;border-radius:12px;text-transform:uppercase;border:1px solid #444}
+.status-online{color:#9fd18b;border-color:#4b7a3c;background:#132411}
+.status-ingame{color:#f2cf78;border-color:#8a6d2b;background:#261f0e}
+.status-offline{color:#9b968c;border-color:#45423c;background:#171717}
+
+/* Search Bidder Box */
+.search-wrap{margin:12px 0 6px}
+.search-wrap input{margin:4px 0 8px;height:42px;font-size:12px}
+.bidder-list{max-height:260px;overflow-y:auto;border:1px solid #2e2a21;background:#0c0e11;padding:0 10px}
 
 /* Player Card */
 .player-card{background:linear-gradient(155deg,#16181d,#0b0d10);border:1px solid #80683e;padding:20px;margin:15px 0;box-shadow:0 8px 24px #00000066}
@@ -267,8 +279,11 @@ a{color:#8fc9ed}
   <div class="user-strip">
    <img id="dashPfp" src="" alt="PFP">
    <div style="min-width:0;flex:1">
-    <div style="font-size:14px;font-weight:700;color:#eeeae0" id="dashPlayerName">Player</div>
-    <div style="font-size:10px;color:#c4a66a;font-family:monospace;overflow-wrap:anywhere" id="dashPlayerUid">UID: —</div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+     <span style="font-size:14px;font-weight:700;color:#eeeae0" id="dashPlayerName">Player</span>
+     <span class="rank-badge" id="dashRankBadge">ROOKIE · 0/10 AUCTIONS</span>
+    </div>
+    <div style="font-size:10px;color:#c4a66a;font-family:monospace;overflow-wrap:anywhere;margin-top:3px" id="dashPlayerUid">UID: —</div>
    </div>
    <button class="small" id="editProfileBtn" type="button">EDIT PFP</button>
   </div>
@@ -297,10 +312,10 @@ a{color:#8fc9ed}
   <div class="label">ROOM CODE</div>
   <div class="code" id="roomCode"></div>
   <button class="btn alt" id="copy" type="button">COPY ROOM CODE</button>
-  <div class="label">PARTICIPANTS</div>
+  <div class="label">PARTICIPANTS (ONLINE / IN-GAME / OFFLINE & BADGES)</div>
   <div id="members"></div>
   <div class="stat">
-   Your locked name: <strong id="lobbyMyName">—</strong><br>
+   Your locked name: <strong id="lobbyMyName">—</strong> · <span class="rank-badge" id="lobbyRankBadge">ROOKIE</span><br>
    Your UID: <strong id="lobbyMyUid" style="font-family:monospace">—</strong><br>
    Human players: <strong id="realCount">0</strong>/10<br>
    AI teams after team selection: <strong id="aiCount">10</strong><br>
@@ -346,17 +361,17 @@ a{color:#8fc9ed}
  <h1>The Auction.</h1>
  <div class="card">
   <div class="stat">
-   Player: <strong id="auctionMyName">—</strong> · Role: <strong id="auctionRole">Player</strong><br>
-   Your franchise: <strong id="myTeam">—</strong><br>
+   Player: <strong id="auctionMyName">—</strong> · <span class="rank-badge" id="auctionRankBadge">ROOKIE</span><br>
+   Role: <strong id="auctionRole">Player</strong> · Your franchise: <strong id="myTeam">—</strong><br>
    Remaining purse: <strong id="purse">—</strong><br>
    Indian slots: <strong id="indSlots">—</strong> · Overseas slots: <strong id="osSlots">—</strong> · Total slots: <strong id="totalSlots">—</strong>
   </div>
 
-  <!-- PASS RULE TOGGLE (PERMANENT OFF vs RE-BID ON) -->
+  <!-- PASS RULE TOGGLE -->
   <div class="toggle-bar">
    <div>
     <strong style="font-size:10px;letter-spacing:1px;color:#d0b477;display:block">PASS RE-BID OPTION</strong>
-    <span id="passModeDesc">OFF: Ek baar PASS dabane ke baad dubara bid nahi kar sakte</span>
+    <span id="passModeDesc">OFF: Passing locks bidding for this player unless re-bid is enabled</span>
    </div>
    <button class="toggle-pill" id="togglePassRebid" type="button">PASS RE-BID: OFF</button>
   </div>
@@ -388,7 +403,13 @@ a{color:#8fc9ed}
    <button class="btn danger" id="notInterested" type="button">NOT INTERESTED</button>
   </div>
 
-  <div class="stat"><strong>FRANCHISE BIDDING STATUS</strong><div id="teamStatus"></div></div>
+  <!-- SEARCH BIDDER & BIDDER LIST -->
+  <div class="search-wrap">
+   <div class="label" style="margin-top:6px">SEARCH BIDDER / FRANCHISE LIST</div>
+   <input id="bidderSearch" type="text" placeholder="Search by team (CSK, MI), owner/AI name, status, or ONLINE/IN-GAME/OFFLINE...">
+  </div>
+  <div class="bidder-list" id="teamStatus"></div>
+
   <div id="hostControls" hidden>
    <div class="label">HOST AUCTIONEER CONTROLS</div>
    <div class="btn-row">
@@ -432,7 +453,7 @@ a{color:#8fc9ed}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,runTransaction,serverTimestamp,onSnapshot,collection,addDoc,query,orderBy,limit,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,runTransaction,serverTimestamp,onSnapshot,collection,addDoc,query,orderBy,limit,setDoc,updateDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app=initializeApp({
  apiKey:"AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
@@ -444,8 +465,9 @@ const app=initializeApp({
 });
 
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-let login=true,room=null,roomStop=null,chatStop=null,selectedTeam="",roomData=null,aiTimer=null,coins=0;
-let userProfile={name:"",pfp:""};
+let login=true,room=null,roomStop=null,chatStop=null,selectedTeam="",roomData=null,aiTimer=null,heartbeatTimer=null,coins=0;
+let currentScreen="loading";
+let userProfile={name:"",pfp:"",auctionsPlayed:0};
 let draftPfp="";
 
 const teams=[
@@ -544,6 +566,82 @@ function buildMixedPlayers(list){
 
 const players=buildMixedPlayers(filteredPlayers);
 
+/* Badges & Rank for 10+ Auctions */
+function getPlayerBadgeInfo(count){
+ const n=Number(count)||0;
+ if(n>=10){
+  return{
+   label:`10+ AUCTIONS VETERAN · RANK #10+ (${n} PLAYED)`,
+   shortLabel:`10+ VETERAN (${n})`,
+   isVeteran:true
+  };
+ }
+ return{
+  label:`AUCTIONEER · ${n}/10 AUCTIONS`,
+  shortLabel:`${n}/10 AUCTIONS`,
+  isVeteran:false
+ };
+}
+
+function applyRankBadge(el,count){
+ if(!el)return;
+ const info=getPlayerBadgeInfo(count);
+ el.textContent=info.shortLabel;
+ el.title=info.label;
+ el.classList.toggle("veteran",info.isVeteran);
+}
+
+/* Online / In-Game / Offline Presence */
+function getUserPresenceState(memberUid,data){
+ const presMap=data?.presence||{};
+ const entry=presMap[memberUid];
+ if(!entry||entry.state==="offline")return"OFFLINE";
+ const lastSeenMs=Number(entry.lastSeen||0);
+ if(Date.now()-lastSeenMs>45000)return"OFFLINE";
+ return entry.state==="in-game"?"IN-GAME":"ONLINE";
+}
+
+function makeStatusPill(state){
+ const span=document.createElement("span");
+ span.className="status-pill "+
+  (state==="IN-GAME"?"status-ingame":state==="ONLINE"?"status-online":"status-offline");
+ span.textContent=state;
+ return span;
+}
+
+async function pushPresence(state){
+ if(!room||!uid())return;
+ try{
+  await updateDoc(roomRef(),{
+   ["presence."+uid()]:{
+    state,
+    lastSeen:Date.now()
+   }
+  });
+ }catch(e){}
+}
+
+function startPresenceLoop(){
+ if(heartbeatTimer)clearInterval(heartbeatTimer);
+ const currentState=(currentScreen==="teams"||currentScreen==="auction")?"in-game":"online";
+ pushPresence(currentState);
+ heartbeatTimer=setInterval(()=>{
+  if(!room||!uid())return;
+  const s=(currentScreen==="teams"||currentScreen==="auction")?"in-game":"online";
+  pushPresence(s);
+ },15000);
+}
+
+document.addEventListener("visibilitychange",()=>{
+ if(!room||!uid())return;
+ if(document.hidden){
+  pushPresence("offline");
+ }else{
+  const s=(currentScreen==="teams"||currentScreen==="auction")?"in-game":"online";
+  pushPresence(s);
+ }
+});
+
 /* Web Audio SOLD Sound Effect */
 function playSoldSound(){
  try{
@@ -604,7 +702,11 @@ $("closeSoldOverlay").onclick=()=>{
 };
 
 function screen(id){
+ currentScreen=id;
  ["loading","auth","profileSetup","dashboard","lobby","teams","auction"].forEach(x=>$(x).hidden=x!==id);
+ if(room&&uid()){
+  pushPresence((id==="teams"||id==="auction")?"in-game":"online");
+ }
 }
 function say(id,t,ok=false){
  const el=$(id);
@@ -623,15 +725,18 @@ function err(e){
  : e?.message||"Something went wrong.";
 }
 function stop(){
+ if(room&&uid())pushPresence("offline");
  if(roomStop)roomStop();
  if(chatStop)chatStop();
  if(aiTimer)clearTimeout(aiTimer);
- roomStop=chatStop=aiTimer=null;
+ if(heartbeatTimer)clearInterval(heartbeatTimer);
+ roomStop=chatStop=aiTimer=heartbeatTimer=null;
 }
 function roomRef(){return doc(db,"rooms",room)}
 function uid(){return auth.currentUser?.uid}
 function myName(){return roomData?.usernames?.[uid()]||userProfile.name||"Player"}
 function myPfp(){return roomData?.pfps?.[uid()]||userProfile.pfp||makeDefaultUserSvg(myName())}
+function myAuctionCount(){return Number(roomData?.auctionCounts?.[uid()] ?? userProfile.auctionsPlayed ?? 0)}
 function isHost(){return !!uid()&&roomData?.hostUid===uid()}
 function isMember(d){return !!uid()&&Array.isArray(d?.members)&&d.members.includes(uid())}
 
@@ -648,6 +753,17 @@ function loadStoredProfile(u){
 }
 function saveStoredProfile(u,prof){
  localStorage.setItem(profileStorageKey(u),JSON.stringify(prof));
+}
+function incrementMyAuctionCount(){
+ const u=uid();
+ if(!u)return;
+ const next=(Number(userProfile.auctionsPlayed)||0)+1;
+ userProfile={...userProfile,auctionsPlayed:next};
+ saveStoredProfile(u,userProfile);
+ syncDashboardIdentity();
+ if(room){
+  updateDoc(roomRef(),{["auctionCounts."+u]:next}).catch(()=>{});
+ }
 }
 
 function compressImageToDataUrl(file){
@@ -691,6 +807,7 @@ function syncDashboardIdentity(){
  $("dashPfp").src=pfpUrl;
  say("dashPlayerName",userProfile.name||"Player");
  say("dashPlayerUid","UID: "+u);
+ applyRankBadge($("dashRankBadge"),userProfile.auctionsPlayed||0);
  $("username").value=userProfile.name||"";
  $("username").disabled=true;
 }
@@ -723,7 +840,12 @@ $("saveProfileBtn").onclick=()=>{
   return;
  }
  const finalPfp=draftPfp||userProfile.pfp||makeDefaultUserSvg(rawName);
- userProfile={name:rawName,pfp:finalPfp,uid:u};
+ userProfile={
+  name:rawName,
+  pfp:finalPfp,
+  uid:u,
+  auctionsPlayed:Number(userProfile.auctionsPlayed)||0
+ };
  saveStoredProfile(u,userProfile);
  syncDashboardIdentity();
  screen("dashboard");
@@ -744,6 +866,7 @@ function newAuction(){
  return{
   started:false,
   completed:false,
+  countedForUser:false,
   playerIndex:0,
   bid:players[0]?.base||0.2,
   highestTeam:null,
@@ -775,18 +898,18 @@ onAuthStateChanged(auth,u=>{
   loadCoins();
   const stored=loadStoredProfile(u.uid);
   if(stored&&stored.name){
-   userProfile={...stored,uid:u.uid};
+   userProfile={...stored,uid:u.uid,auctionsPlayed:Number(stored.auctionsPlayed)||0};
    syncDashboardIdentity();
    screen("dashboard");
   }else{
-   userProfile={name:"",pfp:"",uid:u.uid};
+   userProfile={name:"",pfp:"",uid:u.uid,auctionsPlayed:0};
    openProfileSetup(u.uid,null);
   }
  }else{
   stop();
   room=null;
   roomData=null;
-  userProfile={name:"",pfp:""};
+  userProfile={name:"",pfp:"",auctionsPlayed:0};
   draftPfp="";
   $("coinWidget").hidden=true;
   $("coinMsg").hidden=true;
@@ -861,6 +984,8 @@ $("create").onclick=async()=>{
    members:[u],
    usernames:{[u]:n},
    pfps:{[u]:myPfp()},
+   auctionCounts:{[u]:Number(userProfile.auctionsPlayed)||0},
+   presence:{[u]:{state:"online",lastSeen:Date.now()}},
    status:"waiting",
    auction:null,
    createdAt:serverTimestamp()
@@ -898,7 +1023,9 @@ $("join").onclick=async()=>{
    tx.update(r,{
     members:[...d.members,uid()],
     ["usernames."+uid()]:n,
-    ["pfps."+uid()]:myPfp()
+    ["pfps."+uid()]:myPfp(),
+    ["auctionCounts."+uid()]:Number(userProfile.auctionsPlayed)||0,
+    ["presence."+uid()]:{state:"online",lastSeen:Date.now()}
    });
   });
   say("dashMsg","");
@@ -918,6 +1045,7 @@ function enter(c){
  lastSoldStamp="";
  $("roomCode").textContent=c;
  screen("lobby");
+ startPresenceLoop();
 
  roomStop=onSnapshot(roomRef(),s=>{
   if(!s.exists()){
@@ -932,6 +1060,8 @@ function enter(c){
   let d=roomData;
   say("lobbyMyName",myName());
   say("lobbyMyUid",uid());
+  applyRankBadge($("lobbyRankBadge"),myAuctionCount());
+
   $("members").innerHTML="";
   d.members.forEach(id=>{
    let row=document.createElement("div");
@@ -944,13 +1074,23 @@ function enter(c){
    av.alt="PFP";
    let nameSpan=document.createElement("span");
    nameSpan.textContent=d.usernames?.[id]||"Player";
-   left.append(av,nameSpan);
 
-   let right=document.createElement("small");
-   right.textContent=id===d.hostUid?(id===uid()?"HOST (YOU)":"HOST"):(id===uid()?"YOU":"PLAYER");
+   let badgeEl=document.createElement("span");
+   badgeEl.className="rank-badge";
+   applyRankBadge(badgeEl,d.auctionCounts?.[id]??(id===uid()?userProfile.auctionsPlayed:0));
+
+   left.append(av,nameSpan,badgeEl);
+
+   let right=document.createElement("div");
+   right.className="member-right";
+   let roleTag=document.createElement("small");
+   roleTag.textContent=id===d.hostUid?(id===uid()?"HOST (YOU)":"HOST"):(id===uid()?"YOU":"PLAYER");
+   let pState=getUserPresenceState(id,d);
+   right.append(roleTag,makeStatusPill(pState));
    row.append(left,right);
    $("members").append(row);
   });
+
   $("realCount").textContent=d.members.length;
   $("aiCount").textContent=Math.max(0,10-d.members.length);
   $("start").disabled=!isHost()||d.members.length<2||d.status!=="waiting";
@@ -1163,6 +1303,7 @@ $("startAuctionBtn").onclick=async()=>{
 
    a.started=true;
    a.completed=false;
+   a.countedForUser=false;
    a.playerIndex=0;
    a.bid=players[0].base;
    a.highestTeam=null;
@@ -1195,7 +1336,7 @@ $("startAuctionBtn").onclick=async()=>{
 $("teamBack").onclick=()=>screen("lobby");
 $("auctionBack").onclick=()=>screen("lobby");
 
-/* Toggle PASS Re-Bid Option (Host controls for room) */
+/* Toggle PASS Re-Bid Option */
 $("togglePassRebid").onclick=async()=>{
  if(!isHost()){
   say("auctionMsg","Only the host can switch Pass Re-Bid ON/OFF.");
@@ -1207,13 +1348,19 @@ $("togglePassRebid").onclick=async()=>{
    if(!a?.started)return;
    a.allowPassRebid=!a.allowPassRebid;
    if(a.allowPassRebid){
-    // Unlock permanent passes when switched ON (keep notInterested locked)
     a.permanentlyPassed=[];
    }
    a.updatedAt=Date.now();
    tx.update(roomRef(),{auction:a});
   });
  }catch(e){say("auctionMsg",err(e))}
+};
+
+$("bidderSearch").oninput=()=>{
+ const a=roomData?.auction;
+ if(!a?.started)return;
+ const p=a.completed?null:players[a.playerIndex];
+ renderTeamStatusTable(a,p||null);
 };
 
 /* Auction display & logic */
@@ -1254,16 +1401,8 @@ function renderAuction(){
 
  $("hostControls").hidden=!isHost();
  say("auctionMyName",myName());
+ applyRankBadge($("auctionRankBadge"),myAuctionCount());
  say("auctionRole",isHost()?"Host & Franchise Owner":"Franchise Owner");
-
- const rebidOn=!!a.allowPassRebid;
- const toggleBtn=$("togglePassRebid");
- toggleBtn.classList.toggle("on",rebidOn);
- toggleBtn.textContent=rebidOn?"PASS RE-BID: ON":"PASS RE-BID: OFF";
- toggleBtn.disabled=!isHost();
- say("passModeDesc",rebidOn
-  ? "ON: Nayi bid aane par PASS reset hoga (NOT INTERESTED permanent rahega)"
-  : "OFF: Ek baar PASS dabane ke baad dubara bid nahi kar sakte");
 
  let my=Object.entries(a.teams).find(([,t])=>t.owner===uid());
  let myKey=my?.[0],t=my?.[1];
@@ -1275,6 +1414,10 @@ function renderAuction(){
 
  let p=players[a.playerIndex];
  if(!p||a.completed){
+  if(!a.countedForUser&&myKey){
+   a.countedForUser=true;
+   incrementMyAuctionCount();
+  }
   setPlayerCardVisual(null,`ALL ${players.length} PLAYERS DONE`,"COMPLETED");
   say("playerName","Auction Completed");
   say("basePriceTag","FINAL SQUADS READY");
@@ -1354,10 +1497,11 @@ function renderAuction(){
 }
 
 function renderTeamStatusTable(a,p){
+ const queryText=($("bidderSearch")?.value||"").trim().toLowerCase();
  $("teamStatus").innerHTML="";
+ let shown=0;
+
  Object.entries(a.teams).forEach(([k,x])=>{
-  let r=document.createElement("div");
-  r.className="teamrow";
   let status=!p
    ? `PURSE ₹${x.purse.toFixed(2)} Cr · ${x.bought.length} PLAYERS`
    : x.slots<=0
@@ -1375,16 +1519,50 @@ function renderTeamStatusTable(a,p){
          : x.ai
           ? "AI ACTIVE"
           : "READY";
-  let left=document.createElement("span");
-  left.textContent=`${k} · ${x.ownerName||"AI"} (₹${x.purse.toFixed(2)} Cr | ${x.slots} left)`;
+
+  const presenceState=x.ai
+   ? "ONLINE"
+   : (x.owner?getUserPresenceState(x.owner,roomData):"OFFLINE");
+
+  const ownerLabel=x.ownerName||(x.ai?"AI "+k:"Unassigned");
+  const bidderCount=x.owner?(roomData?.auctionCounts?.[x.owner]??0):0;
+  const badgeInfo=x.owner?getPlayerBadgeInfo(bidderCount).shortLabel:"AI BOT";
+  const fullName=teamMap[k]?.name||k;
+
+  const searchable=`${k} ${fullName} ${ownerLabel} ${status} ${presenceState} ${badgeInfo}`.toLowerCase();
+  if(queryText&&!searchable.includes(queryText))return;
+  shown++;
+
+  let r=document.createElement("div");
+  r.className="teamrow";
+
+  let left=document.createElement("div");
+  left.className="member-left";
+  let txt=document.createElement("span");
+  txt.textContent=`${k} · ${ownerLabel} (₹${x.purse.toFixed(2)} Cr | ${x.slots} left)`;
+  left.append(txt);
+
+  if(x.owner){
+   let bTag=document.createElement("span");
+   bTag.className="rank-badge"+(bidderCount>=10?" veteran":"");
+   bTag.textContent=badgeInfo;
+   left.append(bTag);
+  }
+  left.append(makeStatusPill(presenceState));
+
   let right=document.createElement("strong");
   right.textContent=status;
   if(status==="HIGHEST BIDDER")right.style.color="#9fd18b";
   else if(status==="NOT INTERESTED")right.style.color="#e08c79";
   else if(status.startsWith("PASSED")||status.includes("FULL"))right.style.color="#918e84";
+
   r.append(left,right);
   $("teamStatus").append(r);
  });
+
+ if(!shown){
+  $("teamStatus").innerHTML="<p style='padding:10px 0'>No matching bidder or franchise found.</p>";
+ }
 }
 
 function renderPosters(a,myKey){
