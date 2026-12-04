@@ -453,7 +453,7 @@ a{color:#8fc9ed}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,runTransaction,serverTimestamp,onSnapshot,collection,addDoc,query,orderBy,limit,setDoc,updateDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,getDoc,runTransaction,serverTimestamp,onSnapshot,collection,addDoc,query,orderBy,limit,setDoc,updateDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app=initializeApp({
  apiKey:"AIzaSyCFz79rNI6YUGpyErKN-R3kapIT4Dojolg",
@@ -597,7 +597,7 @@ function getUserPresenceState(memberUid,data){
  const entry=presMap[memberUid];
  if(!entry||entry.state==="offline")return"OFFLINE";
  const lastSeenMs=Number(entry.lastSeen||0);
- if(Date.now()-lastSeenMs>45000)return"OFFLINE";
+ if(Date.now()-lastSeenMs>35000)return"OFFLINE";
  return entry.state==="in-game"?"IN-GAME":"ONLINE";
 }
 
@@ -629,7 +629,7 @@ function startPresenceLoop(){
   if(!room||!uid())return;
   const s=(currentScreen==="teams"||currentScreen==="auction")?"in-game":"online";
   pushPresence(s);
- },15000);
+ },12000);
 }
 
 document.addEventListener("visibilitychange",()=>{
@@ -640,6 +640,10 @@ document.addEventListener("visibilitychange",()=>{
   const s=(currentScreen==="teams"||currentScreen==="auction")?"in-game":"online";
   pushPresence(s);
  }
+});
+
+window.addEventListener("pagehide",()=>{
+ if(room&&uid())pushPresence("offline");
 });
 
 /* Web Audio SOLD Sound Effect */
@@ -740,7 +744,7 @@ function myAuctionCount(){return Number(roomData?.auctionCounts?.[uid()] ?? user
 function isHost(){return !!uid()&&roomData?.hostUid===uid()}
 function isMember(d){return !!uid()&&Array.isArray(d?.members)&&d.members.includes(uid())}
 
-/* Profile Storage (UID-linked) */
+/* Profile Storage (UID-linked Local + Firestore users/{uid}) */
 function profileStorageKey(u){return "ipl2027_profile_"+u}
 function loadStoredProfile(u){
  try{
@@ -754,12 +758,45 @@ function loadStoredProfile(u){
 function saveStoredProfile(u,prof){
  localStorage.setItem(profileStorageKey(u),JSON.stringify(prof));
 }
+
+async function syncProfileToCloud(u,prof){
+ if(!u||!prof?.name)return;
+ try{
+  await setDoc(doc(db,"users",u),{
+   name:prof.name,
+   pfp:prof.pfp||"",
+   auctionsPlayed:Number(prof.auctionsPlayed)||0,
+   updatedAt:serverTimestamp()
+  },{merge:true});
+ }catch(e){}
+}
+
+async function resolveUserProfile(u){
+ const local=loadStoredProfile(u);
+ let cloud=null;
+ try{
+  const snap=await getDoc(doc(db,"users",u));
+  if(snap.exists())cloud=snap.data();
+ }catch(e){}
+
+ const bestCount=Math.max(Number(local?.auctionsPlayed)||0,Number(cloud?.auctionsPlayed)||0);
+ const mergedName=local?.name||cloud?.name||"";
+ const mergedPfp=local?.pfp||cloud?.pfp||"";
+ if(!mergedName)return null;
+
+ const prof={name:mergedName,pfp:mergedPfp,uid:u,auctionsPlayed:bestCount};
+ saveStoredProfile(u,prof);
+ syncProfileToCloud(u,prof);
+ return prof;
+}
+
 function incrementMyAuctionCount(){
  const u=uid();
  if(!u)return;
  const next=(Number(userProfile.auctionsPlayed)||0)+1;
  userProfile={...userProfile,auctionsPlayed:next};
  saveStoredProfile(u,userProfile);
+ syncProfileToCloud(u,userProfile);
  syncDashboardIdentity();
  if(room){
   updateDoc(roomRef(),{["auctionCounts."+u]:next}).catch(()=>{});
@@ -831,7 +868,7 @@ $("profileNameInput").oninput=()=>{
  }
 };
 
-$("saveProfileBtn").onclick=()=>{
+$("saveProfileBtn").onclick=async()=>{
  const u=uid();
  if(!u)return;
  const rawName=room?myName():$("profileNameInput").value.trim();
@@ -847,6 +884,7 @@ $("saveProfileBtn").onclick=()=>{
   auctionsPlayed:Number(userProfile.auctionsPlayed)||0
  };
  saveStoredProfile(u,userProfile);
+ await syncProfileToCloud(u,userProfile);
  syncDashboardIdentity();
  screen("dashboard");
 };
@@ -891,14 +929,16 @@ function esc(s){
 }
 
 /* Authentication and wallet */
-onAuthStateChanged(auth,u=>{
+onAuthStateChanged(auth,async u=>{
  if(u){
   $("coinWidget").hidden=false;
   $("coinMsg").hidden=true;
   loadCoins();
-  const stored=loadStoredProfile(u.uid);
-  if(stored&&stored.name){
-   userProfile={...stored,uid:u.uid,auctionsPlayed:Number(stored.auctionsPlayed)||0};
+  screen("loading");
+  const resolved=await resolveUserProfile(u.uid);
+  if(auth.currentUser?.uid!==u.uid)return;
+  if(resolved&&resolved.name){
+   userProfile=resolved;
    syncDashboardIdentity();
    screen("dashboard");
   }else{
@@ -935,8 +975,8 @@ $("authForm").onsubmit=async e=>{
  }catch(x){say("authMsg",err(x))}
  finally{$("authSubmit").disabled=false}
 };
-$("logout").onclick=()=>signOut(auth);
-$("profileLogout").onclick=()=>signOut(auth);
+$("logout").onclick=async()=>{await stop();signOut(auth)};
+$("profileLogout").onclick=async()=>{await stop();signOut(auth)};
 
 /* Coin wallet */
 function coinKey(){return"ipl2027_coins_"+uid()}
@@ -1133,8 +1173,8 @@ function enter(c){
  },e=>say("lobbyMsg","Chat: "+err(e)));
 }
 
-$("back").onclick=()=>{
- stop();
+$("back").onclick=async()=>{
+ await stop();
  room=null;
  roomData=null;
  selectedTeam="";
@@ -1743,7 +1783,7 @@ let aiBusy=false;
 function scheduleAI(){
  if(!isHost()||aiBusy||!roomData?.auction?.started||roomData?.auction?.completed)return;
  if(aiTimer)clearTimeout(aiTimer);
- aiTimer=setTimeout(runAIStep,850);
+ aiTimer=setTimeout(runAIStep,1150);
 }
 
 async function runAIStep(){
